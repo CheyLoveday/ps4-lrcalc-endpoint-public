@@ -1,0 +1,235 @@
+{
+  "coverage": "all visible Matplotlib Text artists after draw",
+  "image_sha256": "93f373386c8103a6cddd8f52d9dba4448c554450ad8c1517ea71592172b53d87",
+  "schema_id": "ps4lr_figure_text_v1",
+  "texts": [
+    {
+      "text": "A"
+    },
+    {
+      "text": "Target boundary"
+    },
+    {
+      "text": "Grid A; $p=p_{\\rm fixed}(x)$"
+    },
+    {
+      "text": "max 21.5%\nn=22, x=4.3"
+    },
+    {
+      "text": "Target odds-ratio x"
+    },
+    {
+      "text": "1.0"
+    },
+    {
+      "text": "1.1"
+    },
+    {
+      "text": "1.5"
+    },
+    {
+      "text": "8.0"
+    },
+    {
+      "text": "350.0"
+    },
+    {
+      "text": "Carrier count n"
+    },
+    {
+      "text": "5"
+    },
+    {
+      "text": "22"
+    },
+    {
+      "text": "75"
+    },
+    {
+      "text": "240"
+    },
+    {
+      "text": "1000"
+    },
+    {
+      "text": "B"
+    },
+    {
+      "text": "Neutral boundary"
+    },
+    {
+      "text": "Grid A; $p=\\pi$"
+    },
+    {
+      "text": "max 9.2%\nn=15, x=2"
+    },
+    {
+      "text": "Target odds-ratio x"
+    },
+    {
+      "text": "1.0"
+    },
+    {
+      "text": "1.1"
+    },
+    {
+      "text": "1.5"
+    },
+    {
+      "text": "8.0"
+    },
+    {
+      "text": "350.0"
+    },
+    {
+      "text": "Carrier count n"
+    },
+    {
+      "text": "5"
+    },
+    {
+      "text": "22"
+    },
+    {
+      "text": "75"
+    },
+    {
+      "text": "240"
+    },
+    {
+      "text": "1000"
+    },
+    {
+      "text": "C"
+    },
+    {
+      "text": "Imbalanced design"
+    },
+    {
+      "text": "1:4 design; $p=p_{\\rm fixed}(x)$"
+    },
+    {
+      "text": "max 21.9%\nn=10, x=4.3"
+    },
+    {
+      "text": "Target odds-ratio x"
+    },
+    {
+      "text": "1.0"
+    },
+    {
+      "text": "1.1"
+    },
+    {
+      "text": "1.5"
+    },
+    {
+      "text": "8.0"
+    },
+    {
+      "text": "350.0"
+    },
+    {
+      "text": "Carrier count n"
+    },
+    {
+      "text": "5"
+    },
+    {
+      "text": "22"
+    },
+    {
+      "text": "75"
+    },
+    {
+      "text": "240"
+    },
+    {
+      "text": "1000"
+    },
+    {
+      "text": "Probability of upward tier disagreement (A\u2013C)"
+    },
+    {
+      "text": "0.000"
+    },
+    {
+      "text": "0.005"
+    },
+    {
+      "text": "0.020"
+    },
+    {
+      "text": "0.050"
+    },
+    {
+      "text": "0.100"
+    },
+    {
+      "text": "0.200"
+    },
+    {
+      "text": "0.400"
+    },
+    {
+      "text": "D"
+    },
+    {
+      "text": "Top-cell geometry"
+    },
+    {
+      "text": "sparse carriers;\nhigher target OR"
+    },
+    {
+      "text": "more carriers;\nnear-neutral OR"
+    },
+    {
+      "text": "Target odds-ratio x"
+    },
+    {
+      "text": "$\\mathdefault{10^{-1}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{0}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{1}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{2}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{3}}$"
+    },
+    {
+      "text": "Carrier count n"
+    },
+    {
+      "text": "$\\mathdefault{10^{-1}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{0}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{1}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{2}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{3}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{4}}$"
+    },
+    {
+      "text": "$\\mathdefault{10^{5}}$"
+    },
+    {
+      "text": "target-boundary"
+    },
+    {
+      "text": "neutral-boundary"
+    }
+  ]
+}

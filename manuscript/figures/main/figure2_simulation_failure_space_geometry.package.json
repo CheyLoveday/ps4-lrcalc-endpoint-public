@@ -1,0 +1,21 @@
+{
+  "derived_from": "copied from reviewed main figure redesign pack",
+  "display_label": "Figure 2",
+  "manifest_id": "main_figure_2",
+  "output": {
+    "bytes": 458089,
+    "path": "manuscript/figures/main/figure2_simulation_failure_space_geometry.png",
+    "sha256": "93f373386c8103a6cddd8f52d9dba4448c554450ad8c1517ea71592172b53d87"
+  },
+  "placement": "main",
+  "schema_id": "manuscript_figure_package_record_v1",
+  "sources": [
+    {
+      "bytes": 458089,
+      "exists": true,
+      "path": "manuscript/figures/main_redesign_v2/figure2_simulation_failure_space_geometry.png",
+      "sha256": "93f373386c8103a6cddd8f52d9dba4448c554450ad8c1517ea71592172b53d87"
+    }
+  ],
+  "title": "Finite-sample conditions where cutoff shifts change PS4 evidence strength"
+}

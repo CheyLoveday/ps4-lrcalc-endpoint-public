@@ -1,0 +1,21 @@
+{
+  "derived_from": "copied from reviewed main figure redesign pack",
+  "display_label": "Figure 4",
+  "manifest_id": "main_figure_4",
+  "output": {
+    "bytes": 495216,
+    "path": "manuscript/figures/main/figure4_endpoint_decomposition_phase_plane.png",
+    "sha256": "c21b8fad10a819f8e9d5e1cc55329a7dd298bd73f28834f91de7c828b02eb03b"
+  },
+  "placement": "main",
+  "schema_id": "manuscript_figure_package_record_v1",
+  "sources": [
+    {
+      "bytes": 495216,
+      "exists": true,
+      "path": "manuscript/figures/main_redesign_v2/figure4_endpoint_decomposition_phase_plane.png",
+      "sha256": "c21b8fad10a819f8e9d5e1cc55329a7dd298bd73f28834f91de7c828b02eb03b"
+    }
+  ],
+  "title": "Lower-OR-comparator versus pathogenic-enrichment cutoff drivers of PS4 evidence disagreement"
+}

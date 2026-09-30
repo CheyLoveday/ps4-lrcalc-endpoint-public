@@ -1,0 +1,41 @@
+{
+  "generated_at_utc": "2026-04-10T01:47:26.762170+00:00",
+  "reps": 10000,
+  "seed": 20260409,
+  "workers": 8,
+  "grid_shape": {
+    "n_values": 74,
+    "x_values": 96,
+    "cells_per_grid_truth": 7104,
+    "grid_count": 2,
+    "truth_count": 2,
+    "total_cells": 28416
+  },
+  "grids": [
+    {
+      "grid_id": "balanced",
+      "N1": 5000,
+      "N2": 5000
+    },
+    {
+      "grid_id": "imbalanced",
+      "N1": 1000,
+      "N2": 9000
+    }
+  ],
+  "truth_labels": [
+    "null_pi",
+    "alt_fixed"
+  ],
+  "baseline_injected_cells": [
+    {
+      "n": 50,
+      "x": 2.0
+    },
+    {
+      "n": 200,
+      "x": 2.0
+    }
+  ],
+  "csv_column_count": 65
+}

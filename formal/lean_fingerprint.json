@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-08-17T22:05:04Z",
+  "lakefile_hash": "b27efa415f2dbf1975854daac1c2592454b5b7d7b6521c9c3b8ef69ee11172ac",
+  "lean_files": {
+    "CarfProofs.lean": {
+      "bytes": 33,
+      "sha256": "e1e41382d6d0466c80e17f1bcd65922766391c539d0042edd05201a71aca07ab"
+    },
+    "CarfProofs/Projects/PS4LR.lean": {
+      "bytes": 436,
+      "sha256": "aa920117d330b128c0c26f049dda6239293296a4875ec65088d7b9722ba7df43"
+    },
+    "CarfProofs/Projects/PS4LR/AnchorRecovery.lean": {
+      "bytes": 6350,
+      "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+    },
+    "CarfProofs/Projects/PS4LR/Definitions.lean": {
+      "bytes": 480,
+      "sha256": "59b56bcaf23b7947b9389afb3325179e42d2837979854aa36b95b42706f97f4a"
+    },
+    "CarfProofs/Projects/PS4LR/DirectionalBias.lean": {
+      "bytes": 1671,
+      "sha256": "432ac41e715f6f910117922ca1ad3b360ffad67e08ed37948c878a9e5b20d1ea"
+    },
+    "CarfProofs/Projects/PS4LR/FixedBoundary.lean": {
+      "bytes": 1177,
+      "sha256": "cd7154cb4f26257eae47a4d7fdf04b47f7a18a2198dfa77fcf90c82bcc942df2"
+    },
+    "CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean": {
+      "bytes": 5058,
+      "sha256": "c9fcf75497e66568db2fd7fe3a43a2a9170ea153fa0108b1c47754e757f7a8db"
+    },
+    "CarfProofs/Projects/PS4LR/MixedValidation.lean": {
+      "bytes": 458,
+      "sha256": "852d19a01a97d584526f68d9884e39a53356e508ca599ffc4f6c9b57582c7877"
+    },
+    "CarfProofs/Projects/PS4LR/NullBoundary.lean": {
+      "bytes": 821,
+      "sha256": "819d6ed863717b71442b1d975240faf1f6d59d5b0d1350cefb63b28a2d06bf4e"
+    },
+    "CarfProofs/Projects/PS4LR/RootProperties.lean": {
+      "bytes": 11815,
+      "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+    },
+    "CarfProofs/Projects/PS4LR/RootPropertiesCheck.lean": {
+      "bytes": 1813,
+      "sha256": "b0f08c3661e8f5de68da93a50c7a38a4a23431973842f29ed31c0042357aed2e"
+    }
+  },
+  "lean_toolchain": "leanprover/lean4:v4.29.0"
+}

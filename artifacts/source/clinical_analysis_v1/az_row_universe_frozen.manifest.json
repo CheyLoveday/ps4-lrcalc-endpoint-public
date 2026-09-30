@@ -1,0 +1,61 @@
+{
+  "columns": [
+    "gene",
+    "az_mask",
+    "mechanism_class",
+    "scored_variant_class",
+    "dyad_phenotype",
+    "phenotype_id",
+    "ancestry",
+    "a",
+    "b",
+    "c",
+    "d",
+    "N1",
+    "N2",
+    "carrier_count_total",
+    "OR_hat",
+    "CI_lo",
+    "CI_hi",
+    "p",
+    "source_file",
+    "source_row",
+    "row_source_type",
+    "sex_stratum",
+    "source_version",
+    "extraction_date",
+    "query_hash",
+    "row_id"
+  ],
+  "notes": [
+    "Counts use locked notation a=case carriers, b=control carriers, c=case non-carriers, d=control non-carriers.",
+    "selection_config_sha256=1c0333e9fb96b844f2aea8397dce6bb725755d1cb778be9eb072e8450858a4ec"
+  ],
+  "parameters": {
+    "extraction_date": "2026-04-27",
+    "primary_ancestry": "European",
+    "row_mode": "all-rows",
+    "row_source_type": "registry_dyad",
+    "source_version": "azphewas_wgs_500k_clinical_analysis_v1_analysis_subset_probe"
+  },
+  "rows": 44198,
+  "schema_id": "az_row_universe_frozen_v1",
+  "sources": [
+    {
+      "bytes": 6855,
+      "path": "artifacts/source/clinical_analysis_v1/selection_config.yaml",
+      "sha256": "1c0333e9fb96b844f2aea8397dce6bb725755d1cb778be9eb072e8450858a4ec"
+    },
+    {
+      "bytes": 153058978,
+      "path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/snapshot_normalized.csv",
+      "sha256": "12b9a696ef5818ae2a20027f4ff7feced3d55bd1d86963ed188d09f4265151b3"
+    }
+  ],
+  "stage": "stage1_row_universe",
+  "table": {
+    "bytes": 21656717,
+    "path": "artifacts/source/clinical_analysis_v1/az_row_universe_frozen.csv",
+    "sha256": "700954fa92155dd020af2529e907b6a6ad30efa6f81e96c42c4c3e185f69dc42"
+  }
+}

@@ -1,0 +1,836 @@
+_identity_policy:
+  legacy_stems: >-
+    Figure mapping keys are compatibility output stems used for filenames and
+    path joins. They are not scientific identifiers. Result identity is governed
+    by result_ids plus stable_id, and display_number remains package-local until
+    later final manuscript numbering.
+
+empirical_estimand:
+  primary_outcome_id: tavtigian_tier_change
+  primary_predicate_template: "mask_tier_flip_{policy}"
+  primary_definition: >-
+    The implemented and fixed-region scores occupy different signed Tavtigian
+    evidence tiers under exact evidence-point cutpoints at +/-1, +/-2, +/-4,
+    and +/-8.
+  secondary_outcome_id: clipped_ep_displacement_ge_1
+  secondary_predicate_template: "mask_clipped_disagree_{policy}"
+  secondary_definition: >-
+    The absolute difference between evidence points clipped to [-8, 8] is at
+    least one; this is a continuous displacement diagnostic, not a tier-change
+    event.
+  analysis_run: full_panel_stage8
+  counting_unit: unique_clinical_comparison
+  figure_unit: policy-row_evaluation
+  target_specific_eligibility: true
+  common_support_policies:
+    - MLE
+    - MLE_CI_upper
+    - MLE_CI_lower
+    - MLE_x0.5
+    - MLE_x2
+    - anchor_chained
+  threshold_convention:
+    id: tavtigian_ep_base_2p08_exact_powers_v1
+    ep_base: 2.08
+    evidence_point_cutpoints: [-8, -4, -2, -1, 1, 2, 4, 8]
+    computational_rule: exact powers of 2.08
+    display_labels: ["1/350", "1/18.7", "1/4.3", "1/2.08", "1", "2.08", "4.3", "18.7", "350"]
+  target_provenance:
+    observed_row_rules: same-row, data-derived sensitivity targets
+    anchor_chained: dataset-derived gene/dyad anchor
+    anchor_clinvar_only: external carrier-count anchor; currently non-estimable
+
+visual_abstract:
+  nodes:
+    primary:
+      result_ids: ["primary_endpoint_dependence_claim"]
+      detail_template: "p_plug(1) = (N1 - a) / (N - n) depends on the observed case-carrier count a"
+    leak:
+      result_ids: ["endpoint_leak_identity"]
+      detail_template: "p_plug(1) - pi = -(a - n*pi) / (N - n): exact, directional, score-correlated"
+    direction:
+      result_ids: ["endpoint_leak_directionality"]
+      detail_template: "Excess case-carriers shift the lower-OR comparator endpoint below the fixed neutral anchor"
+    self_confirm:
+      result_ids: ["mixed_table_self_confirmation"]
+      detail_template: "Mixed-table OR = x by algebraic cancellation, not by an external neutral-boundary check"
+    tier_distortion:
+      result_ids: ["exact_signed_tier_atlas"]
+      detail_template: "Exact atlas: {stage9_exact_signed_nonzero_tier_change_cells.display} of {stage9_exact_signed_atlas_rows.display} cells carry nonzero tier-change probability, up to {stage9_exact_signed_max_tier_change_probability.percent_1dp}"
+    null_harm:
+      result_ids: ["exact_signed_tier_atlas"]
+      detail_template: "Tier change runs both ways: implemented-only upgrades in {stage9_exact_signed_upgrade_cells.display} cells, downgrades in {stage9_exact_signed_downgrade_cells.display}, both directions in {stage9_exact_signed_both_direction_cells.display}"
+    load_bearing:
+      result_ids: ["stage6_stage8_clinical_overlay"]
+      detail_template: "Risk concentrates where PS4 is load-bearing: rare VUS, sparse case-control evidence, target OR near or above observed enrichment, and LR near a Tavtigian cutpoint"
+    fixed:
+      result_ids: ["fixed_margin_endpoint"]
+      detail_template: "Data-independent endpoint from the same likelihood via a closed-form quadratic"
+    formal:
+      result_ids: ["validation_stack_crosswalk"]
+      detail_template: "Theorem crosswalk and proof reference summary emitted in the same run"
+    simulation:
+      result_ids: ["validation_stack_crosswalk"]
+      label_template: "Historical Monte Carlo parity layer"
+      detail_template: "{total_cells.display}-cell Monte Carlo sweep with {reps.display} replicates per cell, retained for reproduction and parity only"
+    residual:
+      result_ids: ["leak_residual_validation"]
+      detail_template: "Maximum absolute leak residual {leak_residual_max_abs.display}"
+
+figures:
+  figure01_clare_check:
+    figure_id: F1
+    display_number: "1"
+    stable_id: mixed_table_validation_check
+    result_ids: ["correct_neutral_endpoint", "mixed_table_self_confirmation"]
+    title_text: "Comparison of two neutral-boundary-validation contingency tables for PS4-LRCalc"
+    figure_class: clare_check_table
+    source_analysis_ids: ["analytic_reference"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: ["supporting_cutpoint", "moderate_cutpoint", "strong_cutpoint", "vstrong_cutpoint"]
+    theorem_refs: ["expected_null_or_one", "mixed_table_or_artifact"]
+    cohort_refs: []
+    render:
+      observed_case_carriers: 10
+      observed_control_carriers: 5
+      observed_case_non_carriers: 20
+      observed_control_non_carriers: 295
+      N1: 30
+      N2: 300
+      n: 15
+      x: 1.5
+    legend:
+      description_template: >-
+        Two 2x2 contingency tables are shown side by side for one worked example
+        configuration (N1 = {render.N1}, N2 = {render.N2}, n = {render.n}, x = {render.x}).
+        Panel A uses a fully expected neutral-boundary table at p = pi = N1/N. Panel B mixes
+        neutral-boundary-expected carrier counts with observed non-carrier counts. The odds
+        ratio is displayed below each table.
+      stats_template: >-
+        No simulation. Values are computed analytically from the plug-in endpoint
+        formula and the shared carrier-conditional binomial model.
+      worked_example_template: >-
+        The worked example uses observed counts a = {render.observed_case_carriers},
+        b = {render.observed_control_carriers}, c = {render.observed_case_non_carriers},
+        d = {render.observed_control_non_carriers}. The renderer computes both
+        tables from the same variables used in the legend.
+      abbreviations: >-
+        OR, odds ratio; N1, total cases; N2, total controls; N = N1 + N2;
+        n, carrier pool size; x, target odds ratio; pi = N1/N.
+
+  figure02_boundary_leak:
+    figure_id: F2
+    display_number: "2"
+    stable_id: endpoint_leak_identity_curve
+    result_ids: ["endpoint_leak_identity", "endpoint_leak_directionality"]
+    title_text: "Endpoint shift as a function of observed case-carrier signal"
+    figure_class: leak_identity_lines
+    source_analysis_ids: ["analytic_reference"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: []
+    theorem_refs: ["plugin_boundary_diff_eq_score", "directional_monotonicity"]
+    cohort_refs: []
+    render:
+      scenarios:
+        - label: "BRCA-scale balanced"
+          N1: 5000
+          N2: 5000
+          n: 200
+        - label: "Smaller case example"
+          N1: 1000
+          N2: 9000
+          n: 100
+        - label: "Moderate imbalance"
+          N1: 2000
+          N2: 8000
+          n: 150
+        - label: "Tiny case cohort"
+          N1: 500
+          N2: 9500
+          n: 50
+    legend:
+      description_template: >-
+        Line plot of the leak quantity p_plug(1) - pi against the signal
+        a - n*pi. Each coloured line corresponds to one study configuration
+        from the manifest-rendered scenario list, and each line has slope
+        -1 / (N - n).
+      stats_template: >-
+        No simulation. The relationship p_plug(1) - pi = -(a - n*pi) / (N - n)
+        is plotted analytically from the variables that define each scenario.
+      worked_example_template: >-
+        The plotted scenarios are emitted from variables, not hand-drawn. Zero
+        signal yields zero leak in every scenario, and excess case-carriers move
+        the endpoint downward because the slope is negative.
+      abbreviations: >-
+        a, observed case-carrier count; pi = N1/N; p_plug(1), the published
+        lower-OR comparator endpoint at x = 1.
+
+  figure03_fixed_boundary_replacement:
+    figure_id: F3
+    display_number: "3"
+    stable_id: fixed_margin_endpoint_curve
+    result_ids: ["fixed_margin_endpoint"]
+    title_text: "Fixed neutral endpoint as a function of target odds ratio"
+    figure_class: fixed_boundary_lines
+    source_analysis_ids: ["analytic_reference"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: []
+    theorem_refs: ["fixed_boundary_quadratic_equivalence", "root_properties"]
+    cohort_refs: []
+    render:
+      panels:
+        - label: "Grid A — balanced"
+          N1: 5000
+          N2: 5000
+          n_values: [50, 200, 500]
+        - label: "Grid B — imbalanced"
+          N1: 1000
+          N2: 9000
+          n_values: [50, 200, 500]
+      x_min: 1.0
+      x_max: 22.0
+    legend:
+      description_template: >-
+        Two-panel line plot of p_fixed(x) against the target odds ratio x on a
+        log-scaled x-axis. Each panel corresponds to one study design, and each
+        coloured line corresponds to one carrier pool size n from the manifest.
+      stats_template: >-
+        No simulation. Endpoints are computed analytically from the smaller
+        admissible root of the fixed-margin endpoint quadratic and evaluated on a
+        manifest-defined x-grid.
+      worked_example_template: >-
+        The fixed-margin endpoint recovers pi exactly at x = 1 for both panels and all
+        carrier pool sizes because the same likelihood is used with a
+        data-independent endpoint.
+      abbreviations: >-
+        p_fixed(x), data-independent neutral endpoint at target odds ratio x.
+
+  figure04_distortion_geometry:
+    figure_id: S1
+    display_number: "S1"
+    stable_id: lr_geometry_surface
+    result_ids: ["lr_geometry_max_inflation"]
+    title_text: "Geometry of median likelihood-ratio inflation across parameter space"
+    figure_class: lr_geometry_heatmap
+    source_analysis_ids: ["lr_geometry"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: ["lr_geometry_example_gridA_n103_x2", "lr_geometry_example_gridB_n103_x2", "reps", "seed", "n_value_count", "x_value_count"]
+    theorem_refs: []
+    cohort_refs: []
+    render: {}
+    legend:
+      description_template: >-
+        Two-panel heatmap of log2(median LR_plug / LR_fixed) over the (n, x)
+        grid, with Grid A on the left and Grid B on the right. A black contour
+        marks the zero-distortion boundary.
+      stats_template: >-
+        {reps.display} Monte Carlo replicates per cell, {n_value_count.display}
+        n-values, {x_value_count.display} x-values, seed {seed.display}.
+      worked_example_template: >-
+        At (n = {lr_geometry_example_gridA_n103_x2.coords.n}, x = {lr_geometry_example_gridA_n103_x2.coords.x_display})
+        on Grid A under the alternative, the median LR inflation factor is
+        {lr_geometry_example_gridA_n103_x2.median_ratio_display} (log2 = {lr_geometry_example_gridA_n103_x2.log2_display}).
+        On Grid B at the same cell, the median inflation factor is
+        {lr_geometry_example_gridB_n103_x2.median_ratio_display} (log2 = {lr_geometry_example_gridB_n103_x2.log2_display}).
+      abbreviations: >-
+        LR, likelihood ratio; LR_plug, LR at the plug-in endpoints; LR_fixed, LR
+        at the fixed-margin endpoints.
+
+  figure05_upgrade_burden:
+    figure_id: F4
+    display_number: "4"
+    stable_id: alt_tier_upgrade_surface
+    result_ids: ["alt_tier_upgrade_max"]
+    title_text: "Pathogenic-enrichment-side tier-upgrade probability at each ACMG evidence cutpoint"
+    figure_class: alt_upgrade_heatmap
+    source_analysis_ids: ["tier_distortion"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: ["max_u_alt_supporting", "max_u_alt_moderate", "max_u_alt_strong", "max_u_alt_overall", "example_alt_gridA_n103_x2", "reps", "seed", "total_cells"]
+    theorem_refs: []
+    cohort_refs: []
+    render: {}
+    legend:
+      description_template: >-
+        Four-panel scatter heatmap on a shared colour scale. Panels correspond to
+        the Tavtigian cutpoints: supporting (>= {supporting_cutpoint.display}),
+        moderate (>= {moderate_cutpoint.display}), strong (>= {strong_cutpoint.display}),
+        and very strong (>= {vstrong_cutpoint.display}). Grid A is rendered as the
+        raster field and Grid B is overlaid as dashed contours on the same scale.
+      stats_template: >-
+        Historical Monte Carlo parity layer: {reps.display} replicates per cell across
+        {total_cells.display}
+        cells. Two grids: Grid A (N1 = {gridA_N1.display}, N2 = {gridA_N2.display})
+        and Grid B (N1 = {gridB_N1.display}, N2 = {gridB_N2.display}). Seed {seed.display}.
+      worked_example_template: >-
+        Within this parity layer, the highest tier-upgrade probability at the
+        very-strong cutpoint is
+        U_alt = {max_u_alt_overall.display} at
+        (n = {max_u_alt_overall.coords.n}, x = {max_u_alt_overall.coords.x_display})
+        on {max_u_alt_overall.coords.grid_label}. At the supporting cutpoint, the
+        highest U_alt is {max_u_alt_supporting.display}. At
+        (n = {example_alt_gridA_n103_x2.coords.n}, x = {example_alt_gridA_n103_x2.coords.x_display})
+        on Grid A, U_alt = {example_alt_gridA_n103_x2.display} with median LR
+        inflation factor {example_alt_gridA_n103_x2.median_ratio_display}.
+      abbreviations: >-
+        U_alt, probability that the plug-in assigns a higher ACMG evidence tier
+        than the fixed-margin reference under pathogenic-enrichment-generated
+        data; tier_plug, evidence tier under the plug-in endpoints; tier_fixed,
+        evidence tier under the fixed-margin endpoints.
+
+  figure06_null_harm:
+    figure_id: F5
+    display_number: "5"
+    stable_id: null_side_tier_upgrade_surface
+    result_ids: ["null_side_upgrade_max"]
+    title_text: "Neutral-boundary-side tier-upgrade probability at each ACMG evidence cutpoint"
+    figure_class: null_upgrade_heatmap
+    source_analysis_ids: ["null_side"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: ["max_u_null_supporting", "max_u_null_moderate", "max_u_null_strong", "max_u_null_overall", "reps", "seed", "total_cells"]
+    theorem_refs: []
+    cohort_refs: []
+    render: {}
+    legend:
+      description_template: >-
+        Four-panel scatter heatmap with the same cutpoint layout as the
+        pathogenic-enrichment-side tier-upgrade analytical figure.
+        Grid B is rendered as the raster field because neutral-boundary-side
+        harm concentrates there, and Grid A is overlaid as dashed contours on
+        the same scale.
+      stats_template: >-
+        Historical Monte Carlo parity layer: {reps.display} replicates per cell across
+        {total_cells.display}
+        cells, with neutral-boundary-generated data at p = pi and seed {seed.display}.
+      worked_example_template: >-
+        The highest neutral-boundary-side tier-upgrade probability is
+        U_null = {max_u_null_overall.display} at
+        (n = {max_u_null_overall.coords.n}, x = {max_u_null_overall.coords.x_display})
+        on {max_u_null_overall.coords.grid_label}. The supporting cutpoint
+        carries the largest threshold-specific neutral-boundary-side burden at
+        {max_u_null_supporting.display}. At the strong cutpoint, the worst
+        cell reaches {max_u_null_strong.display}; at the very-strong cutpoint,
+        the maximum is {max_u_null_vstrong.display}.
+      abbreviations: >-
+        U_null, probability that the plug-in assigns a higher ACMG evidence tier
+        than the fixed-margin reference under neutral-boundary-generated data.
+
+  figure07_net_distortion:
+    figure_id: S2
+    display_number: "S2"
+    stable_id: net_distortion_surface
+    result_ids: ["net_distortion_summary"]
+    title_text: "Net decision distortion (D1) across parameter space"
+    figure_class: net_distortion_heatmap
+    source_analysis_ids: ["net_distortion"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: ["net_zero_share", "net_negative_cell_count", "net_negative_cell_share", "net_most_negative", "net_example_gridA_n103_x2", "reps", "seed"]
+    theorem_refs: []
+    cohort_refs: ["KCNQ1/LQTS", "MYH7/HCM"]
+    render:
+      dyad_boxes:
+        - xmin: 5.0
+          xmax: 50.0
+          ymin: 1.15
+          ymax: 4.2
+          color: "#2CA02C"
+          text_x: 6.0
+          text_y: 3.7
+          text: |-
+            KCNQ1/LQTS anchor
+            N1≈1847, N2≈56885
+            meaningful mass at n≈5-50,
+            including recurrent n≈15-30
+        - xmin: 6.0
+          xmax: 18.0
+          ymin: 1.6
+          ymax: 6.5
+          color: "#9467BD"
+          text_x: 7.0
+          text_y: 5.8
+          text: |-
+            MYH7/HCM anchor
+            N1≈6179, N2≈60706
+            cluster at n≈6-15 plus
+            higher-count examples
+    legend:
+      description_template: >-
+        Two-panel heatmap of D1 = U_alt - U_null over the (n, x) grid, with a
+        diverging colour scale centred on zero and a break-even contour at D1 = 0.
+        The imbalanced panel carries two cohort-orientation boxes emitted from
+        manifest variables.
+      stats_template: >-
+        Computed from the same {reps.display}-replicate sweep used for the
+        tier-upgrade analytical figures, with seed {seed.display}. Zero-distortion cells account for
+        {net_zero_share.percent_0dp} of the decision table.
+      worked_example_template: >-
+        At (n = {net_example_gridA_n103_x2.coords.n}, x = {net_example_gridA_n103_x2.coords.x_display})
+        on Grid A, U_alt = {net_example_gridA_n103_x2.u_alt_display},
+        U_null = {net_example_gridA_n103_x2.u_null_display}, and
+        D1 = {net_example_gridA_n103_x2.display}. Only
+        {net_negative_cell_count.display} cells ({net_negative_cell_share.percent_2dp})
+        are net-negative, with minimum {net_most_negative.display}.
+      abbreviations: >-
+        D1, equal-weight net distortion metric; U_alt, pathogenic-enrichment-side
+        tier upgrade probability; U_null, neutral-boundary-side tier upgrade
+        probability.
+
+  figure08_replicate_divergence:
+    figure_id: F6
+    display_number: "6"
+    stable_id: replicate_lr_divergence_scatter
+    result_ids: ["replicate_lr_divergence"]
+    title_text: "Per-replicate likelihood-ratio scatter for three exemplar parameter cells"
+    figure_class: replicate_scatter
+    source_analysis_ids: ["replicate_divergence"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: ["replicate_alt_control", "replicate_alt_hot", "replicate_null_hot", "replicate_seed", "replicate_reps"]
+    theorem_refs: []
+    cohort_refs: []
+    render: {}
+    legend:
+      description_template: >-
+        Three-panel scatter plot of LR_fixed against LR_plug for three exemplar
+        cells selected programmatically from the sweep summaries: a near-no-effect
+        control, a high pathogenic-enrichment-side upgrade cell, and the highest
+        neutral-boundary-side harm cell.
+      stats_template: >-
+        {replicate_reps.display} replicates per exemplar cell with seed
+        {replicate_seed.display}. Exemplar selection is deterministic and recorded
+        in the replicate-divergence summary.
+      worked_example_template: >-
+        The high pathogenic-enrichment-side upgrade cell is
+        {replicate_alt_hot.coords.grid_label}, truth {replicate_alt_hot.truth_label},
+        n = {replicate_alt_hot.coords.n}, x = {replicate_alt_hot.coords.x_display},
+        with U = {replicate_alt_hot.display} and median LR inflation factor
+        {replicate_alt_hot.median_ratio_display}.
+      abbreviations: >-
+        LR_fixed, likelihood ratio at the fixed-margin endpoints; LR_plug,
+        likelihood ratio at the plug-in endpoints; U, tier-upgrade probability.
+
+  figureS01_leak_residual_validation:
+    figure_id: S3
+    display_number: "S3"
+    stable_id: leak_residual_histogram
+    result_ids: ["leak_residual_validation"]
+    title_text: "Numerical validation of the leak identity across the full parameter grid"
+    figure_class: leak_residual_histogram
+    source_analysis_ids: ["leak_residual"]
+    required_legend_fields: ["description", "stats", "worked_example", "abbreviations"]
+    quantity_refs: ["leak_residual_max_abs", "total_cells", "reps", "seed"]
+    theorem_refs: ["plugin_boundary_diff_eq_score"]
+    cohort_refs: []
+    render: {}
+    legend:
+      description_template: >-
+        Histogram of residuals mean_leak_sim - mean_leak_pred across the full
+        parameter grid, with Grid A and Grid B overlaid and a vertical reference
+        line at zero.
+      stats_template: >-
+        Historical Monte Carlo parity layer: {reps.display} replicates per cell across
+        {total_cells.display} cells and
+        seed {seed.display}.
+      worked_example_template: >-
+        The maximum absolute residual across the full grid is
+        {leak_residual_max_abs.display}, which is at floating-point precision scale.
+      abbreviations: >-
+        mean_leak_sim, Monte Carlo mean of the endpoint shift; mean_leak_pred,
+        analytical prediction from the leak identity.
+
+sections:
+  intro:
+    stable_id: intro
+    result_ids: ["primary_endpoint_dependence_claim", "exact_signed_tier_atlas"]
+    problem_template: |
+      This analytical review package examines the PS4-LR workflow as a single
+      claim chain and whether the neutral-boundary calibration can be
+      interpreted as fixed-hypothesis testing under the carrier-conditional
+      model. Within the Tavtigian Bayesian framework, PS4 contributes a
+      likelihood-ratio evidence element whose numerator and comparator
+      hypotheses must have fixed meanings. When the observed variant table is
+      used to move those hypothesis boundaries, the resulting value no longer
+      represents the intended evidence element.
+    method_template: |
+      We split the argument into formal and empirical layers:
+
+      - theorem-backed results from Lean-checkable algebra validation,
+      - an exact finite-sum atlas over {stage9_exact_signed_atlas_rows.display} declared
+        cells as the primary threshold-discordance layer,
+      - a historical Monte Carlo sweep retained for reproduction and parity only,
+      - and interpretation anchored to clinically relevant distortion regimes.
+
+      Tavtigian decision thresholds are the numerically material cutpoints in the scan: {supporting_cutpoint.display}, {moderate_cutpoint.display}, {strong_cutpoint.display}, {vstrong_cutpoint.display}. Tier assignment uses the exact powers of the evidence-point base; the displayed values are labels for those thresholds, not alternative computational values.
+    result_template: |
+      The calibrated endpoint is an outcome-dependent quantity:
+      `p_plug(1) - pi = -(a - n*pi) / (N - n)`.
+
+      The resulting tier discordance is not hypothetical. In the exact signed-tier
+      atlas, {stage9_exact_signed_nonzero_tier_change_cells.display} of
+      {stage9_exact_signed_atlas_rows.display} cells carry nonzero probability of a
+      Tavtigian-tier change, with a maximum of
+      {stage9_exact_signed_max_tier_change_probability.percent_1dp}. The change runs in
+      both directions: implemented-only upgrades in
+      {stage9_exact_signed_upgrade_cells.display} cells and implemented-only downgrades
+      in {stage9_exact_signed_downgrade_cells.display}.
+    discussion_template: |
+      The core issue is not the carrier-conditional likelihood itself, but the
+      hypothesis endpoint that is fed into downstream evidence decisions.
+
+  tier_distortion:
+    stable_id: tier_distortion
+    result_ids: ["exact_signed_tier_atlas", "alt_tier_upgrade_max"]
+    problem_template: |
+      The central scientific question is whether the endpoint construction changes
+      Tavtigian evidence-tier assignment relative to the fixed-cutoff reference on
+      the same observed count.
+    method_template: |
+      The primary threshold result is an exact finite-sum atlas over
+      {stage9_exact_signed_atlas_rows.display} declared cells. For each cell we sum
+      binomial probability mass over every possible case-carrier count and record any
+      signed tier change, implemented-only upgrade, and implemented-only downgrade.
+      Tier assignment uses the exact powers of the evidence-point base; the displayed
+      cutpoints {supporting_cutpoint.display}, {moderate_cutpoint.display},
+      {strong_cutpoint.display}, and {vstrong_cutpoint.display} are labels for those
+      thresholds, not alternative computational values.
+
+      Exact probabilities require no Monte Carlo confidence intervals. The historical
+      sweep reported below is a reproduction and parity layer only.
+    result_template: |
+      In the exact signed-tier atlas, the implemented and fixed-cutoff formulations
+      assign the same tier throughout
+      {stage9_exact_signed_zero_tier_change_cells.display} of
+      {stage9_exact_signed_atlas_rows.display} cells. The remaining
+      {stage9_exact_signed_nonzero_tier_change_cells.display} cells carry nonzero
+      tier-change probability, with a maximum of
+      {stage9_exact_signed_max_tier_change_probability.percent_2dp}.
+
+      The discordance is not one-directional. Implemented-only upgrades occur with
+      nonzero probability in {stage9_exact_signed_upgrade_cells.display} cells (maximum
+      {stage9_exact_signed_max_upgrade_probability.percent_2dp}), downgrades in
+      {stage9_exact_signed_downgrade_cells.display} cells (maximum
+      {stage9_exact_signed_max_downgrade_probability.percent_2dp}), and both directions
+      in {stage9_exact_signed_both_direction_cells.display}.
+
+      Historical Monte Carlo parity layer. The frozen {total_cells.display}-cell sweep
+      predates the exact-power cutpoint contract and is retained for reproduction and
+      parity only; its per-cell maxima are not the primary threshold result. Top cells
+      by pathogenic-enrichment-side upgrade rate in that sweep:
+
+      {top_u_alt_table_markdown.value}
+    discussion_template: |
+      A one-tier change can materially alter downstream ACMG combinatorics, so the
+      decision-relevant object is the probability of crossing a cutpoint rather than
+      the median LR ratio.
+
+      Because the atlas reports both directions, the claim is tier decalibration, not
+      global inflation: the endpoint construction moves tier assignment away from the
+      fixed-cutoff reference in
+      {stage9_exact_signed_nonzero_tier_change_cells.display} of
+      {stage9_exact_signed_atlas_rows.display} declared cells, in whichever direction
+      the two integration limits carry it. The result is exact over the declared
+      geometries, carrier totals, target values, and data-generating regimes, and is
+      not a statement about every possible study design.
+
+  null_side:
+    stable_id: null_side
+    result_ids: ["null_side_upgrade_max"]
+    problem_template: |
+      Secondary to the pathogenic-enrichment side, do neutral-boundary-generated
+      replicates also experience upward tier movement due to the same endpoint leak?
+    method_template: |
+      We recompute the same tier-upgrade contrast under `p = pi`, keeping the
+      threshold set {supporting_cutpoint.display}, {moderate_cutpoint.display},
+      {strong_cutpoint.display}, and {vstrong_cutpoint.display}.
+
+      This section reports the historical Monte Carlo parity layer, not the exact
+      atlas. Its per-cell maxima are retained for reproduction and parity only.
+    result_template: |
+      Top cells by neutral-boundary-side upgrade rate in the frozen
+      {total_cells.display}-cell sweep:
+
+      {top_u_null_table_markdown.value}
+    discussion_template: |
+      Neutral-boundary-side movement is smaller than pathogenic-enrichment-side
+      movement but still structured rather than random in the sparse-count regime.
+      The corresponding exact statement, including both tier-change directions, is
+      the signed-tier atlas reported in the tier-distortion section.
+
+  lr_geometry:
+    stable_id: lr_geometry
+    result_ids: ["lr_geometry_max_inflation"]
+    problem_template: |
+      The final question is where the boundary leak manifests most strongly over
+      `(n, x)` and study-design contrasts.
+    method_template: |
+      We use the historical Monte Carlo sweep geometry, retained for reproduction and
+      parity only. Median LR inflation is reported on the log2 scale, clipped to the
+      `[-20, 20]` reporting window to tolerate float underflow in extreme cells.
+      The maximum `log2(median LR_plug / LR_fixed)` across the pathogenic-enrichment grid is
+      `{lr_geometry_max_median_ratio.log2_display}`.
+    result_template: |
+      LR inflation concentrates in a distinct region, with geometry peaks at
+      `log2(median LR_plug / LR_fixed) = {lr_geometry_max_median_ratio.log2_display}`.
+      A representative geometry cell is at `n = {lr_geometry_example_gridA_n103_x2.coords.n}` and
+      `x = {lr_geometry_example_gridA_n103_x2.coords.x_display}`.
+    discussion_template: |
+      This figure is read alongside cutpoint-specific tier drift to show that
+      geometric lift and decision drift are coupled but not identical summaries.
+
+  net_distortion:
+    stable_id: net_distortion
+    result_ids: ["net_distortion_summary"]
+    problem_template: |
+      Can directional tier drift be expressed as a single summary over the same
+      geometry under a simple trade-off.
+    method_template: |
+      We evaluate `D_k = U_alt,k - lambda * U_null,k` as a decision-drift scalar,
+      with a baseline trade weight at the value currently in use. This is a
+      sensitivity summary over the historical Monte Carlo parity layer, not the
+      exact atlas.
+    result_template: |
+      Across the reported table, zero-distortion cells account for
+      {net_zero_share.percent_0dp} and there are {net_negative_cell_count.display}
+      net-negative cells (`{net_negative_cell_share.percent_2dp}`).
+      A representative draw is at `n = {net_example_gridA_n103_x2.coords.n}` and
+      `x = {net_example_gridA_n103_x2.coords.x_display}` with
+      `U_alt = {net_example_gridA_n103_x2.u_alt_display}` and
+      `U_null = {net_example_gridA_n103_x2.u_null_display}`.
+    discussion_template: |
+      The sign of `D_k` remains mostly positive in the default regime, with the
+      geometry of losses aligned to low-count, moderate-`x` cells.
+
+  worst_regimes:
+    stable_id: worst_regimes
+    result_ids: ["worst_regime_ranked_cells"]
+    problem_template: |
+      Which cells jointly dominate the three distortion summaries in the full
+      sweep output.
+    method_template: |
+      We materialise the top-ranked cells for each distortion axis for direct
+      inspection by readers. The ranking runs over the historical Monte Carlo parity
+      layer, retained for reproduction and parity only; the exact threshold result is
+      the signed-tier atlas reported in the tier-distortion section.
+    result_template: |
+      Worst-regime extracts from the frozen {total_cells.display}-cell sweep:
+
+      **Pathogenic-enrichment-side burden**
+
+      {worst_alt_table_markdown.value}
+
+      **Neutral-boundary-side harm**
+
+      {worst_null_table_markdown.value}
+
+      **Net distortion**
+
+      {worst_net_table_markdown.value}
+    discussion_template: |
+      The same sparse-count, moderate-OR-magnitude pattern appears in each axis when
+      sorted to the top percentile of reported distortions.
+
+  leak_residual:
+    stable_id: leak_residual
+    result_ids: ["leak_residual_validation"]
+    problem_template: |
+      The final check is whether the leak identity itself is numerically exact
+      across the full scan.
+    method_template: |
+      We compare the reported identity residual directly across the full grid.
+    result_template: |
+      Residuals are numerically negligible on the scan: the maximum absolute
+      residual is `{leak_residual_max_abs.display}`.
+    discussion_template: |
+      This numerical residual check is a machine-precision consistency check on
+      the algebraic identity.
+
+  correct_null:
+    stable_id: correct_null
+    result_ids: ["correct_neutral_endpoint"]
+    problem_template: |
+      The correct neutral anchor under the shared model is defined by the fully
+      expected carrier table and must recover a unit odds ratio at the neutral
+      boundary.
+    method_template: |
+      We formulate the expected neutral-boundary table at `p = pi` and solve the standard
+      likelihood-ratio identity for `OR0 = 1` under non-degenerate counts.
+    result_template: |
+      The corrected neutral endpoint is `p_0* = pi = N1/N` under the neutral
+      boundary definition, with study-conditioned neutral-boundary recovery at
+      this value.
+    discussion_template: |
+      This forms the comparison target for all downstream endpoint proposals.
+
+  self_confirming_validation:
+    stable_id: self_confirming_validation
+    result_ids: ["mixed_table_self_confirmation"]
+    problem_template: |
+      The published validation is interrogated to test whether it is an external
+      check or algebraic tautology.
+    method_template: |
+      A mixed-table construction is contrasted with a fully expected-table
+      construction, keeping symbols explicit and separating definition from check.
+    result_template: |
+      The mixed-table workflow yields self-confirming equality for target OR values by construction.
+    discussion_template: |
+      The observed non-carrier row is therefore reused in a way that masks the
+      distinction between endpoint construction and validation.
+
+  leak_identity:
+    stable_id: leak_identity
+    result_ids: ["endpoint_leak_identity"]
+    problem_template: |
+      The leak is quantified by comparing the published endpoint against the study-
+      conditioned anchor under shared observed sample totals.
+    method_template: |
+      We use the identity
+      `p_plug(1) - pi = -(a - n*pi) / (N - n)` and interpret its score-like
+      deviation term.
+    result_template: |
+      The leak is linear in the centered sufficient statistic and therefore
+      directional in the observed variant signal.
+    discussion_template: |
+      The direction of the shift aligns with the empirical signal direction of the
+      carrier evidence, so the leak is not averaging away in the targeted regime.
+
+  directionality:
+    stable_id: directionality
+    result_ids: ["endpoint_leak_directionality"]
+    problem_template: |
+      We ask whether the endpoint shift is directionally stable in the observed
+      carrier signal.
+    method_template: |
+      The finite-difference argument shows monotone movement of the published
+      endpoint with respect to the sufficient statistic `a`.
+    result_template: |
+      For fixed study totals and target OR, the implemented target cutoff moves
+      downward as the observed case-carrier count increases.
+    discussion_template: |
+      The cutoff movement is directional in parameter space; its net effect on
+      the integrated score depends on both cutoffs and is evaluated separately.
+
+  fixed_boundary:
+    stable_id: fixed_boundary
+    result_ids: ["fixed_margin_endpoint"]
+    problem_template: |
+      The construction asks whether a study-conditioned fixed-cutoff replacement
+      exists under the same likelihood assumptions.
+    method_template: |
+      We derive the implied quadratic condition on `p` from `OR = x` and keep the
+      admissible root as the selected construction.
+    result_template: |
+      Conditional on fixed study margins, carrier total, and target OR, the
+      fixed-cutoff construction contains neither `a` nor `b` and recovers the
+      study-conditioned neutral cutoff at the neutral target. A same-row
+      data-derived target OR remains data-derived even when held fixed between
+      the compared cutoff constructions.
+    discussion_template: |
+      This provides a drop-in replacement with the same likelihood ingredients
+      but without outcome-dependent endpoint movement.
+
+  not_profile_likelihood:
+    stable_id: not_profile_likelihood
+    result_ids: ["profile_likelihood_scope"]
+    problem_template: |
+      A common defence is that the method behaves like profile likelihood.
+    method_template: |
+      We contrast standard profile-likelihood logic with an endpoint rule that makes
+      the target depend on its own sufficient statistic.
+    result_template: |
+      Under the shared model, the published rule is not a standard profile-
+      likelihood construction because the interest endpoint is outcome-dependent.
+    discussion_template: |
+      The same identity form that blocks empirical self-validation also blocks
+      the profile-likelihood interpretation.
+
+  replicate_divergence:
+    stable_id: replicate_divergence
+    result_ids: ["replicate_lr_divergence"]
+    problem_template: |
+      We test whether observed distortion is a Monte Carlo averaging effect or
+      present at replicate granularity.
+    method_template: |
+      We inspect paired replicate trajectories near threshold geometry and report
+      relative tier movement without averaging them away.
+    result_template: |
+      Per-replicate trajectories show concentrated movement across decision
+      thresholds in the same regimes identified in section-level summaries.
+    discussion_template: |
+      This supports that the reported distortion is a structural consequence of
+      the endpoint construction, not a Monte Carlo visualisation artefact.
+
+  clinical_overlap:
+    stable_id: clinical_overlap
+    result_ids: ["stage6_stage8_clinical_overlay"]
+    problem_template: |
+      We check whether the exact failure-space atlas and the promoted frozen
+      Stage 8 full-panel assay place real-world evidence settings inside the
+      same decision-distortion regime.
+    method_template: |
+      The exact finite-sum atlas maps the declared cohort, carrier-count,
+      target-OR, and truth-regime cells. The empirical full-panel sensitivity
+      analysis covers
+      {stage8_full_panel_gene_count.display} GLR-compatible genes and
+      {stage8_full_panel_dyad_count.display} gene-disease dyads, with
+      variant-level evaluations and class-burden evaluations reported
+      separately. This is a
+      target-OR selection-rule sensitivity analysis: for each target-OR
+      selection rule, the selected target OR is held identical between the
+      implemented outcome-dependent and fixed-region formulations. The
+      full-panel target-rule sensitivity table excludes
+      {stage8_excluded_gene_count.display} non-GLR-compatible
+      genes ({stage8_excluded_gene_list.display}) from the denominator.
+    result_template: |
+      The empirical full-panel sensitivity analysis compares fixed-region and
+      implemented Tavtigian-tier assignments under alternative target-OR
+      selection rules at each analysis level. In the row-derived variant-level
+      `P_MLE` condition, {stage8_variant_mle_disagree_count.display} of
+      {stage8_variant_mle_denominator.display} admissible unique clinical
+      comparisons have a Tavtigian-tier change
+      ({stage8_variant_mle_disagree_fraction.percent_1dp}). The estimable
+      dataset-derived gene/dyad anchor reports
+      {stage8_variant_anchor_chained_disagree_count.display} of
+      {stage8_variant_anchor_chained_denominator.display}
+      ({stage8_variant_anchor_chained_disagree_fraction.percent_2dp}). These
+      native fractions use target-rule-specific eligible denominators and are
+      not a paired ranking.
+    discussion_template: |
+      The empirical full-panel sensitivity analysis is a frozen empirical
+      relevance overlay, not a clinical-harm
+      estimate, per-variant reclassification claim, or single universal
+      disagreement rate. The ClinVar-only anchor
+      rule is {stage8_clinvar_anchor_status.display} for the promoted frozen
+      full-panel run, so ClinVar anchoring is disclosed as non-estimable rather
+      than treated as informative sensitivity. The Stage 6 Monte Carlo parity
+      audit used {stage6_mc_rows.display} sampled rows and
+      {stage6_mc_reps.display} replicates; it validates parity against the exact
+      atlas but is not the epistemic source for atlas probabilities.
+
+  diagnosis:
+    stable_id: diagnosis
+    result_ids: ["endpoint_defect_diagnosis"]
+    problem_template: |
+      We now identify the exact object being rejected and the retained object.
+    method_template: |
+      The argument stack is: incorrect data dependence in the hypothesis endpoint,
+      algebraic leak identity, and fixed-margin endpoint replacement consistency.
+    result_template: |
+      The core diagnosis is an endpoint-level flaw under the tested risk model,
+      with the likelihood family itself retained as the valid component.
+    discussion_template: |
+      This leads to the narrow and actionable recommendation: keep the likelihood
+      model, replace only the outcome-dependent endpoint rule.
+
+  validation_stack:
+    stable_id: validation_stack
+    result_ids: ["validation_stack_crosswalk"]
+    problem_template: |
+      We close the review surface by showing how derivation, formal checks, and
+      sweep summaries are distinct evidence layers.
+    method_template: |
+      Formal statements are machine-checked in Lean, while simulations quantify
+      practical decision movement.
+    result_template: |
+      The proof crosswalk and simulation stack are both rendered in this document
+      output and support separate reproducibility claims.
+    discussion_template: |
+      This separation prevents over-claiming by the formal layer and keeps the
+      simulation layer anchored to an explicitly separate role.

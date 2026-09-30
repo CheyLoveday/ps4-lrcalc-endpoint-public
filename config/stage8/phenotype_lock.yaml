@@ -1,0 +1,683 @@
+# Stage 8 phenotype lock per (gene, anchor disease family).
+# Label format matches AZ PheWAS / UKB conventions:
+#   <field>#<icd>#<label>   e.g. 41202#C50#Malignant neoplasm of breast
+#   Union#<icd>#<label>     multi-source union (40006 + 41202 + ...)
+#   Union#Block <range>#... rolled-up ICD-10 block
+# Field codes: 40001=primary cause of death, 40002=contributory cause,
+#   40006=cancer registry ICD-10, 41202=HES primary diagnoses,
+#   20001=self-report cancer, 20002=self-report non-cancer illness.
+# Carriers are PS4-eligible only if they bear at least one admissible label.
+
+BRCA1_HBOC:
+  gene: BRCA1
+  anchor_disease_family: hereditary_breast_ovarian_cancer
+  mondo_id: MONDO:0011450
+  admissible_phenotype_labels:
+    - "Union#C50#Malignant neoplasm of breast"
+    - "Union#Block C50-C50#C50-C50 Malignant neoplasm of breast"
+    - "Union#C56#Malignant neoplasm of ovary"
+    - "Union#C57#Malignant neoplasm of other and unspecified female genital organs"
+    - "Union#D05#Carcinoma in situ of breast"
+    - "Union#Z853#Personal history of malignant neoplasm of breast"
+    - "40006#C50#Malignant neoplasm of breast"
+    - "40006#C56#Malignant neoplasm of ovary"
+    - "41202#C50#Malignant neoplasm of breast"
+    - "41202#C56#Malignant neoplasm of ovary"
+    - "20001#1002#breast cancer"
+    - "20001#1039#ovarian cancer"
+  icd10_blocks: [C50, C56, C57, D05, Z853]
+  provenance: "ClinGen HBOC VCEP Definitive; OMIM 604370; AZ PheWAS bona-fide hits"
+
+BRCA2_HBOC:
+  gene: BRCA2
+  anchor_disease_family: hereditary_breast_ovarian_cancer_extended
+  mondo_id: MONDO:0012933
+  admissible_phenotype_labels:
+    - "Union#C50#Malignant neoplasm of breast"
+    - "Union#Block C50-C50#C50-C50 Malignant neoplasm of breast"
+    - "Union#C56#Malignant neoplasm of ovary"
+    - "Union#C25#Malignant neoplasm of pancreas"
+    - "Union#C61#Malignant neoplasm of prostate"
+    - "Union#D05#Carcinoma in situ of breast"
+    - "40006#C50#Malignant neoplasm of breast"
+    - "40006#C56#Malignant neoplasm of ovary"
+    - "40006#C25#Malignant neoplasm of pancreas"
+    - "40006#C61#Malignant neoplasm of prostate"
+    - "41202#C50#Malignant neoplasm of breast"
+    - "41202#C56#Malignant neoplasm of ovary"
+    - "41202#C25#Malignant neoplasm of pancreas"
+    - "41202#C61#Malignant neoplasm of prostate"
+    - "20001#1002#breast cancer"
+    - "20001#1039#ovarian cancer"
+    - "20001#1044#prostate cancer"
+  icd10_blocks: [C50, C56, C25, C61, D05]
+  provenance: "ClinGen HBOC VCEP Definitive; OMIM 600185; male-breast C50 in males captured via 41202#C50"
+
+PALB2_HBOC:
+  gene: PALB2
+  anchor_disease_family: hereditary_breast_pancreatic_cancer
+  mondo_id: MONDO:0012881
+  admissible_phenotype_labels:
+    - "Union#C50#Malignant neoplasm of breast"
+    - "Union#Block C50-C50#C50-C50 Malignant neoplasm of breast"
+    - "Union#C25#Malignant neoplasm of pancreas"
+    - "Union#D05#Carcinoma in situ of breast"
+    - "40006#C50#Malignant neoplasm of breast"
+    - "40006#C25#Malignant neoplasm of pancreas"
+    - "41202#C50#Malignant neoplasm of breast"
+    - "41202#C25#Malignant neoplasm of pancreas"
+    - "20001#1002#breast cancer"
+  icd10_blocks: [C50, C25, D05]
+  provenance: "ClinGen HBOP VCEP Definitive (breast) / Strong (pancreatic); OMIM 610355"
+
+ATM_HBOC:
+  gene: ATM
+  anchor_disease_family: hereditary_breast_cancer_atm
+  mondo_id: MONDO:0011967
+  admissible_phenotype_labels:
+    - "Union#C50#Malignant neoplasm of breast"
+    - "Union#Block C50-C50#C50-C50 Malignant neoplasm of breast"
+    - "Union#C25#Malignant neoplasm of pancreas"
+    - "Union#Z803#Family history of malignant neoplasm of breast"
+    - "Union#Z853#Personal history of malignant neoplasm of breast"
+    - "40006#C50#Malignant neoplasm of breast"
+    - "40006#C25#Malignant neoplasm of pancreas"
+    - "41202#C50#Malignant neoplasm of breast"
+    - "41202#C25#Malignant neoplasm of pancreas"
+    - "20001#1002#breast cancer"
+  icd10_blocks: [C50, C25]
+  provenance: "ClinGen HBOP VCEP Moderate; OMIM 607585; A-T (G111) excluded since heterozygous PS4 anchor is breast/pancreatic"
+
+CHEK2_HBOC:
+  gene: CHEK2
+  anchor_disease_family: hereditary_breast_cancer_chek2
+  mondo_id: MONDO:0013692
+  admissible_phenotype_labels:
+    - "Union#C50#Malignant neoplasm of breast"
+    - "Union#Block C50-C50#C50-C50 Malignant neoplasm of breast"
+    - "Union#C61#Malignant neoplasm of prostate"
+    - "Union#D075#Carcinoma in situ of prostate"
+    - "Union#C18#Malignant neoplasm of colon"
+    - "Union#C19#Malignant neoplasm of rectosigmoid junction"
+    - "Union#C20#Malignant neoplasm of rectum"
+    - "40006#C50#Malignant neoplasm of breast"
+    - "40006#C61#Malignant neoplasm of prostate"
+    - "41202#C50#Malignant neoplasm of breast"
+    - "41202#C61#Malignant neoplasm of prostate"
+    - "41202#C18#Malignant neoplasm of colon"
+    - "41202#C19#Malignant neoplasm of rectosigmoid junction"
+    - "41202#C20#Malignant neoplasm of rectum"
+    - "20001#1002#breast cancer"
+    - "20001#1044#prostate cancer"
+    - "20001#1020#large bowel cancer|colorectal cancer"
+    - "20001#1022#colon cancer|sigmoid cancer"
+  icd10_blocks: [C50, C61, D075, C18, C19, C20]
+  provenance: "ClinGen HBOP VCEP Definitive (breast); CHEK2-prostate Strong; CRC moderate"
+
+MLH1_LYNCH:
+  gene: MLH1
+  anchor_disease_family: lynch_syndrome
+  mondo_id: MONDO:0007695
+  admissible_phenotype_labels:
+    - "Union#C18#Malignant neoplasm of colon"
+    - "Union#C19#Malignant neoplasm of rectosigmoid junction"
+    - "Union#C20#Malignant neoplasm of rectum"
+    - "Union#Block C15-C26#C15-C26 Malignant neoplasms of digestive organs"
+    - "Union#C54#Malignant neoplasm of corpus uteri"
+    - "Union#C541#Malignant neoplasm: Endometrium"
+    - "Union#C56#Malignant neoplasm of ovary"
+    - "Union#C16#Malignant neoplasm of stomach"
+    - "Union#C67#Malignant neoplasm of bladder"
+    - "Union#C65#Malignant neoplasm of renal pelvis"
+    - "40006#C18#Malignant neoplasm of colon"
+    - "40006#C54#Malignant neoplasm of corpus uteri"
+    - "41202#C18#Malignant neoplasm of colon"
+    - "41202#C54#Malignant neoplasm of corpus uteri"
+    - "20001#1020#large bowel cancer|colorectal cancer"
+    - "20001#1022#colon cancer|sigmoid cancer"
+    - "20001#1040#uterine|endometrial cancer"
+  icd10_blocks: [C18, C19, C20, C54, C56, C16, C67, C65]
+  provenance: "ClinGen Lynch VCEP Definitive; OMIM 120435"
+  ps4_eligible_under_vcep: false
+  ps4_eligibility_note: "InSiGHT VCEP disables PS4; phenotype lock retained for PP4 substitute analysis"
+
+MSH2_LYNCH:
+  gene: MSH2
+  anchor_disease_family: lynch_syndrome
+  mondo_id: MONDO:0008996
+  admissible_phenotype_labels:
+    - "Union#C18#Malignant neoplasm of colon"
+    - "Union#C19#Malignant neoplasm of rectosigmoid junction"
+    - "Union#C20#Malignant neoplasm of rectum"
+    - "Union#Block C15-C26#C15-C26 Malignant neoplasms of digestive organs"
+    - "Union#C54#Malignant neoplasm of corpus uteri"
+    - "Union#C541#Malignant neoplasm: Endometrium"
+    - "Union#C56#Malignant neoplasm of ovary"
+    - "Union#C16#Malignant neoplasm of stomach"
+    - "Union#C67#Malignant neoplasm of bladder"
+    - "Union#C65#Malignant neoplasm of renal pelvis"
+    - "41202#C18#Malignant neoplasm of colon"
+    - "41202#C54#Malignant neoplasm of corpus uteri"
+    - "20001#1020#large bowel cancer|colorectal cancer"
+    - "20001#1040#uterine|endometrial cancer"
+  icd10_blocks: [C18, C19, C20, C54, C56, C16, C67, C65]
+  provenance: "ClinGen Lynch VCEP Definitive; OMIM 609309"
+  ps4_eligible_under_vcep: false
+  ps4_eligibility_note: "InSiGHT VCEP disables PS4"
+
+MSH6_LYNCH:
+  gene: MSH6
+  anchor_disease_family: lynch_syndrome_endometrial_weighted
+  mondo_id: MONDO:0013699
+  admissible_phenotype_labels:
+    - "Union#C54#Malignant neoplasm of corpus uteri"
+    - "Union#C541#Malignant neoplasm: Endometrium"
+    - "Union#C549#Malignant neoplasm: Corpus uteri unspecified"
+    - "Union#C18#Malignant neoplasm of colon"
+    - "Union#C20#Malignant neoplasm of rectum"
+    - "Union#Block C15-C26#C15-C26 Malignant neoplasms of digestive organs"
+    - "Union#C56#Malignant neoplasm of ovary"
+    - "41202#C54#Malignant neoplasm of corpus uteri"
+    - "41202#C541#Malignant neoplasm: Endometrium"
+    - "41202#C18#Malignant neoplasm of colon"
+    - "20001#1040#uterine|endometrial cancer"
+    - "20001#1020#large bowel cancer|colorectal cancer"
+  icd10_blocks: [C54, C18, C20, C56]
+  provenance: "ClinGen Lynch VCEP Definitive; endometrial weighting per Dominguez-Valentin 2020"
+  ps4_eligible_under_vcep: false
+  ps4_eligibility_note: "InSiGHT VCEP disables PS4"
+
+PMS2_LYNCH:
+  gene: PMS2
+  anchor_disease_family: lynch_syndrome
+  mondo_id: MONDO:0011110
+  admissible_phenotype_labels:
+    - "Union#C18#Malignant neoplasm of colon"
+    - "Union#C19#Malignant neoplasm of rectosigmoid junction"
+    - "Union#C20#Malignant neoplasm of rectum"
+    - "Union#Block C15-C26#C15-C26 Malignant neoplasms of digestive organs"
+    - "Union#C54#Malignant neoplasm of corpus uteri"
+    - "Union#C541#Malignant neoplasm: Endometrium"
+    - "41202#C18#Malignant neoplasm of colon"
+    - "41202#C54#Malignant neoplasm of corpus uteri"
+    - "40006#C18#Malignant neoplasm of colon"
+    - "40006#C54#Malignant neoplasm of corpus uteri"
+    - "20001#1020#large bowel cancer|colorectal cancer"
+    - "20001#1022#colon cancer|sigmoid cancer"
+  icd10_blocks: [C18, C19, C20, C54]
+  provenance: "ClinGen Lynch VCEP Strong; OMIM 600259"
+  ps4_eligible_under_vcep: false
+  ps4_eligibility_note: "InSiGHT VCEP disables PS4; PMS2CL pseudogene calling caveat"
+
+MYH7_HCM:
+  gene: MYH7
+  anchor_disease_family: hypertrophic_cardiomyopathy
+  mondo_id: MONDO:0005045
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I421#Obstructive hypertrophic cardiomyopathy"
+    - "Union#I422#Other hypertrophic cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "Union#I420#Dilated cardiomyopathy"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I421#Obstructive hypertrophic cardiomyopathy"
+    - "41202#I422#Other hypertrophic cardiomyopathy"
+    - "40001#I42#Cardiomyopathy"
+    - "20002#1588#hypertrophic cardiomyopathy (hcm | hocm)"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I421, I422, I429, I42, I420]
+  provenance: "ClinGen HCM/DCM VCEPs Definitive (HCM) and Limited (DCM)"
+
+MYBPC3_HCM:
+  gene: MYBPC3
+  anchor_disease_family: hypertrophic_cardiomyopathy
+  mondo_id: MONDO:0005045
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I421#Obstructive hypertrophic cardiomyopathy"
+    - "Union#I422#Other hypertrophic cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I421#Obstructive hypertrophic cardiomyopathy"
+    - "41202#I422#Other hypertrophic cardiomyopathy"
+    - "40001#I42#Cardiomyopathy"
+    - "20002#1588#hypertrophic cardiomyopathy (hcm | hocm)"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I421, I422, I429, I42]
+  provenance: "ClinGen HCM VCEP Definitive; OMIM 600958"
+
+DSP_ACM:
+  gene: DSP
+  anchor_disease_family: arrhythmogenic_cardiomyopathy
+  mondo_id: MONDO:0016587
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I428#Other cardiomyopathies"
+    - "Union#I420#Dilated cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I428#Other cardiomyopathies"
+    - "41202#I420#Dilated cardiomyopathy"
+    - "40002#I42#Cardiomyopathy"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I42, I428, I420, I429]
+  provenance: "ClinGen ACM VCEP Definitive; ARVC has no standalone ICD-10 code; I428 used as closest match. Skin/hair (Carvajal/woolly-hair) intentionally omitted as PS4 anchor."
+  imperfect_match: true
+  imperfect_match_reason: "ARVC has no dedicated ICD-10 code; rolled to I428"
+
+LMNA_DCM_CONDUCTION:
+  gene: LMNA
+  anchor_disease_family: dilated_cardiomyopathy_with_conduction_disease
+  mondo_id: MONDO:0013426
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I420#Dilated cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "Union#I44#Atrioventricular and left bundle-branch block"
+    - "Union#I440#Atrioventricular block first degree"
+    - "Union#I441#Atrioventricular block second degree"
+    - "Union#I442#Atrioventricular block complete"
+    - "Union#I447#Left bundle-branch block unspecified"
+    - "Union#I50#Heart failure"
+    - "Union#I500#Congestive heart failure"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I420#Dilated cardiomyopathy"
+    - "41202#I44#Atrioventricular and left bundle-branch block"
+    - "40001#I420#Dilated cardiomyopathy"
+  icd10_blocks: [I420, I42, I44, I50]
+  provenance: "ClinGen DCM VCEP Definitive; LMNA-DCM-conduction phenotype (Captur 2018). EDMD/lipodystrophy excluded."
+
+PKP2_ARVC:
+  gene: PKP2
+  anchor_disease_family: arrhythmogenic_right_ventricular_cardiomyopathy
+  mondo_id: MONDO:0011459
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I428#Other cardiomyopathies"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "Union#I472#Ventricular tachycardia"
+    - "Union#I46#Cardiac arrest"
+    - "Union#I49#Other cardiac arrhythmias"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I428#Other cardiomyopathies"
+    - "41202#I472#Ventricular tachycardia"
+  icd10_blocks: [I42, I428, I429, I472, I46, I49]
+  provenance: "ClinGen ACM VCEP Definitive; ARVC has no standalone ICD-10; I428 + I472 ventricular-arrhythmia rollup"
+  imperfect_match: true
+  imperfect_match_reason: "ARVC has no dedicated ICD-10 code; rolled to I428 + I472"
+
+TTN_DCM:
+  gene: TTN
+  anchor_disease_family: dilated_cardiomyopathy
+  mondo_id: MONDO:0013171
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I420#Dilated cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "Union#I50#Heart failure"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I420#Dilated cardiomyopathy"
+    - "40002#I42#Cardiomyopathy"
+    - "40002#I420#Dilated cardiomyopathy"
+    - "40001#I420#Dilated cardiomyopathy"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I420, I42, I429]
+  provenance: "ClinGen DCM VCEP Definitive (TTN truncating); skeletal myopathies excluded as PS4 anchor"
+
+ACTA2_TAA:
+  gene: ACTA2
+  anchor_disease_family: thoracic_aortic_aneurysm
+  mondo_id: MONDO:0019625
+  admissible_phenotype_labels:
+    - "Union#I71#Aortic aneurysm and dissection"
+    - "Union#I711#Thoracic aortic aneurysm ruptured"
+    - "Union#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "41202#I71#Aortic aneurysm and dissection"
+    - "41202#I711#Thoracic aortic aneurysm ruptured"
+    - "41202#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "40001#I71#Aortic aneurysm and dissection"
+    - "20002#1492#aortic aneurysm"
+  icd10_blocks: [I71, I711, I712]
+  provenance: "ClinGen TAA VCEP Definitive; OMIM 102620; canonical raredmg"
+
+ACTC1_HCM:
+  gene: ACTC1
+  anchor_disease_family: hypertrophic_cardiomyopathy
+  mondo_id: MONDO:0005045
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I421#Obstructive hypertrophic cardiomyopathy"
+    - "Union#I422#Other hypertrophic cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I421#Obstructive hypertrophic cardiomyopathy"
+    - "41202#I422#Other hypertrophic cardiomyopathy"
+    - "40001#I42#Cardiomyopathy"
+    - "20002#1588#hypertrophic cardiomyopathy (hcm | hocm)"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I421, I422, I429, I42]
+  provenance: "ClinGen Cardiomyopathy VCEP Definitive; OMIM 102540; canonical raredmg"
+
+CDH1_HDGC:
+  gene: CDH1
+  anchor_disease_family: hereditary_diffuse_gastric_lobular_breast_cancer
+  mondo_id: MONDO:0007648
+  admissible_phenotype_labels:
+    - "Union#C16#Malignant neoplasm of stomach"
+    - "Union#D00#Carcinoma in situ of oral cavity, oesophagus and stomach"
+    - "Union#C501#Malignant neoplasm: Central portion of breast"
+    - "Union#C504#Malignant neoplasm: Upper-outer quadrant of breast"
+    - "40006#C16#Malignant neoplasm of stomach"
+    - "40006#C501#Malignant neoplasm: Central portion of breast"
+    - "40006#C504#Malignant neoplasm: Upper-outer quadrant of breast"
+    - "41202#C16#Malignant neoplasm of stomach"
+    - "41202#C501#Malignant neoplasm: Central portion of breast"
+    - "41202#C504#Malignant neoplasm: Upper-outer quadrant of breast"
+    - "20001#1018#stomach cancer"
+  icd10_blocks: [C16, D00, C501, C504]
+  provenance: "ClinGen HDGC VCEP Definitive; OMIM 192090; ptv canonical class"
+
+DSC2_ACM:
+  gene: DSC2
+  anchor_disease_family: arrhythmogenic_cardiomyopathy
+  mondo_id: MONDO:0016587
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I428#Other cardiomyopathies"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "Union#I472#Ventricular tachycardia"
+    - "Union#I46#Cardiac arrest"
+    - "Union#I49#Other cardiac arrhythmias"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I428#Other cardiomyopathies"
+    - "41202#I472#Ventricular tachycardia"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I42, I428, I429, I472, I46, I49]
+  provenance: "ClinGen ARVC GCEP Definitive; OMIM 125645; ptv canonical class"
+  imperfect_match: true
+  imperfect_match_reason: "ARVC has no dedicated ICD-10 code; rolled to I428 + I472 ventricular-arrhythmia capture"
+
+DSG2_ACM:
+  gene: DSG2
+  anchor_disease_family: arrhythmogenic_cardiomyopathy
+  mondo_id: MONDO:0016587
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I428#Other cardiomyopathies"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "Union#I472#Ventricular tachycardia"
+    - "Union#I46#Cardiac arrest"
+    - "Union#I49#Other cardiac arrhythmias"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I428#Other cardiomyopathies"
+    - "41202#I472#Ventricular tachycardia"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I42, I428, I429, I472, I46, I49]
+  provenance: "ClinGen ARVC GCEP Definitive; OMIM 125671; ptv canonical class"
+  imperfect_match: true
+  imperfect_match_reason: "ARVC has no dedicated ICD-10 code; rolled to I428 + I472 ventricular-arrhythmia capture"
+
+FBN1_MARFAN:
+  gene: FBN1
+  anchor_disease_family: marfan_syndrome_and_thoracic_aortic_aneurysm
+  mondo_id: MONDO:0007947
+  admissible_phenotype_labels:
+    - "Union#Q874#Marfan syndrome"
+    - "Union#I71#Aortic aneurysm and dissection"
+    - "Union#I711#Thoracic aortic aneurysm ruptured"
+    - "Union#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "41202#Q874#Marfan syndrome"
+    - "41202#I71#Aortic aneurysm and dissection"
+    - "41202#I711#Thoracic aortic aneurysm ruptured"
+    - "41202#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "40001#I71#Aortic aneurysm and dissection"
+    - "20002#1492#aortic aneurysm"
+  icd10_blocks: [Q874, I71, I711, I712]
+  provenance: "ClinGen Marfan VCEP Definitive; OMIM 134797; flexdmg canonical class"
+
+FLNC_CARDIOMYOPATHY:
+  gene: FLNC
+  anchor_disease_family: filaminopathy_cardiomyopathy
+  mondo_id: MONDO:0005045
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I420#Dilated cardiomyopathy"
+    - "Union#I421#Obstructive hypertrophic cardiomyopathy"
+    - "Union#I422#Other hypertrophic cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I420#Dilated cardiomyopathy"
+    - "41202#I421#Obstructive hypertrophic cardiomyopathy"
+    - "41202#I422#Other hypertrophic cardiomyopathy"
+    - "40001#I42#Cardiomyopathy"
+    - "40001#I420#Dilated cardiomyopathy"
+    - "20002#1588#hypertrophic cardiomyopathy (hcm | hocm)"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I42, I420, I421, I422, I429]
+  provenance: "ClinGen Cardiomyopathy VCEP Definitive; OMIM 102565; raredmg+ptv mixed canonical class across DCM and HCM dyads"
+
+HNF1A_MODY:
+  gene: HNF1A
+  anchor_disease_family: maturity_onset_diabetes_of_the_young
+  mondo_id: MONDO:0007451
+  admissible_phenotype_labels:
+    - "Union#Block E10-E14#E10-E14 Diabetes mellitus"
+    - "Union#E11#Type 2 diabetes mellitus"
+    - "Union#E13#Other specified diabetes mellitus"
+    - "Union#E10#Type 1 diabetes mellitus"
+    - "Union#E14#Unspecified diabetes mellitus"
+    - "41202#E11#Type 2 diabetes mellitus"
+    - "41202#E13#Other specified diabetes mellitus"
+    - "41202#E14#Unspecified diabetes mellitus"
+    - "20002#1220#diabetes"
+    - "20002#1223#type 2 diabetes"
+  icd10_blocks: [E10, E11, E13, E14]
+  provenance: "ClinGen Monogenic Diabetes VCEP Definitive; OMIM 142410; ptv canonical class"
+
+LDLR_FH:
+  gene: LDLR
+  anchor_disease_family: familial_hypercholesterolaemia
+  mondo_id: MONDO:0007750
+  admissible_phenotype_labels:
+    - "Union#E78#Disorders of lipoprotein metabolism and other lipidaemias"
+    - "Union#E780#Pure hypercholesterolaemia"
+    - "Union#I20#Angina pectoris"
+    - "Union#I21#Acute myocardial infarction"
+    - "Union#I22#Subsequent myocardial infarction"
+    - "Union#I23#Certain current complications following acute myocardial infarction"
+    - "Union#I24#Other acute ischaemic heart diseases"
+    - "Union#I25#Chronic ischaemic heart disease"
+    - "Union#I252#Old myocardial infarction"
+    - "41202#E78#Disorders of lipoprotein metabolism and other lipidaemias"
+    - "41202#E780#Pure hypercholesterolaemia"
+    - "41202#I20#Angina pectoris"
+    - "41202#I21#Acute myocardial infarction"
+    - "41202#I25#Chronic ischaemic heart disease"
+    - "40001#I21#Acute myocardial infarction"
+    - "40001#I25#Chronic ischaemic heart disease"
+    - "20002#1473#high cholesterol"
+    - "20002#1074#angina"
+    - "20002#1075#heart attack/myocardial infarction"
+  icd10_blocks: [E78, E780, I20, I21, I22, I23, I24, I25, I252]
+  provenance: "ClinGen FH VCEP Definitive; OMIM 606945; ptv canonical class; CAD/MI/hyperlipidaemia multi-anchor"
+
+MYL2_HCM:
+  gene: MYL2
+  anchor_disease_family: hypertrophic_cardiomyopathy
+  mondo_id: MONDO:0005045
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I421#Obstructive hypertrophic cardiomyopathy"
+    - "Union#I422#Other hypertrophic cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I421#Obstructive hypertrophic cardiomyopathy"
+    - "41202#I422#Other hypertrophic cardiomyopathy"
+    - "40001#I42#Cardiomyopathy"
+    - "20002#1588#hypertrophic cardiomyopathy (hcm | hocm)"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I421, I422, I429, I42]
+  provenance: "ClinGen Cardiomyopathy VCEP Definitive; OMIM 160781; raredmg canonical class"
+
+MYL3_HCM:
+  gene: MYL3
+  anchor_disease_family: hypertrophic_cardiomyopathy
+  mondo_id: MONDO:0005045
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I421#Obstructive hypertrophic cardiomyopathy"
+    - "Union#I422#Other hypertrophic cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I421#Obstructive hypertrophic cardiomyopathy"
+    - "41202#I422#Other hypertrophic cardiomyopathy"
+    - "40001#I42#Cardiomyopathy"
+    - "20002#1588#hypertrophic cardiomyopathy (hcm | hocm)"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I421, I422, I429, I42]
+  provenance: "ClinGen Cardiomyopathy VCEP Definitive; OMIM 160790; raredmg canonical class"
+
+PTEN_PHTS:
+  gene: PTEN
+  anchor_disease_family: pten_hamartoma_tumour_syndrome
+  mondo_id: MONDO:0017623
+  admissible_phenotype_labels:
+    - "Union#C50#Malignant neoplasm of breast"
+    - "Union#Block C50-C50#C50-C50 Malignant neoplasm of breast"
+    - "Union#D05#Carcinoma in situ of breast"
+    - "Union#C54#Malignant neoplasm of corpus uteri"
+    - "Union#C55#Malignant neoplasm of uterus part unspecified"
+    - "Union#C541#Malignant neoplasm: Endometrium"
+    - "Union#C73#Malignant neoplasm of thyroid gland"
+    - "40006#C50#Malignant neoplasm of breast"
+    - "40006#C54#Malignant neoplasm of corpus uteri"
+    - "40006#C73#Malignant neoplasm of thyroid gland"
+    - "41202#C50#Malignant neoplasm of breast"
+    - "41202#C54#Malignant neoplasm of corpus uteri"
+    - "41202#C73#Malignant neoplasm of thyroid gland"
+    - "20001#1002#breast cancer"
+    - "20001#1040#uterine|endometrial cancer"
+    - "20001#1065#thyroid cancer"
+  icd10_blocks: [C50, D05, C54, C55, C73]
+  provenance: "ClinGen PHTS VCEP Definitive; OMIM 601728; ptv canonical class; Cowden syndrome multi-anchor (breast/endometrial/thyroid)"
+
+RBM20_DCM:
+  gene: RBM20
+  anchor_disease_family: dilated_cardiomyopathy
+  mondo_id: MONDO:0013171
+  admissible_phenotype_labels:
+    - "Union#I42#Cardiomyopathy"
+    - "Union#I420#Dilated cardiomyopathy"
+    - "Union#I429#Cardiomyopathy unspecified"
+    - "41202#I42#Cardiomyopathy"
+    - "41202#I420#Dilated cardiomyopathy"
+    - "40001#I420#Dilated cardiomyopathy"
+    - "20002#1079#cardiomyopathy"
+  icd10_blocks: [I420, I42, I429]
+  provenance: "ClinGen Cardiomyopathy VCEP Definitive; OMIM 613171; raredmg canonical class"
+
+RET_MEN2:
+  gene: RET
+  anchor_disease_family: multiple_endocrine_neoplasia_type_2
+  mondo_id: MONDO:0007972
+  admissible_phenotype_labels:
+    - "Union#C73#Malignant neoplasm of thyroid gland"
+    - "Union#C74#Malignant neoplasm of adrenal gland"
+    - "Union#D35#Benign neoplasm of other and unspecified endocrine glands"
+    - "Union#D350#Benign neoplasm: Adrenal gland"
+    - "Union#E27#Other disorders of adrenal gland"
+    - "40006#C73#Malignant neoplasm of thyroid gland"
+    - "40006#C74#Malignant neoplasm of adrenal gland"
+    - "41202#C73#Malignant neoplasm of thyroid gland"
+    - "41202#C74#Malignant neoplasm of adrenal gland"
+    - "41202#D350#Benign neoplasm: Adrenal gland"
+    - "41202#E27#Other disorders of adrenal gland"
+    - "20001#1065#thyroid cancer"
+    - "20002#1232#phaeochromocytoma"
+    - "20002#1233#adrenal tumour/adenoma"
+  icd10_blocks: [C73, C74, D35, D350, E27]
+  provenance: "ClinGen MEN2 VCEP Definitive; OMIM 164761; raredmg canonical class. MEN2 hotspot variants pooled with non-hotspot raredmg in v1; PS4 evidence diluted"
+  ps4_eligibility_note: "v1 pools MEN2 activating-missense hotspots with non-hotspot raredmg; PS4 evidence diluted; manuscript carries explicit caveat row"
+
+SMAD3_LDS:
+  gene: SMAD3
+  anchor_disease_family: loeys_dietz_syndrome_thoracic_aortic_aneurysm
+  mondo_id: MONDO:0018954
+  admissible_phenotype_labels:
+    - "Union#I71#Aortic aneurysm and dissection"
+    - "Union#I711#Thoracic aortic aneurysm ruptured"
+    - "Union#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "41202#I71#Aortic aneurysm and dissection"
+    - "41202#I711#Thoracic aortic aneurysm ruptured"
+    - "41202#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "40001#I71#Aortic aneurysm and dissection"
+    - "20002#1492#aortic aneurysm"
+  icd10_blocks: [I71, I711, I712]
+  provenance: "ClinGen Loeys-Dietz VCEP Definitive; OMIM 603109; flexdmg canonical class"
+
+STK11_PJS:
+  gene: STK11
+  anchor_disease_family: peutz_jeghers_syndrome
+  mondo_id: MONDO:0008750
+  admissible_phenotype_labels:
+    - "Union#C50#Malignant neoplasm of breast"
+    - "Union#Block C50-C50#C50-C50 Malignant neoplasm of breast"
+    - "Union#D05#Carcinoma in situ of breast"
+    - "Union#C18#Malignant neoplasm of colon"
+    - "Union#C19#Malignant neoplasm of rectosigmoid junction"
+    - "Union#C20#Malignant neoplasm of rectum"
+    - "Union#C16#Malignant neoplasm of stomach"
+    - "Union#D00#Carcinoma in situ of oral cavity, oesophagus and stomach"
+    - "Union#C56#Malignant neoplasm of ovary"
+    - "Union#C57#Malignant neoplasm of other and unspecified female genital organs"
+    - "Union#C25#Malignant neoplasm of pancreas"
+    - "40006#C50#Malignant neoplasm of breast"
+    - "40006#C18#Malignant neoplasm of colon"
+    - "40006#C16#Malignant neoplasm of stomach"
+    - "40006#C56#Malignant neoplasm of ovary"
+    - "40006#C25#Malignant neoplasm of pancreas"
+    - "41202#C50#Malignant neoplasm of breast"
+    - "41202#C18#Malignant neoplasm of colon"
+    - "41202#C16#Malignant neoplasm of stomach"
+    - "41202#C56#Malignant neoplasm of ovary"
+    - "41202#C25#Malignant neoplasm of pancreas"
+    - "20001#1002#breast cancer"
+    - "20001#1020#large bowel cancer|colorectal cancer"
+    - "20001#1022#colon cancer|sigmoid cancer"
+    - "20001#1018#stomach cancer"
+    - "20001#1039#ovarian cancer"
+    - "20001#1026#pancreas cancer"
+  icd10_blocks: [C50, D05, C18, C19, C20, C16, D00, C56, C57, C25]
+  provenance: "ClinGen PJS VCEP Definitive; OMIM 602216; ptv canonical class; Peutz-Jeghers syndrome multi-anchor (breast/colon/gastric/ovarian/pancreatic)"
+
+TGFBR1_LDS:
+  gene: TGFBR1
+  anchor_disease_family: loeys_dietz_syndrome_thoracic_aortic_aneurysm
+  mondo_id: MONDO:0018954
+  admissible_phenotype_labels:
+    - "Union#I71#Aortic aneurysm and dissection"
+    - "Union#I711#Thoracic aortic aneurysm ruptured"
+    - "Union#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "41202#I71#Aortic aneurysm and dissection"
+    - "41202#I711#Thoracic aortic aneurysm ruptured"
+    - "41202#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "40001#I71#Aortic aneurysm and dissection"
+    - "20002#1492#aortic aneurysm"
+  icd10_blocks: [I71, I711, I712]
+  provenance: "ClinGen Loeys-Dietz VCEP Definitive; OMIM 190181; flexdmg canonical class"
+
+TGFBR2_LDS:
+  gene: TGFBR2
+  anchor_disease_family: loeys_dietz_syndrome_thoracic_aortic_aneurysm
+  mondo_id: MONDO:0018954
+  admissible_phenotype_labels:
+    - "Union#I71#Aortic aneurysm and dissection"
+    - "Union#I711#Thoracic aortic aneurysm ruptured"
+    - "Union#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "41202#I71#Aortic aneurysm and dissection"
+    - "41202#I711#Thoracic aortic aneurysm ruptured"
+    - "41202#I712#Thoracic aortic aneurysm without mention of rupture"
+    - "40001#I71#Aortic aneurysm and dissection"
+    - "20002#1492#aortic aneurysm"
+  icd10_blocks: [I71, I711, I712]
+  provenance: "ClinGen Loeys-Dietz VCEP Definitive; OMIM 190182; flexdmg canonical class"

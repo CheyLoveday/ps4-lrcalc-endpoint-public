@@ -1,0 +1,17 @@
+BRCA1_breast_European:
+  gene: BRCA1
+  vcep_family: ENIGMA
+  disease_family: breast
+  ancestry: European
+  n1: 15146
+  n2: 144526
+  anchor_OR: 8.8345
+  anchor_phenotype: "Malignant neoplasm: Breast unspecified"
+  collapsing_model: ptv
+  x_targets:
+    - 0.5
+    - 1.0
+    - 2.0
+  a_max: 6300
+  b_max: 1446
+  bounds_rationale: "a_max=6300 is 3x the maximum observed case-carrier count across BRCA1 European related-phenotype scoreable rows (max observed = 2093 at the breast-disease self-report stratum) rounded up to the nearest 50, well within n1=15146; b_max=1446 is ceil(1% of the 144526 European controls at the ENIGMA ptv Union#C509 anchor phenotype), matching the rare-pathogenic control carrier-rate ceiling for BRCA1."

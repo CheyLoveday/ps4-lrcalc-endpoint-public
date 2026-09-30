@@ -1,0 +1,63 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+additionalProperties: false
+required:
+  - artifacts
+  - document
+  - workflow
+properties:
+  artifacts:
+    type: object
+    additionalProperties: false
+    required:
+      - source_sweep_dir
+      - sweep_integrity
+      - lean_fingerprint
+      - lean_olean_fingerprint
+    properties:
+      source_sweep_dir:
+        type: string
+      sweep_integrity:
+        type: string
+      lean_fingerprint:
+        type: string
+      lean_olean_fingerprint:
+        type: string
+  proof_repo:
+    anyOf:
+      - type: string
+      - type: "null"
+    default: formal/lean
+  proof_repo_envvar:
+    type: string
+    default: PS4LR_PROOF_REPO
+  document:
+    type: object
+    additionalProperties: false
+    required:
+      - pandoc_markdown
+      - docx
+      - reference_docx
+    properties:
+      pandoc_markdown:
+        type: string
+      docx:
+        type: string
+      reference_docx:
+        type: string
+  run_id:
+    anyOf:
+      - type: string
+      - type: "null"
+    default: null
+  enable_ps4lr_profile_run:
+    type: boolean
+    default: false
+  workflow:
+    type: object
+    additionalProperties: false
+    required:
+      - runs_dir
+    properties:
+      runs_dir:
+        type: string

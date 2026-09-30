@@ -1,0 +1,59 @@
+# Stage 8 panel32 analysis configuration.
+# Locked inputs are under artifacts/source/azphewas_panel32/.
+
+run_id: stage8-panel32
+panel_root: artifacts/source/azphewas_panel32
+selection_config: artifacts/source/clinical_analysis_v1/selection_config.yaml
+primary_ancestry: all
+source_version: azphewas_wgs_500k_panel32_2026_04_29
+extraction_date: "2026-04-29"
+
+phenotype_audit_thresholds:
+  p_value_max: 0.05
+  case_count_min: 50
+  odds_ratio_min: 1.0
+  n_carriers_total_min: 3
+
+# Canonical audit masks are used only to nominate phenotype-code candidates.
+# They do not lock dyads, update phenotype_lock.yaml, or score Stage 8.
+canonical_audit_masks:
+  ACTA2: [raredmg]
+  ACTC1: [raredmg]
+  ATM: [ptv]
+  BRCA1: [ptv]
+  BRCA2: [ptv]
+  CDH1: [ptv]
+  CHEK2: [ptv]
+  DSC2: [ptv]
+  DSG2: [ptv]
+  DSP: [ptv]
+  FBN1: [flexdmg]
+  FLNC: [raredmg, ptv]
+  GLA: [ptv, raredmg]
+  HNF1A: [ptv]
+  JUP: [ptv]
+  LDLR: [ptv]
+  LMNA: [ptv]
+  MYBPC3: [ptv]
+  MYH7: [raredmg]
+  MYL2: [raredmg]
+  MYL3: [raredmg]
+  NF1: [ptv]
+  PALB2: [ptv]
+  PKD1: [ptv]
+  PKP2: [ptv]
+  PTEN: [ptv]
+  RBM20: [raredmg]
+  RET: [raredmg]
+  SMAD3: [flexdmg]
+  STK11: [ptv]
+  TGFBR1: [flexdmg]
+  TGFBR2: [flexdmg]
+
+known_scope_caveats:
+  RET: "activating-missense hotspots are not isolated in the generic raredmg mask."
+  GLA: "X-linked; sex-stratified scoring remains required before full-panel headline use."
+  FLNC: "phenotype-stratified canonical class: raredmg for HCM, ptv for DCM."
+  PKP2: "expected scope-leakage demonstrator due UKB ARVC ascertainment depletion."
+  GLA_NF1_JUP_PKD1_gene_level: "panel lock currently provides variant-style wide exports, not GLR collapsing files, for these gene_level.csv entries."
+  CHEK2: "AZ panel32 source provides ptv only; ptv5pcnt mask is aliased to ptv via class_aliases in pipeline.yaml so the 1100delC class is folded into the ptv burden cell rather than scored separately."

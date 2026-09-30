@@ -1,0 +1,106 @@
+{
+  "analysis_run": "full_panel_stage8",
+  "axis_label_locks": {},
+  "axis_labels_checked": true,
+  "caption_file": "manuscript/figure_captions.md",
+  "caption_title": "Observed-count-dependent shift in PS4 evidence cutoffs.",
+  "counting_unit": "policy-row evaluation",
+  "data_source_hashes": {
+    "runs/contract-check/analysis/decision_table.csv": "bc14a58f405e6022b346f64410c7bfe789ad67173d08883d640fb12a3a803ce3",
+    "runs/stage8-panel32/audit/endpoint_decomposition_rows.csv": "678a53b93f3cb6581f2b4d1b647bd1996d29995c4c7625ff19057c124022b070"
+  },
+  "data_sources": [
+    "runs/stage8-panel32/audit/endpoint_decomposition_rows.csv",
+    "runs/contract-check/analysis/decision_table.csv"
+  ],
+  "display_constraints": {},
+  "figure": "Figure 1",
+  "forbidden_encodings_used": false,
+  "generated_artifacts": [],
+  "internal_title": false,
+  "lr_axis_labels": [],
+  "message": "PS4 evidence-cutoff shift is a deterministic function of the scored row.",
+  "outputs": {
+    "png": {
+      "bytes": 553453,
+      "height_px": 2065,
+      "path": "manuscript/figures/main_redesign_v2/figure1_endpoint_identity_displacement.png",
+      "sha256": "f52385e0ce6efe6f511c249b37bb63811d3fda86af3eb5cb16268530dc869263",
+      "width_px": 2013
+    },
+    "svg": {
+      "bytes": 175185,
+      "path": "manuscript/figures/main_redesign_v2/figure1_endpoint_identity_displacement.svg",
+      "sha256": "df962328b7f1de54b31ea5057d6ee3fec2d4a195965a0541a9eef6baa9a55345"
+    }
+  },
+  "panels": [
+    {
+      "background_definition": "remaining eligible source rows or reference geometry for the panel",
+      "caption_sentence": "Generated outcomes lie on the identity line linking scored-row signal and lower-OR comparator cutoff shift.",
+      "claim": "The lower-OR comparator cutoff shift follows the exact identity line in generated carrier-count outcomes.",
+      "data_source": "runs/contract-check/analysis/decision_table.csv",
+      "encoding_variable": "simulation grid",
+      "foreground_definition": "all feasible carrier outcomes in each grid",
+      "highlighted_subset": "all feasible carrier outcomes in each grid",
+      "panel": "A",
+      "plot_type": "identity_plot",
+      "x": "centered case-carrier signal",
+      "x_variable": "centered case-carrier signal",
+      "y": "scaled comparator displacement",
+      "y_variable": "scaled comparator displacement"
+    },
+    {
+      "background_definition": "remaining eligible source rows or reference geometry for the panel",
+      "caption_sentence": "Open markers show empirical disagreement rows on the same identity scale.",
+      "claim": "Empirical tier-disagreement rows occupy the same deterministic identity geometry.",
+      "data_source": "runs/stage8-panel32/audit/endpoint_decomposition_rows.csv",
+      "encoding_variable": "tier disagreement status",
+      "foreground_definition": "full-panel rows with a Tavtigian tier change",
+      "highlighted_subset": "full-panel rows with a Tavtigian tier change",
+      "panel": "B",
+      "plot_type": "identity_plot",
+      "x": "identity_x",
+      "x_variable": "identity_x",
+      "y": "identity_y",
+      "y_variable": "identity_y"
+    },
+    {
+      "background_definition": "remaining eligible source rows or reference geometry for the panel",
+      "caption_sentence": "Percentile clipping exposes pathogenic-enrichment-cutoff movement that would otherwise be visually flattened.",
+      "claim": "Pathogenicity-cutoff shift varies with the target gap and target family.",
+      "data_source": "runs/stage8-panel32/audit/endpoint_decomposition_rows.csv",
+      "encoding_variable": "target_family",
+      "foreground_definition": "full-panel rows with a Tavtigian tier change",
+      "highlighted_subset": "full-panel rows with a Tavtigian tier change",
+      "panel": "C",
+      "plot_type": "identity_plot",
+      "x": "target_gap_log2",
+      "x_variable": "target_gap_log2",
+      "y": "target_endpoint_displacement",
+      "y_variable": "target_endpoint_displacement"
+    }
+  ],
+  "plot_types": [
+    "identity_plot",
+    "scatter"
+  ],
+  "primary_outcome": "tavtigian_tier_change",
+  "schema_id": "main_figure_render_metadata_v1",
+  "style_guide": "manuscript/figure_style_guide.md",
+  "table_duplication_ban_checked": true,
+  "threshold_convention_id": "tavtigian_ep_base_2p08_exact_powers_v1",
+  "threshold_cutpoints": [],
+  "visibility_standards": {
+    "background_alpha_max": 0.15,
+    "foreground_visible_at_50_percent": "manual_review_required",
+    "grayscale_colorblind_check": "manual_review_required",
+    "open_marker_linewidth_min_pt": 1.3,
+    "publication_typography": {
+      "minimum_font_at_5_833_inches_pt": 7.3021162444113275,
+      "minimum_font_at_6_5_inches_pt": 8.137108792846497,
+      "minimum_native_font_pt": 8.4,
+      "saved_width_inches": 6.71
+    }
+  }
+}

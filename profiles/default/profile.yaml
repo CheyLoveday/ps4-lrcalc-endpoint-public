@@ -1,0 +1,10 @@
+configfile: config/cadence.yaml
+printshellcmds: true
+show-failed-logs: true
+runtime-source-cache-path: .snakemake/runtime-source-cache
+rerun-triggers:
+  - code
+  - input
+  - mtime
+  - params
+  - software-env

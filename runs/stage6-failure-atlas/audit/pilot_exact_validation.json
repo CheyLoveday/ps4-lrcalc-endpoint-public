@@ -1,0 +1,33 @@
+{
+  "compare_csv": {
+    "path": "runs/stage6-failure-atlas/exact/pilot_exact.csv",
+    "sha256": "2f3e57e231e2525cf91935af673908bad336e6a19de62a573cd35c2bc2406c93"
+  },
+  "exact_csv": {
+    "path": "runs/stage6-failure-atlas/exact/pilot_exact.csv",
+    "rows": 200,
+    "sha256": "2f3e57e231e2525cf91935af673908bad336e6a19de62a573cd35c2bc2406c93"
+  },
+  "hard_failures": [],
+  "mc_csv": {
+    "path": "runs/stage6-failure-atlas/audit/pilot_mc_parity.csv",
+    "sha256": "07fcd5be15cd638cf248ce83a90da4c1617139395775583c41fba7681b114f4b"
+  },
+  "mc_parity": {
+    "checked_rows": 200,
+    "max_abs_error": 0.0064651507148693055,
+    "max_abs_z": 1.889618810158668,
+    "rows_over_z_max": 0,
+    "statistic": "P(tier_plug != tier_fixed)",
+    "unique_reps": [
+      5000
+    ],
+    "unique_seeds": [
+      20260428
+    ],
+    "z_max": 4.0
+  },
+  "schema_id": "failure_atlas_validation_v1",
+  "soft_warnings": [],
+  "status": "PASS"
+}

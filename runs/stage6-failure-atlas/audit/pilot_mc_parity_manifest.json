@@ -1,0 +1,11 @@
+{
+  "cell_seed_policy": "sha256(base_seed:cell_id) first 64 bits modulo 2^32",
+  "out_csv": "runs/stage6-failure-atlas/audit/pilot_mc_parity.csv",
+  "plan_csv": "runs/stage6-failure-atlas/plan/pilot_cells.csv",
+  "plan_sha256": "bb4cd691d17a7eb7bab2e01e9a0fdeecae2982765df8e162ff271737db00e269",
+  "reps": 5000,
+  "rows": 200,
+  "schema_id": "failure_atlas_mc_parity_v1",
+  "seed": 20260428,
+  "statistic": "P(tier_plug != tier_fixed)"
+}

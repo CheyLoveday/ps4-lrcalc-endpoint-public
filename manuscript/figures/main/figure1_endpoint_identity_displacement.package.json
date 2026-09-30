@@ -1,0 +1,21 @@
+{
+  "derived_from": "copied from reviewed main figure redesign pack",
+  "display_label": "Figure 1",
+  "manifest_id": "main_figure_1",
+  "output": {
+    "bytes": 553453,
+    "path": "manuscript/figures/main/figure1_endpoint_identity_displacement.png",
+    "sha256": "f52385e0ce6efe6f511c249b37bb63811d3fda86af3eb5cb16268530dc869263"
+  },
+  "placement": "main",
+  "schema_id": "manuscript_figure_package_record_v1",
+  "sources": [
+    {
+      "bytes": 553453,
+      "exists": true,
+      "path": "manuscript/figures/main_redesign_v2/figure1_endpoint_identity_displacement.png",
+      "sha256": "f52385e0ce6efe6f511c249b37bb63811d3fda86af3eb5cb16268530dc869263"
+    }
+  ],
+  "title": "Observed-count-dependent shift in PS4 evidence cutoffs"
+}

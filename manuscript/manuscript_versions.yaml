@@ -1,0 +1,29 @@
+schema_id: manuscript_versions_v1
+shared_manifest: manuscript/manuscript_manifest.yaml
+shared_supplement: manuscript/supplementary/supplementary_material.md
+
+versions:
+  - id: full_technical
+    label: Full technical manuscript
+    main_source: manuscript/main_manuscript.md
+    stage9_target: DEFAULT
+    editorial_contract: Full theorem-led technical account with all main results.
+  - id: medrxiv
+    label: medRxiv preprint manuscript
+    main_source: manuscript/versions/medrxiv/main_manuscript.md
+    stage9_target: MEDRXIV
+    editorial_contract: Readable public technical account with derivation detail delegated to the supplement.
+    admin_sources:
+      - manuscript/versions/medrxiv/submission_metadata.md
+  - id: jce
+    label: Journal of Clinical Epidemiology manuscript
+    main_source: manuscript/versions/jce/main_manuscript.md
+    stage9_target: JCE
+    editorial_contract: Clinical-epidemiology spine within the 3,000-word Original Research limit.
+    admin_sources:
+      - manuscript/versions/jce/title_page.md
+      - manuscript/versions/jce/highlights.md
+      - manuscript/versions/jce/glossary.md
+      - manuscript/versions/jce/cover_letter.md
+      - manuscript/versions/jce/declarations.md
+      - manuscript/versions/jce/figure_captions.md

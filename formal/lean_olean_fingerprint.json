@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-08-17T22:05:04Z",
+  "olean_files": {
+    "lib/lean/CarfProofs.olean": {
+      "bytes": 1384,
+      "sha256": "79de5aee8c92d42533f36b3783365e5f3a9bf1225887927e2a1b130f27d80180"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR.olean": {
+      "bytes": 2376,
+      "sha256": "e1aadb863714edfd04258227bb0fd2ae39bc06881542be0250bbbd3a8355ee0e"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.olean": {
+      "bytes": 443040,
+      "sha256": "866964763c74ec582bf6dc15f7678904e0d00ec695509da73204981cac9666ef"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/Definitions.olean": {
+      "bytes": 19304,
+      "sha256": "a15e0a65c0e84475518c752eff998869549f6568fe88372bcb2888277b216dfe"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/DirectionalBias.olean": {
+      "bytes": 216856,
+      "sha256": "adb87c67934e5444019495b590b10da4146e1607307304724476b30dae3ee099"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/FixedBoundary.olean": {
+      "bytes": 348256,
+      "sha256": "713d4dc523c6b41d184a4f5690d1b1422c65727df1ddc92c9aac0b3794dc6719"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.olean": {
+      "bytes": 581960,
+      "sha256": "80d0dacc33272a304189896138ff5e4be69ae6184304693c74981a3c5b6529fa"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/MixedValidation.olean": {
+      "bytes": 68664,
+      "sha256": "44534631b225e34e8c27f35c81824333599d9e43bf09d6b4158d72a69685a44e"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/NullBoundary.olean": {
+      "bytes": 163624,
+      "sha256": "b8d5d37af480beaa2e389ef0f8b6b0ac024f210b01906f1a12ce9bd9cf8fd895"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/RootProperties.olean": {
+      "bytes": 744632,
+      "sha256": "a55cc3ce4bb8823bb06683f4a56f940536b4a9dd768199985392366de36a1838"
+    },
+    "lib/lean/CarfProofs/Projects/PS4LR/RootPropertiesCheck.olean": {
+      "bytes": 2712,
+      "sha256": "ee539922bd325bc7031cf9438412d62f577069394b91b7174fa1bbba597d793e"
+    }
+  }
+}

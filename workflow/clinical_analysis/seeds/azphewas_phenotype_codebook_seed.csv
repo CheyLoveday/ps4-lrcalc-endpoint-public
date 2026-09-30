@@ -1,0 +1,9 @@
+az_prefix,source_name,source_description,coding_system,is_icd10_like,is_union_source,requires_external_ukb_lookup,manuscript_safe_label,notes
+Union,AZ union phenotype,AZ PheWAS union phenotype constructed from one or more source fields,AZ_union_mixed,true,true,true,AZ union phenotype,Can represent ICD-like leaf codes or block-level groupings; preserve original source string.
+41202,UKB field 41202,UKB source field observed in AZ phenotype names,ICD10_like,true,false,true,UKB hospital diagnosis source,Verify exact UKB field description before manuscript methods text.
+40001,UKB field 40001,UKB source field observed in AZ phenotype names,ICD10_like,true,false,true,UKB death/cause source,Verify exact UKB field description before manuscript methods text.
+40002,UKB field 40002,UKB source field observed in AZ phenotype names,ICD10_like,true,false,true,UKB death/cause source,Verify exact UKB field description before manuscript methods text.
+40006,UKB field 40006,UKB source field observed in AZ phenotype names,ICD10_like,true,false,true,UKB cancer registry source,Verify exact UKB field description before manuscript methods text.
+40011,UKB field 40011,UKB source field observed in AZ phenotype names,ICD10_like,true,false,true,UKB cancer registry source,Verify exact UKB field description before manuscript methods text.
+20001,UKB field 20001,UKB self-report cancer code field observed in AZ phenotype names,UKB_field_code,false,false,true,UKB self-report cancer,Do not treat numeric code token as ICD-10 without explicit mapping.
+20002,UKB field 20002,UKB self-report non-cancer illness code field observed in AZ phenotype names,UKB_field_code,false,false,true,UKB self-report illness,Do not treat numeric code token as ICD-10 without explicit mapping.

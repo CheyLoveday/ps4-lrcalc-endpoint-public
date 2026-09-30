@@ -1,0 +1,17 @@
+MLH1_colorectal_European:
+  gene: MLH1
+  vcep_family: InSiGHTMMR
+  disease_family: colorectal
+  ancestry: European
+  n1: 7946
+  n2: 243689
+  anchor_OR: 15.8887
+  anchor_phenotype: "Malignant neoplasm of colon"
+  collapsing_model: ptv
+  x_targets:
+    - 0.5
+    - 1.0
+    - 2.0
+  a_max: 200
+  b_max: 2437
+  bounds_rationale: "a_max=200 uses the floor of the heuristic (max(200, 3 x max observed case-carrier count = 46 x 3 = 138) rounded up to 50) for MLH1 European related-phenotype scoreable rows, well within n1=7946 and giving ample headroom over the observed empirical maximum; b_max=2437 is ceil(1% of the 243689 European controls at the InSiGHTMMR ptv Union#C18 anchor phenotype), matching the rare-pathogenic control carrier-rate ceiling for MLH1."

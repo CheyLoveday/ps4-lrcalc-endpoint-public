@@ -1,0 +1,607 @@
+{
+  "allowed_use": "manuscript_facing_empirical_assay",
+  "analysis_status": "locked_full_panel_manuscript_assay",
+  "canonical_headline": {
+    "counting_unit": "unique_clinical_comparison",
+    "fraction_CI_lower": 0.11443433428313989,
+    "fraction_CI_upper": 0.16567728030725026,
+    "fraction_disagree": 0.13858695652173914,
+    "max_abs_log10_LR_fold": 77.96418338067657,
+    "median_abs_log10_LR_fold": 3.679415585328636,
+    "n_admissible": 736,
+    "n_disagree": 102,
+    "outcome_id": "tavtigian_tier_change",
+    "p95_abs_log10_LR_fold": 41.55902429532642,
+    "predicate": "mask_tier_flip_MLE",
+    "row_count_before_primary_dedup": 1271,
+    "status": "tested_with_disagreement"
+  },
+  "clinvar_anchor_status": "not_estimable_no_full_panel_clinvar_carrier_table",
+  "compatibility_variant_mle_summary": {
+    "counting_unit": "unique_clinical_comparison",
+    "fraction_CI_lower": 0.11443433428313989,
+    "fraction_CI_upper": 0.16567728030725026,
+    "fraction_disagree": 0.13858695652173914,
+    "max_abs_log10_LR_fold": 77.96418338067657,
+    "median_abs_log10_LR_fold": 3.679415585328636,
+    "n_admissible": 736,
+    "n_disagree": 102,
+    "outcome_id": "tavtigian_tier_change",
+    "p95_abs_log10_LR_fold": 41.55902429532642,
+    "predicate": "mask_tier_flip_MLE",
+    "row_count_before_primary_dedup": 1271,
+    "status": "tested_with_disagreement"
+  },
+  "empirical_estimand": {
+    "analysis_run": "full_panel_stage8",
+    "common_support_policies": [
+      "MLE",
+      "MLE_CI_upper",
+      "MLE_CI_lower",
+      "MLE_x0.5",
+      "MLE_x2",
+      "anchor_chained"
+    ],
+    "counting_unit": "unique_clinical_comparison",
+    "primary_outcome_id": "tavtigian_tier_change",
+    "primary_predicate_template": "mask_tier_flip_{policy}",
+    "secondary_outcome_id": "clipped_ep_displacement_ge_1",
+    "secondary_predicate_template": "mask_clipped_disagree_{policy}",
+    "target_specific_eligibility": true,
+    "threshold_convention_id": "tavtigian_ep_base_2p08_exact_powers_v1"
+  },
+  "endpoint_decomposition": {
+    "hard_fail_count": 0,
+    "rows_csv": "runs/stage8-panel32/audit/endpoint_decomposition_rows.csv",
+    "source": "runs/stage8-panel32/audit/endpoint_decomposition.json",
+    "status": "PASS",
+    "summary": {
+      "decomposed_rows": 18685,
+      "scanned_tables": 4,
+      "stored_clipped_disagree_rows": 485,
+      "stored_tier_flip_rows": 854
+    }
+  },
+  "hard_fail_count": 0,
+  "hard_failures": [],
+  "manuscript_primary_table": "target_policy_matrix",
+  "panel": {
+    "dropped_genes": [
+      "GLA",
+      "NF1",
+      "JUP",
+      "PKD1"
+    ],
+    "dyads": 49,
+    "genes": 28
+  },
+  "paths": {
+    "anchor_targets_manifest": "runs/stage8-panel32/full_panel_stage8/anchor_targets.manifest.json",
+    "clinical_assay_manifest": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_tables_manifest.json",
+    "endpoint_decomposition": "runs/stage8-panel32/audit/endpoint_decomposition.json",
+    "generated_config_manifest": "runs/stage8-panel32/full_panel_stage8/generated_config_manifest.json",
+    "input_contract": "runs/stage8-panel32/audit/panel32_input_contract.json",
+    "s2_policy": "runs/stage8-panel32/full_panel_stage8/summary/s2_policy.json",
+    "scoring_run": "runs/stage8-panel32/full_panel_stage8/stage8_scoring_run.json",
+    "summary_manifest": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json",
+    "target_policy_invariant": "runs/stage8-panel32/audit/target_policy_invariant.json"
+  },
+  "schema_id": "stage8_publication_status_v1",
+  "status": "PASS",
+  "target_policy_invariant": {
+    "hard_fail_count": 0,
+    "source": "runs/stage8-panel32/audit/target_policy_invariant.json",
+    "status": "PASS",
+    "summary": {
+      "method_specific_target_column_count": 0,
+      "mismatch_total": 0,
+      "replayed_policy_cells": 49023,
+      "scanned_tables": 4
+    }
+  },
+  "target_policy_matrix": {
+    "analysis_run": "full_panel_stage8",
+    "class_burden": {
+      "MLE": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.007966750678166799,
+        "fraction_CI_upper": 0.01840842224345017,
+        "fraction_disagree": 0.012409513960703205,
+        "max_abs_log10_LR_fold": 0.1529108167023403,
+        "median_abs_log10_LR_fold": 0.035567816246028394,
+        "n_admissible": 1934,
+        "n_disagree": 24,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 0.1160719442903201,
+        "predicate": "mask_tier_flip_MLE",
+        "row_count_before_primary_dedup": 3760,
+        "status": "tested_with_disagreement"
+      },
+      "MLE_CI_lower": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.002299389842271342,
+        "fraction_CI_upper": 0.013567733581359293,
+        "fraction_disagree": 0.006256517205422315,
+        "max_abs_log10_LR_fold": 0.1506444422044675,
+        "median_abs_log10_LR_fold": 0.0867799576221981,
+        "n_admissible": 959,
+        "n_disagree": 6,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 0.13860232294827102,
+        "predicate": "mask_tier_flip_MLE_CI_lower",
+        "row_count_before_primary_dedup": 3760,
+        "status": "tested_with_disagreement"
+      },
+      "MLE_CI_upper": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.0967107343713088,
+        "fraction_CI_upper": 0.12487842291041783,
+        "fraction_disagree": 0.11020822752666327,
+        "max_abs_log10_LR_fold": 0.6509110233503506,
+        "median_abs_log10_LR_fold": 0.2035356427403727,
+        "n_admissible": 1969,
+        "n_disagree": 217,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 0.5182735270643032,
+        "predicate": "mask_tier_flip_MLE_CI_upper",
+        "row_count_before_primary_dedup": 3760,
+        "status": "tested_with_disagreement"
+      },
+      "MLE_x0.5": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.0015064958862432282,
+        "fraction_CI_upper": 0.008904981002869171,
+        "fraction_disagree": 0.004101161995898838,
+        "max_abs_log10_LR_fold": 0.0961298334224145,
+        "median_abs_log10_LR_fold": 0.0365784354163802,
+        "n_admissible": 1463,
+        "n_disagree": 6,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 0.08884426643048,
+        "predicate": "mask_tier_flip_MLE_x0.5",
+        "row_count_before_primary_dedup": 3760,
+        "status": "tested_with_disagreement"
+      },
+      "MLE_x2": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.019493734303078377,
+        "fraction_CI_upper": 0.034175592402683794,
+        "fraction_disagree": 0.026100307062436028,
+        "max_abs_log10_LR_fold": 1.0708426147461625,
+        "median_abs_log10_LR_fold": 0.1041214509707152,
+        "n_admissible": 1954,
+        "n_disagree": 51,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 0.815596705255522,
+        "predicate": "mask_tier_flip_MLE_x2",
+        "row_count_before_primary_dedup": 3760,
+        "status": "tested_with_disagreement"
+      },
+      "anchor_canonical_only": {
+        "anchor_priority_distribution": {
+          "canonical": 1279
+        },
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.020448610516906784,
+        "fraction_CI_upper": 0.03965566065525429,
+        "fraction_disagree": 0.028928850664581705,
+        "max_abs_log10_LR_fold": 7.346488604403611,
+        "median_abs_log10_LR_fold": 0.3654945660359217,
+        "n_admissible": 1279,
+        "n_disagree": 37,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 2.6633793338533622,
+        "predicate": "mask_tier_flip_anchor_canonical_only",
+        "row_count_before_primary_dedup": 3760,
+        "status": "tested_with_disagreement"
+      },
+      "anchor_chained": {
+        "anchor_priority_distribution": {
+          "canonical": 1279
+        },
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.020448610516906784,
+        "fraction_CI_upper": 0.03965566065525429,
+        "fraction_disagree": 0.028928850664581705,
+        "max_abs_log10_LR_fold": 7.346488604403611,
+        "median_abs_log10_LR_fold": 0.3654945660359217,
+        "n_admissible": 1279,
+        "n_disagree": 37,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 2.6633793338533622,
+        "predicate": "mask_tier_flip_anchor_chained",
+        "row_count_before_primary_dedup": 3760,
+        "status": "tested_with_disagreement"
+      },
+      "anchor_clinvar_only": {
+        "anchor_priority_distribution": {},
+        "clinvar_anchor_status_distribution": {
+          "not_estimable_no_clinvar_carrier_table": 3793
+        },
+        "counting_unit": "unique_clinical_comparison",
+        "estimability_status": "not_estimable_no_clinvar_anchor",
+        "fraction_CI_lower": null,
+        "fraction_CI_upper": null,
+        "fraction_disagree": null,
+        "n_admissible": 0,
+        "n_disagree": 0,
+        "outcome_id": "tavtigian_tier_change",
+        "predicate": "mask_tier_flip_anchor_clinvar_only",
+        "row_count_before_primary_dedup": 3760,
+        "status": "no_admissible_rows"
+      },
+      "anchor_gene_pooled": {
+        "anchor_priority_distribution": {
+          "canonical": 1279
+        },
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.020448610516906784,
+        "fraction_CI_upper": 0.03965566065525429,
+        "fraction_disagree": 0.028928850664581705,
+        "max_abs_log10_LR_fold": 7.346488604403611,
+        "median_abs_log10_LR_fold": 0.3654945660359217,
+        "n_admissible": 1279,
+        "n_disagree": 37,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 2.6633793338533622,
+        "predicate": "mask_tier_flip_anchor_gene_pooled",
+        "row_count_before_primary_dedup": 3760,
+        "status": "tested_with_disagreement"
+      }
+    },
+    "common_support": {
+      "class_burden": {
+        "by_policy": {
+          "MLE": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.001810275791000235,
+            "fraction_CI_upper": 0.01689666339078926,
+            "fraction_disagree": 0.006633499170812604,
+            "max_abs_log10_LR_fold": 0.11944135076202,
+            "median_abs_log10_LR_fold": 0.03448431021229865,
+            "n_admissible": 603,
+            "n_disagree": 4,
+            "p95_abs_log10_LR_fold": 0.10697346213763649,
+            "predicate": "mask_tier_flip_MLE",
+            "row_count_before_primary_dedup": 3760,
+            "status": "tested_with_disagreement"
+          },
+          "MLE_CI_lower": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.000401926456836076,
+            "fraction_CI_upper": 0.011929446423249135,
+            "fraction_disagree": 0.003316749585406302,
+            "max_abs_log10_LR_fold": 0.0942127492784017,
+            "median_abs_log10_LR_fold": 0.05589416550643195,
+            "n_admissible": 603,
+            "n_disagree": 2,
+            "p95_abs_log10_LR_fold": 0.09038089090120473,
+            "predicate": "mask_tier_flip_MLE_CI_lower",
+            "row_count_before_primary_dedup": 3760,
+            "status": "tested_with_disagreement"
+          },
+          "MLE_CI_upper": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.01152793881300795,
+            "fraction_CI_upper": 0.03658418520270989,
+            "fraction_disagree": 0.02155887230514096,
+            "max_abs_log10_LR_fold": 0.5062296753871495,
+            "median_abs_log10_LR_fold": 0.0552931515267445,
+            "n_admissible": 603,
+            "n_disagree": 13,
+            "p95_abs_log10_LR_fold": 0.42968786050380015,
+            "predicate": "mask_tier_flip_MLE_CI_upper",
+            "row_count_before_primary_dedup": 3760,
+            "status": "tested_with_disagreement"
+          },
+          "MLE_x0.5": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.000401926456836076,
+            "fraction_CI_upper": 0.011929446423249135,
+            "fraction_disagree": 0.003316749585406302,
+            "max_abs_log10_LR_fold": 0.0961298334224145,
+            "median_abs_log10_LR_fold": 0.056837887773889956,
+            "n_admissible": 603,
+            "n_disagree": 2,
+            "p95_abs_log10_LR_fold": 0.09220063885756205,
+            "predicate": "mask_tier_flip_MLE_x0.5",
+            "row_count_before_primary_dedup": 3760,
+            "status": "tested_with_disagreement"
+          },
+          "MLE_x2": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.02300310958789194,
+            "fraction_CI_upper": 0.05471839002770668,
+            "fraction_disagree": 0.03648424543946932,
+            "max_abs_log10_LR_fold": 1.0708426147461625,
+            "median_abs_log10_LR_fold": 0.1880478768383263,
+            "n_admissible": 603,
+            "n_disagree": 22,
+            "p95_abs_log10_LR_fold": 0.855991160895403,
+            "predicate": "mask_tier_flip_MLE_x2",
+            "row_count_before_primary_dedup": 3760,
+            "status": "tested_with_disagreement"
+          },
+          "anchor_chained": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.012749865759050997,
+            "fraction_CI_upper": 0.038648019374981496,
+            "fraction_disagree": 0.02321724709784411,
+            "max_abs_log10_LR_fold": 7.346488604403611,
+            "median_abs_log10_LR_fold": 0.909726780512963,
+            "n_admissible": 603,
+            "n_disagree": 14,
+            "p95_abs_log10_LR_fold": 5.09838288026547,
+            "predicate": "mask_tier_flip_anchor_chained",
+            "row_count_before_primary_dedup": 3760,
+            "status": "tested_with_disagreement"
+          }
+        },
+        "definition": "Unique clinical comparisons passing the shared quality gates and every listed target-policy eligibility gate.",
+        "n_admissible": 603
+      },
+      "variant_level": {
+        "by_policy": {
+          "MLE": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.0007649824654683981,
+            "fraction_CI_upper": 0.0226037685342535,
+            "fraction_disagree": 0.006309148264984227,
+            "max_abs_log10_LR_fold": 0.4754729040081704,
+            "median_abs_log10_LR_fold": 0.24969264857565293,
+            "n_admissible": 317,
+            "n_disagree": 2,
+            "p95_abs_log10_LR_fold": 0.4528948784649186,
+            "predicate": "mask_tier_flip_MLE",
+            "row_count_before_primary_dedup": 1271,
+            "status": "tested_with_disagreement"
+          },
+          "MLE_CI_lower": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 7.986371288251936e-05,
+            "fraction_CI_upper": 0.017449946334887577,
+            "fraction_disagree": 0.0031545741324921135,
+            "max_abs_log10_LR_fold": 0.477535827796737,
+            "median_abs_log10_LR_fold": 0.477535827796737,
+            "n_admissible": 317,
+            "n_disagree": 1,
+            "p95_abs_log10_LR_fold": 0.477535827796737,
+            "predicate": "mask_tier_flip_MLE_CI_lower",
+            "row_count_before_primary_dedup": 1271,
+            "status": "tested_with_disagreement"
+          },
+          "MLE_CI_upper": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.017447194705738973,
+            "fraction_CI_upper": 0.061239105729669265,
+            "fraction_disagree": 0.03470031545741325,
+            "max_abs_log10_LR_fold": 0.6448904712402259,
+            "median_abs_log10_LR_fold": 0.0348022774011353,
+            "n_admissible": 317,
+            "n_disagree": 11,
+            "p95_abs_log10_LR_fold": 0.5807100044604119,
+            "predicate": "mask_tier_flip_MLE_CI_upper",
+            "row_count_before_primary_dedup": 1271,
+            "status": "tested_with_disagreement"
+          },
+          "MLE_x0.5": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 7.986371288251936e-05,
+            "fraction_CI_upper": 0.017449946334887577,
+            "fraction_disagree": 0.0031545741324921135,
+            "max_abs_log10_LR_fold": 0.4829380910129495,
+            "median_abs_log10_LR_fold": 0.4829380910129495,
+            "n_admissible": 317,
+            "n_disagree": 1,
+            "p95_abs_log10_LR_fold": 0.4829380910129495,
+            "predicate": "mask_tier_flip_MLE_x0.5",
+            "row_count_before_primary_dedup": 1271,
+            "status": "tested_with_disagreement"
+          },
+          "MLE_x2": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 7.986371288251936e-05,
+            "fraction_CI_upper": 0.017449946334887577,
+            "fraction_disagree": 0.0031545741324921135,
+            "max_abs_log10_LR_fold": 0.1799698991734644,
+            "median_abs_log10_LR_fold": 0.1799698991734644,
+            "n_admissible": 317,
+            "n_disagree": 1,
+            "p95_abs_log10_LR_fold": 0.1799698991734644,
+            "predicate": "mask_tier_flip_MLE_x2",
+            "row_count_before_primary_dedup": 1271,
+            "status": "tested_with_disagreement"
+          },
+          "anchor_chained": {
+            "counting_unit": "unique_clinical_comparison",
+            "fraction_CI_lower": 0.0007649824654683981,
+            "fraction_CI_upper": 0.0226037685342535,
+            "fraction_disagree": 0.006309148264984227,
+            "max_abs_log10_LR_fold": 3.3267257749220547,
+            "median_abs_log10_LR_fold": 1.7098192442422344,
+            "n_admissible": 317,
+            "n_disagree": 2,
+            "p95_abs_log10_LR_fold": 3.1650351218540727,
+            "predicate": "mask_tier_flip_anchor_chained",
+            "row_count_before_primary_dedup": 1271,
+            "status": "tested_with_disagreement"
+          }
+        },
+        "definition": "Unique clinical comparisons passing the shared quality gates and every listed target-policy eligibility gate.",
+        "n_admissible": 317
+      }
+    },
+    "counting_unit": "unique_clinical_comparison",
+    "description": "Endpoint-method disagreement by target-OR selection policy and analysis granularity; within each policy the same selected target OR is supplied to plug-in and fixed-margin scoring.",
+    "outcome_id": "tavtigian_tier_change",
+    "policies": [
+      "MLE",
+      "MLE_CI_upper",
+      "MLE_CI_lower",
+      "MLE_x0.5",
+      "MLE_x2",
+      "anchor_chained",
+      "anchor_clinvar_only",
+      "anchor_canonical_only",
+      "anchor_gene_pooled"
+    ],
+    "predicate_template": "mask_tier_flip_{policy}",
+    "scope": "full_panel_stage8",
+    "source": "runs/stage8-panel32/full_panel_stage8/summary/s2_policy.json",
+    "threshold_convention_id": "tavtigian_ep_base_2p08_exact_powers_v1",
+    "variant_level": {
+      "MLE": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.11443433428313989,
+        "fraction_CI_upper": 0.16567728030725026,
+        "fraction_disagree": 0.13858695652173914,
+        "max_abs_log10_LR_fold": 77.96418338067657,
+        "median_abs_log10_LR_fold": 3.679415585328636,
+        "n_admissible": 736,
+        "n_disagree": 102,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 41.55902429532642,
+        "predicate": "mask_tier_flip_MLE",
+        "row_count_before_primary_dedup": 1271,
+        "status": "tested_with_disagreement"
+      },
+      "MLE_CI_lower": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.10004128873093894,
+        "fraction_CI_upper": 0.15146256334452374,
+        "fraction_disagree": 0.12406576980568013,
+        "max_abs_log10_LR_fold": 78.03293602154321,
+        "median_abs_log10_LR_fold": 3.6466709155433663,
+        "n_admissible": 669,
+        "n_disagree": 83,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 43.49517211063316,
+        "predicate": "mask_tier_flip_MLE_CI_lower",
+        "row_count_before_primary_dedup": 1271,
+        "status": "tested_with_disagreement"
+      },
+      "MLE_CI_upper": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.14414348366509253,
+        "fraction_CI_upper": 0.1994346276064483,
+        "fraction_disagree": 0.1704697986577181,
+        "max_abs_log10_LR_fold": 67.09867982020164,
+        "median_abs_log10_LR_fold": 0.6127127102204231,
+        "n_admissible": 745,
+        "n_disagree": 127,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 22.181441931683086,
+        "predicate": "mask_tier_flip_MLE_CI_upper",
+        "row_count_before_primary_dedup": 1271,
+        "status": "tested_with_disagreement"
+      },
+      "MLE_x0.5": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.02054842950307342,
+        "fraction_CI_upper": 0.0524780199186317,
+        "fraction_disagree": 0.033928571428571426,
+        "max_abs_log10_LR_fold": 43.69718005188079,
+        "median_abs_log10_LR_fold": 0.7429197031633077,
+        "n_admissible": 560,
+        "n_disagree": 19,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 14.866802997990527,
+        "predicate": "mask_tier_flip_MLE_x0.5",
+        "row_count_before_primary_dedup": 1271,
+        "status": "tested_with_disagreement"
+      },
+      "MLE_x2": {
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.0424453782820206,
+        "fraction_CI_upper": 0.07462979348144294,
+        "fraction_disagree": 0.056976744186046514,
+        "max_abs_log10_LR_fold": 196.73370551857997,
+        "median_abs_log10_LR_fold": 2.214586252919557,
+        "n_admissible": 860,
+        "n_disagree": 49,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 35.89122767842606,
+        "predicate": "mask_tier_flip_MLE_x2",
+        "row_count_before_primary_dedup": 1271,
+        "status": "tested_with_disagreement"
+      },
+      "anchor_canonical_only": {
+        "anchor_priority_distribution": {
+          "canonical": 598
+        },
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.0018254361449328768,
+        "fraction_CI_upper": 0.01703720165161767,
+        "fraction_disagree": 0.006688963210702341,
+        "max_abs_log10_LR_fold": 3.3267257749220547,
+        "median_abs_log10_LR_fold": 1.899576293990256,
+        "n_admissible": 598,
+        "n_disagree": 4,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 3.130878417770716,
+        "predicate": "mask_tier_flip_anchor_canonical_only",
+        "row_count_before_primary_dedup": 1271,
+        "status": "tested_with_disagreement"
+      },
+      "anchor_chained": {
+        "anchor_priority_distribution": {
+          "canonical": 598
+        },
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.0018254361449328768,
+        "fraction_CI_upper": 0.01703720165161767,
+        "fraction_disagree": 0.006688963210702341,
+        "max_abs_log10_LR_fold": 3.3267257749220547,
+        "median_abs_log10_LR_fold": 1.899576293990256,
+        "n_admissible": 598,
+        "n_disagree": 4,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 3.130878417770716,
+        "predicate": "mask_tier_flip_anchor_chained",
+        "row_count_before_primary_dedup": 1271,
+        "status": "tested_with_disagreement"
+      },
+      "anchor_clinvar_only": {
+        "anchor_priority_distribution": {},
+        "clinvar_anchor_status_distribution": {
+          "no_anchor_row_for_phenotype_id": 208,
+          "not_estimable_no_clinvar_carrier_table": 1065
+        },
+        "counting_unit": "unique_clinical_comparison",
+        "estimability_status": "not_estimable_no_clinvar_anchor",
+        "fraction_CI_lower": null,
+        "fraction_CI_upper": null,
+        "fraction_disagree": null,
+        "n_admissible": 0,
+        "n_disagree": 0,
+        "outcome_id": "tavtigian_tier_change",
+        "predicate": "mask_tier_flip_anchor_clinvar_only",
+        "row_count_before_primary_dedup": 1271,
+        "status": "no_admissible_rows"
+      },
+      "anchor_gene_pooled": {
+        "anchor_priority_distribution": {
+          "canonical": 598
+        },
+        "counting_unit": "unique_clinical_comparison",
+        "fraction_CI_lower": 0.0018254361449328768,
+        "fraction_CI_upper": 0.01703720165161767,
+        "fraction_disagree": 0.006688963210702341,
+        "max_abs_log10_LR_fold": 3.3267257749220547,
+        "median_abs_log10_LR_fold": 1.899576293990256,
+        "n_admissible": 598,
+        "n_disagree": 4,
+        "outcome_id": "tavtigian_tier_change",
+        "p95_abs_log10_LR_fold": 3.130878417770716,
+        "predicate": "mask_tier_flip_anchor_gene_pooled",
+        "row_count_before_primary_dedup": 1271,
+        "status": "tested_with_disagreement"
+      }
+    }
+  },
+  "warning_count": 2,
+  "warnings": [
+    "ClinVar-only anchor policy is non-estimable for the promoted frozen full-panel run; manuscript wording must report this as non-estimable, not as informative sensitivity.",
+    "No full-panel ClinVar carrier table is provided in the frozen primary Stage 8 run."
+  ]
+}

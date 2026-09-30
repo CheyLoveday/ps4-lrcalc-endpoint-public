@@ -1,0 +1,46 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: ps4lr_profile_run.config.schema.yaml
+title: PS4-LR profile-run workpack config
+type: object
+additionalProperties: false
+required:
+  - run_id
+  - inputs
+  - outputs
+  - execution
+properties:
+  run_id:
+    type: string
+    pattern: ^[A-Za-z0-9_.-]+$
+  description:
+    type: string
+  inputs:
+    type: object
+    additionalProperties: false
+    required:
+      - rowlands_cells
+    properties:
+      rowlands_cells:
+        type: string
+  outputs:
+    type: object
+    additionalProperties: false
+    required:
+      - run_dir
+      - manifest
+    properties:
+      run_dir:
+        type: string
+      manifest:
+        type: string
+  execution:
+    type: object
+    additionalProperties: false
+    required:
+      - profile_methods_module
+      - validate_only
+    properties:
+      profile_methods_module:
+        type: string
+      validate_only:
+        type: boolean
