@@ -2154,9 +2154,9 @@
       "sha256": "b2013d15c2d2c7a29461e496bf93c925ec3f09f1100f772af19419d23cec786e"
     },
     {
-      "bytes": 61143,
+      "bytes": 61339,
       "path": "scripts/pipeline/build_stage7_review.py",
-      "sha256": "d82d17cbb414020c286a3ae167aa47232cc162c08ef388731d089cacaa0a7413"
+      "sha256": "af989ace486f7ef355af78c00c2b6dc8e9ed83a847ccd2c9ec819fee9a24c6f5"
     },
     {
       "bytes": 6408,
@@ -2704,9 +2704,9 @@
       "sha256": "2012ad02659b47e607cbcee14cc52a084d9c34b9ac5c708350ce63f1448cdde1"
     },
     {
-      "bytes": 2465,
+      "bytes": 3264,
       "path": "tests/test_publication_a3.py",
-      "sha256": "3c59451cae8558d0a92de83430a86457be5129fe5e67c3b018cc02cabe4d45b6"
+      "sha256": "6a5fd115c7b95674b9f31fb97a7453f9336c29782b6021f1abed275d3a7a1142"
     },
     {
       "bytes": 3863,
@@ -2983,15 +2983,15 @@
     {
       "bytes": 393730,
       "path": "PUBLIC_SOURCE_MAP.json",
-      "sha256": "380cfd369299c084c9d27beefe93b1dc6d56fc096e802dcfe9de3ceff30b5aa5"
+      "sha256": "a6678d1fcfe9615d804e8e81f8014077f0ef97c27cc6aaae09b6de7709197cfe"
     }
   ],
   "repository_name": "ps4-lrcalc-endpoint-public",
   "schema_id": "ps4_lrcalc_public_export_manifest_v1",
   "selection_policy": "standalone-frozen-paper-F6-A3-publication-v1",
-  "source_bytes": 69153572,
-  "source_commit": "f3dc6d24d602600f7f0dbc3f338ec49016189308",
+  "source_bytes": 69154567,
+  "source_commit": "ee6a77f32f210b295847b007219a0336ce152e86",
   "source_file_count": 593,
-  "source_tree_digest": "f4fabcfad6aab910b6e250b94c061526e2089a5c47e52ddd1d5a832046ba0d91",
+  "source_tree_digest": "41b1e77172aa46c20a078de72f41e5917266ffd44a389652a2d326f3522b24df",
   "visibility_at_creation": "private"
 }

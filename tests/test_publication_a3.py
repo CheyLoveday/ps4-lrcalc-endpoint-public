@@ -5,6 +5,19 @@ import pytest
 from scripts.release import caption_versions, publication_contract as c
 
 
+def test_missing_historical_cache_fingerprint_is_recorded_not_invented():
+    from pathlib import Path
+    from scripts.pipeline.build_stage7_review import source_hash_paths, build_source_hashes
+    missing=Path('formal/lean_olean_fingerprint.json')
+    assert not missing.exists()
+    paths=source_hash_paths(stage5_root=Path('runs/contract-check'),
+        stage6_root=Path('runs/stage6-failure-atlas'),stage9_root=Path('runs/stage9-result-crosscheck'),
+        controlled_vocab_path=Path('manuscript/controlled_vocabulary.md'),document_manifest={},
+        clinical_source_path=Path('artifacts/source/manuscript_public_v1/clinical_consequences_summary.json'))
+    assert missing in paths
+    assert build_source_hashes([missing])[missing.as_posix()]=={'path':missing.as_posix(),'exists':False}
+
+
 def test_frozen_projection_regenerates_from_attested_summary(repo_root):
     result=c.reconcile_decomposition(repo_root)
     assert result['original_rows']==6 and result['frozen_rows']==12

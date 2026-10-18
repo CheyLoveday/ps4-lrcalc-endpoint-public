@@ -473,7 +473,10 @@ def source_hash_paths(
     paths.extend(sorted(Path("formal/theorem_cards").glob("*.md")))
     if document_manifest:
         paths.extend(Path("manuscript/sections") / section["file"] for section in document_manifest["sections"])
-    return sorted({path for path in paths if path.exists()}, key=lambda path: repo_relative(path))
+    # Retain declared-but-absent inputs as explicit exists=False records.
+    # In particular a historical compiled-cache fingerprint is not distributed;
+    # silently omitting it would hide the provenance gap, not repair it.
+    return sorted(set(paths), key=lambda path: repo_relative(path))
 
 
 def load_review_status(path: Path) -> dict[str, Any]:
