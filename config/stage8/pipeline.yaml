@@ -1,0 +1,91 @@
+# Stage 8 panel32 rerun configuration.
+#
+# Edit this file to swap disease/gene dyads in and out through reviewable
+# config changes. Generated run configs are written under
+# runs/{run_id}/generated_configs/{run_name}/.
+
+run_id: stage8-panel32
+output_root: runs/{run_id}
+
+paths:
+  row_universe: "{output_root}/inputs/az_row_universe_panel32_glr.csv"
+  variant_level: "{output_root}/inputs/panel32_variant_level.csv"
+  # Optional variant-level ClinVar mapping (`variant_id` + `clinvar_status`
+  # or `clinvar_bucket` / `clinical_significance`). When present, Stage 8
+  # populates variant ClinVar overlays and builds ClinVar P/LP anchor carriers.
+  clinvar_status_tsv: ""
+  input_contract: "{output_root}/audit/panel32_input_contract.json"
+  phenotype_audit_dir: "{output_root}/phenotype_audit"
+  scoring_policies: config/stage8/scoring_policies.yaml
+
+prepare:
+  enabled: true
+  config: config/stage8/panel32_analysis.yaml
+
+audit:
+  enabled: true
+  dyad_frame: config/stage8/panel32_clinical_dyad_frame.yaml
+
+scoring_runs:
+  locked_dyad_stage8:
+    enabled: true
+    description: "Manuscript-locked scoring dyads; do not expand without review."
+    analysis_status: locked_manuscript_candidate
+    allowed_use: manuscript_candidate_locked_dyads
+    panel_scope: BRCA1_MYH7_locked_dyads_only
+    output_subdir: locked_dyad_stage8
+    dyads: config/stage8/dyads.yaml
+    anchor_policy: config/stage8/anchor_policy.yaml
+
+  candidate_ab_stage8:
+    enabled: true
+    description: "Exploratory score run for A/B clinical-review dyads with both burden and variant labels."
+    analysis_status: exploratory_review_candidate
+    allowed_use: design_calibration_not_manuscript_headline
+    panel_scope: panel32_priority_A_B_review_dyads
+    parent_run: locked_dyad_stage8
+    output_subdir: candidate_ab_stage8
+    dyads:
+      from_review:
+        review_csv: "{output_root}/phenotype_audit/clinical_dyad_decision_review.csv"
+        priorities: [A, B]
+        review_classes: [ready_burden_and_variant]
+    anchor_policy:
+      from_panel_masks:
+        base_policy: config/stage8/anchor_policy.yaml
+        panel_analysis: config/stage8/panel32_analysis.yaml
+        # The review-frame candidate policy is generated from canonical audit
+        # masks only. It is a rerunnable analysis config, not a scoring lock.
+        class_aliases:
+          ptv5pcnt: ptv
+        default_anchor_classes: [ptv]
+
+  full_panel_stage8:
+    enabled: true
+    description: "Manuscript-facing full-panel empirical assay: A/B dyads plus burden-only C dyads where AZ GLR burden data exist."
+    analysis_status: locked_full_panel_manuscript_assay
+    allowed_use: manuscript_facing_empirical_assay
+    panel_scope: panel32_A_B_C_integrated_burden_and_variant_where_available
+    parent_run: candidate_ab_stage8
+    output_subdir: full_panel_stage8
+    dyads:
+      from_review:
+        review_csv: "{output_root}/phenotype_audit/clinical_dyad_decision_review.csv"
+        priorities: [A, B, C]
+        review_classes: [ready_burden_and_variant, burden_anchor_only]
+    anchor_policy:
+      from_panel_masks:
+        base_policy: config/stage8/anchor_policy.yaml
+        panel_analysis: config/stage8/panel32_analysis.yaml
+        class_aliases:
+          ptv5pcnt: ptv
+        default_anchor_classes: [ptv]
+
+comparisons:
+  overlay_vs_locked_panel32:
+    enabled: true
+    left: runs/stage8-clinical-overlay
+    right: "{output_root}/locked_dyad_stage8"
+    left_label: clinical_overlay_2026_04_28
+    right_label: panel32_locked_2026_04_29
+    output_base: "{output_root}/audit/run_comparisons/overlay_vs_locked_panel32"

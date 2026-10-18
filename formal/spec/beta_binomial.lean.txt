@@ -1,0 +1,64 @@
+import Mathlib
+
+namespace CarfProofs.Projects.PS4LR
+
+noncomputable def betaKernel (α β : ℕ) (t : ℝ) : ℝ :=
+  t ^ (α - 1) * (1 - t) ^ (β - 1)
+
+noncomputable def incompleteBeta (α β : ℕ) (p : ℝ) : ℝ :=
+  ∫ t in (0 : ℝ)..p, betaKernel α β t
+
+noncomputable def regularizedIncompleteBeta (α β : ℕ) (p : ℝ) : ℝ :=
+  incompleteBeta α β p / incompleteBeta α β 1
+
+def betaBinomialSize (α β : ℕ) : ℕ :=
+  α + β - 1
+
+def betaBinomialUpperTail (α β : ℕ) (p : ℝ) : ℝ :=
+  ∑ k ∈ Finset.Icc α (betaBinomialSize α β),
+    (Nat.choose (betaBinomialSize α β) k : ℝ) * p ^ k *
+      (1 - p) ^ (betaBinomialSize α β - k)
+
+def betaBinomialLowerTail (α β : ℕ) (p : ℝ) : ℝ :=
+  ∑ k ∈ Finset.Icc 0 (α - 1),
+    (Nat.choose (betaBinomialSize α β) k : ℝ) * p ^ k *
+      (1 - p) ^ (betaBinomialSize α β - k)
+
+theorem incompleteBeta_one_pos
+    (α β : ℕ)
+    (hα : 1 ≤ α)
+    (hβ : 1 ≤ β) :
+    0 < incompleteBeta α β 1
+
+theorem regularizedIncompleteBeta_eq_upperTail
+    (α β : ℕ)
+    (hα : 1 ≤ α)
+    (hβ : 1 ≤ β)
+    (p : ℝ)
+    (hp0 : 0 ≤ p)
+    (hp1 : p ≤ 1) :
+    regularizedIncompleteBeta α β p = betaBinomialUpperTail α β p
+
+theorem one_sub_regularizedIncompleteBeta_eq_lowerTail
+    (α β : ℕ)
+    (hα : 1 ≤ α)
+    (hβ : 1 ≤ β)
+    (p : ℝ)
+    (hp0 : 0 ≤ p)
+    (hp1 : p ≤ 1) :
+    1 - regularizedIncompleteBeta α β p = betaBinomialLowerTail α β p
+
+theorem posterior_regularizedIncompleteBeta_tails
+    (a n : ℕ)
+    (ha : a ≤ n)
+    (p : ℝ)
+    (hp0 : 0 ≤ p)
+    (hp1 : p ≤ 1) :
+    regularizedIncompleteBeta (a + 1) (n - a + 1) p =
+      ∑ k ∈ Finset.Icc (a + 1) (n + 1),
+        (Nat.choose (n + 1) k : ℝ) * p ^ k * (1 - p) ^ (n + 1 - k) ∧
+    1 - regularizedIncompleteBeta (a + 1) (n - a + 1) p =
+      ∑ k ∈ Finset.Icc 0 a,
+        (Nat.choose (n + 1) k : ℝ) * p ^ k * (1 - p) ^ (n + 1 - k)
+
+end CarfProofs.Projects.PS4LR

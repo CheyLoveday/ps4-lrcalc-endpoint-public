@@ -1,0 +1,38 @@
+[project]
+name = "ps4-lrcalc-endpoint"
+version = "1.0.0"
+description = "Reproducible publication workspace for the PS4-LRCalc endpoint analysis."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Chey Loveday" },
+]
+dependencies = [
+  "beautifulsoup4>=4.12",
+  "matplotlib>=3.9",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pyarrow>=15.0",
+  "openpyxl>=3.1",
+  "papermill>=2.6",
+  "ipykernel>=6.29",
+  "pillow>=10.3",
+  "scipy>=1.13",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "snakemake>=8.0",
+  "sympy>=1.12",
+  "hypothesis>=6.100",
+  "pytest>=8.0",
+]
+modal-release = [
+  "boto3[crt]>=1.38,<2",
+  "modal==1.5.2",
+]
+
+[tool.uv]
+package = false

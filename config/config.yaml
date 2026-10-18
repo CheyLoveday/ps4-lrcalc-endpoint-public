@@ -1,0 +1,17 @@
+artifacts:
+  source_sweep_dir: artifacts/source/sweeps/clare_refute_sweep_v1
+  sweep_integrity: artifacts/source/sweep_integrity.json
+  lean_fingerprint: formal/lean_fingerprint.json
+  lean_olean_fingerprint: formal/lean_olean_fingerprint.json
+
+proof_repo: formal/lean
+proof_repo_envvar: PS4LR_PROOF_REPO
+run_id: contract-check
+
+document:
+  pandoc_markdown: analysis_package.pandoc.md
+  docx: analysis_package.docx
+  reference_docx: assets/pandoc/reference.docx
+
+workflow:
+  runs_dir: runs

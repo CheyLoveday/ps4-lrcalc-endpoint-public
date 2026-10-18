@@ -1,0 +1,17 @@
+CHEK2_breast_European:
+  gene: CHEK2
+  vcep_family: HBOP_CHEK2
+  disease_family: breast
+  ancestry: European
+  n1: 7489
+  n2: 187460
+  anchor_OR: 2.6364
+  anchor_phenotype: "Malignant neoplasm: Breast unspecified"
+  collapsing_model: ptv5pcnt
+  x_targets:
+    - 0.5
+    - 1.0
+    - 2.0
+  a_max: 1650
+  b_max: 1875
+  bounds_rationale: "a_max=1650 is 3x the maximum observed case-carrier count across CHEK2 European related-phenotype scoreable variant-level rows (max observed = 537 at the Union#N60 benign mammary dysplasia stratum) rounded up to the nearest 50, well within n1=7489; b_max=1875 is ceil(1% of the 187460 European controls at the HBOP_CHEK2 ptv5pcnt 40006#C509 anchor phenotype), matching the rare-pathogenic control carrier-rate ceiling for CHEK2."

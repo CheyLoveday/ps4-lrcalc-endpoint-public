@@ -1,0 +1,151 @@
+{
+  "schema_id": "ps4lr_f0_spec_lock_v1",
+  "revision": 1,
+  "baseline_commit": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+  "review": {
+    "reviewer": "Codex source-level specification review",
+    "independent_human_review": false,
+    "lean_elaboration": "NOT_RUN",
+    "proof_execution": "NOT_RUN",
+    "notes": "Compared with baseline appendix A11.5/B2 and rootBracketCheck_sound; mathematical proof and elaborated-statement checks are F1/F2 gates."
+  },
+  "claims": [
+    {
+      "id": "PS4LR-ROOT-ERROR-001",
+      "path": "formal/spec/root_candidate_error.lean.txt",
+      "bytes": 1269,
+      "sha256": "b5823555ef1f0afa2818744110a02277e944dbbf3ebec268fb5afa4d54ce61c2",
+      "status": "SPECIFIED",
+      "principal_declaration": "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound",
+      "paper_location": "manuscript/appendices/ps4lr_formal_mathematics.md#A11.5",
+      "assumptions": [
+        "c, lo, hi are exact rationals in the certificate corollary; the endpoint lemma is over reals.",
+        "rootBracketCheck n x N1 N2 lo hi = true; its baseline definition supplies x > 1, positive margins and study count, positive noncarrier count, 0 < lo <= hi < 1, and opposite weak quadratic signs.",
+        "No restriction places c inside the bracket; endpoint and singleton brackets are included."
+      ],
+      "excluded_interpretations": [
+        "No global Python, JSON, binary64 or numerical-library correctness theorem.",
+        "No conclusion for a rejected bracket, other root-solver branches, calibration or coverage."
+      ],
+      "referenced_definitions": [
+        "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+        "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean"
+      ],
+      "declarations": [
+        {
+          "name": "CarfProofs.Projects.PS4LR.candidateErrorBound",
+          "kind": "def",
+          "role": "definition",
+          "signature": "def candidateErrorBound (c lo hi : ℚ) : ℚ :=\n  max |c - lo| |c - hi|",
+          "signature_sha256": "72df2fcfc8a6968cb8cb321f84e1391fa69b38bcdd2bb8070352274562dde4e3"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint",
+          "kind": "theorem",
+          "role": "supporting_lemma",
+          "signature": "theorem abs_sub_le_max_endpoint\n    {c lo q hi : ℝ}\n    (hloq : lo ≤ q)\n    (hqhi : q ≤ hi) :\n    |c - q| ≤ max |c - lo| |c - hi|",
+          "signature_sha256": "661f18eedddb9b07516b886278683e14d529583b072415c97059145deb2d59c8"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound",
+          "kind": "theorem",
+          "role": "principal",
+          "signature": "theorem rootBracketCheck_candidate_error_sound\n    (n x N₁ N₂ c lo hi : ℚ)\n    (accepted : rootBracketCheck n x N₁ N₂ lo hi = true) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n      (∀ p ∈ Set.Ioo (0 : ℝ) 1,\n        Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) p = 0 → p = q) ∧\n      ORR ((n : ℝ) * q) ((n : ℝ) * (1 - q))\n        ((N₁ : ℝ) - (n : ℝ) * q)\n        ((N₂ : ℝ) - (n : ℝ) + (n : ℝ) * q) = (x : ℝ) ∧\n      |(c : ℝ) - q| ≤ (candidateErrorBound c lo hi : ℝ)",
+          "signature_sha256": "58ae97a751c5933b99b53b9b0ca03aa059cea1b3fb6c0f1ebb2afbc8337aba9c"
+        }
+      ]
+    },
+    {
+      "id": "PS4LR-TAIL-001",
+      "path": "formal/spec/beta_binomial.lean.txt",
+      "bytes": 1974,
+      "sha256": "0304fd82c48eca6d71449839cac62f3d8d68c9197c5201069fd65a389a876311",
+      "status": "SPECIFIED",
+      "principal_declaration": "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+      "paper_location": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+      "assumptions": [
+        "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+        "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+        "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+        "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+      ],
+      "excluded_interpretations": [
+        "No calibrated integrated-score, null validity, confidence coverage or clinical theorem.",
+        "No SciPy, floating-point or production-execution correctness theorem."
+      ],
+      "referenced_definitions": [],
+      "declarations": [
+        {
+          "name": "CarfProofs.Projects.PS4LR.betaKernel",
+          "kind": "def",
+          "role": "definition",
+          "signature": "noncomputable def betaKernel (α β : ℕ) (t : ℝ) : ℝ :=\n  t ^ (α - 1) * (1 - t) ^ (β - 1)",
+          "signature_sha256": "6d524664591d74a585c09c074e914500cfe7732185790bebef5090295b3bf24e"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.incompleteBeta",
+          "kind": "def",
+          "role": "definition",
+          "signature": "noncomputable def incompleteBeta (α β : ℕ) (p : ℝ) : ℝ :=\n  ∫ t in (0 : ℝ)..p, betaKernel α β t",
+          "signature_sha256": "a0687e7b734aba31637a5e2f2edb8b2caca7f65e5b765e4697ae7b79dd90d3a9"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta",
+          "kind": "def",
+          "role": "definition",
+          "signature": "noncomputable def regularizedIncompleteBeta (α β : ℕ) (p : ℝ) : ℝ :=\n  incompleteBeta α β p / incompleteBeta α β 1",
+          "signature_sha256": "370d5ee109e58738d80b7d190e35b07af4c26a97f01e4e98e74221977f5ec9d4"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.betaBinomialSize",
+          "kind": "def",
+          "role": "definition",
+          "signature": "def betaBinomialSize (α β : ℕ) : ℕ :=\n  α + β - 1",
+          "signature_sha256": "6db15c47a61ab90e22e7a8525fda125914e1640bed50bcc9d401d8330931b3f5"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+          "kind": "def",
+          "role": "definition",
+          "signature": "def betaBinomialUpperTail (α β : ℕ) (p : ℝ) : ℝ :=\n  ∑ k ∈ Finset.Icc α (betaBinomialSize α β),\n    (Nat.choose (betaBinomialSize α β) k : ℝ) * p ^ k *\n      (1 - p) ^ (betaBinomialSize α β - k)",
+          "signature_sha256": "01272f0f9d9d77cad6b371d072a22edf7691d588222b05bc0fd9299746860739"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.betaBinomialLowerTail",
+          "kind": "def",
+          "role": "definition",
+          "signature": "def betaBinomialLowerTail (α β : ℕ) (p : ℝ) : ℝ :=\n  ∑ k ∈ Finset.Icc 0 (α - 1),\n    (Nat.choose (betaBinomialSize α β) k : ℝ) * p ^ k *\n      (1 - p) ^ (betaBinomialSize α β - k)",
+          "signature_sha256": "392653f15182c21e53a0320d5de385bb91eb030126c734181263ae4bb8cf6bf2"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos",
+          "kind": "theorem",
+          "role": "supporting_lemma",
+          "signature": "theorem incompleteBeta_one_pos\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β) :\n    0 < incompleteBeta α β 1",
+          "signature_sha256": "4464c91421d735129315032f407b1c2ad7372a11658dfcf31b25bda44b6dd4ac"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+          "kind": "theorem",
+          "role": "principal",
+          "signature": "theorem regularizedIncompleteBeta_eq_upperTail\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    regularizedIncompleteBeta α β p = betaBinomialUpperTail α β p",
+          "signature_sha256": "cd2f96fa15d88d6e4a862151e3519d38975c970e4d780644f2728b585d2081e4"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail",
+          "kind": "theorem",
+          "role": "supporting_lemma",
+          "signature": "theorem one_sub_regularizedIncompleteBeta_eq_lowerTail\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    1 - regularizedIncompleteBeta α β p = betaBinomialLowerTail α β p",
+          "signature_sha256": "dd40995eeaa98feb8c6cf52639c4bec563310aebf5382e2b3f7c75fac05b245a"
+        },
+        {
+          "name": "CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails",
+          "kind": "theorem",
+          "role": "supporting_lemma",
+          "signature": "theorem posterior_regularizedIncompleteBeta_tails\n    (a n : ℕ)\n    (ha : a ≤ n)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    regularizedIncompleteBeta (a + 1) (n - a + 1) p =\n      ∑ k ∈ Finset.Icc (a + 1) (n + 1),\n        (Nat.choose (n + 1) k : ℝ) * p ^ k * (1 - p) ^ (n + 1 - k) ∧\n    1 - regularizedIncompleteBeta (a + 1) (n - a + 1) p =\n      ∑ k ∈ Finset.Icc 0 a,\n        (Nat.choose (n + 1) k : ℝ) * p ^ k * (1 - p) ^ (n + 1 - k)",
+          "signature_sha256": "59c4c9616822f5bc5bf5d7753576fb8cf1f109be43c34935774f690ff8328585"
+        }
+      ]
+    }
+  ]
+}

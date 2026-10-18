@@ -1,0 +1,14 @@
+{
+  "schema_id": "third_party_license_snapshot_v1",
+  "title": "AZ PheWAS Data License Agreement",
+  "version": "1.2",
+  "effective_date": "2025-11-26",
+  "retrieved_at": "2026-08-03",
+  "source_url": "https://public.cgr.astrazeneca.com/BULK-DOWNLOAD/V01/LICENSE.html",
+  "path": "artifacts/raw/legal/AZ_PHEWAS_DATA_LICENSE_v1.2.txt",
+  "format": "plain_text_conversion_of_official_html",
+  "source_html_sha256": "b1899f7b12f8e95a280e0def5e3b26f99f3b963ad142eccbac0910b13784284f",
+  "sha256": "85a604154063e31b0f159a002c88ff43541245e6eb9b0cf7aa31625438ee42a7",
+  "bytes": 12792,
+  "scope": "Accompanies redistributed AZ PheWAS-derived aggregate summaries; Research Use Only restrictions take precedence over CC BY 4.0 for restricted uses."
+}

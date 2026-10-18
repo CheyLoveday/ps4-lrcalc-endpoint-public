@@ -1,0 +1,40 @@
+{
+  "method": "exact_finite_sum_carrier_conditional_binomial",
+  "ok_rows": 2100,
+  "out_csv": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+  "out_sha256": "2c4fde9bbefc528b1de33cbb0106daeb6b4deec3b81856b7d51cfa42f196ec74",
+  "plan_csv": "runs/stage6-failure-atlas/plan/full_cells.csv",
+  "plan_sha256": "e3c10d00fc3e66c627040e19faaa31fe1241637686d4dc6a4106e7e4cc9ac63a",
+  "rows": 2100,
+  "schema_id": "failure_atlas_exact_v1",
+  "threshold_convention_id": "tavtigian_ep_base_2p08_exact_powers_v1",
+  "thresholds": [
+    {
+      "label": "2_08",
+      "name": "supporting",
+      "value": 2.08
+    },
+    {
+      "label": "4_3",
+      "name": "moderate",
+      "value": 4.3264000000000005
+    },
+    {
+      "label": "18_7",
+      "name": "strong",
+      "value": 18.717736960000003
+    },
+    {
+      "label": "350",
+      "name": "very_strong",
+      "value": 350.3536769037501
+    }
+  ],
+  "tier_contract_id": "signed_tavtigian_ep_base_2p08_v1",
+  "tier_cutpoint_convention": "signed ranks -4 through +4; EP >= positive cutpoint and EP <= negative cutpoint are inclusive; LR=1 maps to rank 0",
+  "truth_labels": [
+    "alt_fixed",
+    "null_pi"
+  ],
+  "unsupported_rows": 0
+}

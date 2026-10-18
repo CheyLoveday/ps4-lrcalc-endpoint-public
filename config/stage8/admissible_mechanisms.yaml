@@ -1,0 +1,221 @@
+# Stage 8 admissible variant mechanisms per gene.
+# Source: ClinGen VCEP CSpec documents (current as of 2026-04-28).
+# Each gene declares the variant classes whose biology supports PS4
+# evaluation per its VCEP. PS4-disabled genes are flagged explicitly.
+#
+# Gene set: 15 genes from anchor_table_frozen.csv v1.
+# PS4-eligible effective set: 11 genes.
+# PS4-disabled (per VCEP): MLH1, MSH2, MSH6, PMS2 (InSiGHT MMR uses PP4 instead).
+
+ATM:
+  vcep: "ClinGen HBOP VCEP"
+  cspec_url: "https://cspec.genome.network/cspec/ui/svi/doc/GN020"
+  cspec_version: "v1.5.0"
+  publication: "HBOP ATM specifications, AJHG 2024"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "HBOP ATM CSpec GN020 v1.5.0; ATM is a tumor suppressor"
+    - mechanism_class: hypomorphic_missense
+      scored_variant_class: raredmg
+      provenance: "kinase / FAT / FATC domain missense; REVEL >= 0.7 + PP3"
+      caveat: "missense scoring requires functional / in-silico support beyond raredmg mask alone"
+  ps4_threshold_convention: hbop_strong_only
+  threshold_rule: "PS4_Strong only: p<=0.05 AND (OR>=2 OR lower 95% CI>=1.5). PS4_Moderate disallowed."
+
+BRCA1:
+  vcep: "ClinGen ENIGMA BRCA1/BRCA2 VCEP"
+  cspec_url: "https://cspec.genome.network/cspec/ui/svi/doc/GN092"
+  cspec_version: "v1.2.0"
+  publication: "ENIGMA BRCA1/BRCA2 VCEP, AJHG 2024 (PMID 39142283)"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "ENIGMA BRCA1 CSpec GN092 v1.2.0; PVS1 + PS4"
+    - mechanism_class: missense_RING_BRCT
+      scored_variant_class: raredmg
+      provenance: "RING / BRCT domain missense disrupting DDR"
+      caveat: "missense requires functional or splicing evidence; pure popdata insufficient"
+  ps4_threshold_convention: enigma_strong
+  threshold_rule: "PS4_Strong: p<=0.05 AND OR>=4 (lower 95% CI excludes 2.0). Ethnicity- and country-matched controls required."
+
+BRCA2:
+  vcep: "ClinGen ENIGMA BRCA1/BRCA2 VCEP"
+  cspec_url: "https://cspec.genome.network/cspec/ui/svi/doc/GN097"
+  cspec_version: "v1.1.0"
+  publication: "ENIGMA BRCA1/BRCA2 VCEP, AJHG 2024 (PMID 39142283)"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "ENIGMA BRCA2 CSpec GN097 v1.1.0"
+    - mechanism_class: missense_DBD_OB_fold
+      scored_variant_class: raredmg
+      provenance: "DNA-binding / OB-fold domain missense (aa ~2481-3186)"
+      caveat: "missense PM1 boost restricted to DBD/OB-fold; HR-functional evidence preferred"
+  ps4_threshold_convention: enigma_strong
+  threshold_rule: "PS4_Strong: p<=0.05 AND OR>=4. Likelihood ratio preferred over OR when available."
+
+CHEK2:
+  vcep: "ClinGen HBOP VCEP (CSpec in development)"
+  cspec_url: null
+  cspec_version: "draft"
+  publication: "Stewart 2023 ENIGMA CHEK2gether (PMID 37347580); Boonen 2022 (PMID 34903604)"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv5pcnt
+      provenance: "CHEK2 PTV including 1100delC; HBOP draft CSpec"
+    - mechanism_class: kinase_hypomorphic_missense
+      scored_variant_class: raredmg
+      provenance: "kinase domain (aa 220-486) functionally-impaired missense"
+      caveat: "requires functional impairment evidence (CHEK2gether categories); naked missense not scoreable"
+  ps4_threshold_convention: hbop_strong_only
+  threshold_rule: "Pending CSpec; use ENIGMA CHEK2gether thresholds: OR_truncating ~2.5, OR_func-impaired-missense ~2.83"
+
+DSP:
+  vcep: "ARVC GCEP / Cardiomyopathy VCEP framework (no DSP CSpec)"
+  cspec_url: null
+  cspec_version: null
+  publication: "James 2021 ARVC GCEP (PMID 33831308); Morales 2020 DCM PMS (PMID 32160020)"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "ARVC GCEP James 2021; truncating in C-terminal/rod domain"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  threshold_rule: "Cardiomyopathy VCEP template: OR>=5 supporting / >=10 moderate / >=20 strong on lower 95% CI. PVS1 applies for LoF."
+
+LMNA:
+  vcep: "Cardiomyopathy VCEP framework (no LMNA-specific CSpec)"
+  cspec_url: null
+  cspec_version: null
+  publication: "Morales 2020 DCM PMS (PMID 32160020); Captur 2018 Circ Cardiovasc Genet"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "DCM PMS PVS1 applies"
+    - mechanism_class: dominant_negative_missense
+      scored_variant_class: raredmg
+      provenance: "rod / Ig-fold domain missense; laminopathy spectrum"
+    - mechanism_class: mixed
+      scored_variant_class: URmtr
+      provenance: "DCM-with-conduction phenotype; published OR uses mixed mechanism"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  threshold_rule: "Cardiomyopathy VCEP template: OR>=5/10/20 lower 95% CI for supporting/moderate/strong"
+
+MLH1:
+  vcep: "ClinGen InSiGHT MMR VCEP"
+  cspec_url: "https://erepo.clinicalgenome.org/cspec/ui/svi/doc/1564688410"
+  cspec_version: "v1.0.0 (2024)"
+  publication: "Walker 2024 Genet Med (InSiGHT MMR specifications)"
+  ps4_eligible: false
+  ps4_disabled_reason: "InSiGHT VCEP CSpec explicitly disables PS4: 'Due to the availability of tumor IHC data for variant classification (see PP4), PS4 has not been utilized for MMR variant classification using proband counting.' Stage 8 includes MLH1 in the geometry table for completeness but reports its tier-shift counts as PS4-INELIGIBLE methodological reference; the load-bearing functional axis for MLH1 classification is PP4 (tumour IHC concordance + MSI-H), not PS4."
+  admissible_classes: []
+  pp4_substitute_axis: "tumour IHC concordance + MSI-H (Walker 2024)"
+
+MSH2:
+  vcep: "ClinGen InSiGHT MMR VCEP"
+  cspec_url: "https://cspec.genome.network/cspec/ui/svi/doc/GN137"
+  cspec_version: "v1.0.0 (2024)"
+  publication: "Walker 2024 Genet Med"
+  ps4_eligible: false
+  ps4_disabled_reason: "InSiGHT VCEP disables PS4 (same rationale as MLH1)"
+  admissible_classes: []
+  pp4_substitute_axis: "tumour IHC concordance + MSI-H"
+
+MSH6:
+  vcep: "ClinGen InSiGHT MMR VCEP"
+  cspec_url: "https://erepo.genome.network/cspec/ui/svi/doc/1578294885"
+  cspec_version: "v1.0.0 (2024)"
+  publication: "Walker 2024 Genet Med"
+  ps4_eligible: false
+  ps4_disabled_reason: "InSiGHT VCEP disables PS4 (same rationale as MLH1)"
+  admissible_classes: []
+  pp4_substitute_axis: "tumour IHC concordance + MSI-H"
+
+MYBPC3:
+  vcep: "ClinGen Cardiomyopathy VCEP"
+  cspec_url: "https://cspec.genome.network/cspec/ui/svi/doc/GN095"
+  cspec_version: "v1.0.0 (April 2024)"
+  publication: "Cardiomyopathy VCEP sarcomeric specifications (April 2024)"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "Cardiomyopathy VCEP CSpec GN095; truncating dominant in HCM"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  threshold_rule: "OR>=5 supporting / >=10 moderate / >=20 strong on lower 95% CI"
+  notes: "Missense burden is weak and dominated by VUS; raredmg mask default off"
+
+MYH7:
+  vcep: "ClinGen Cardiomyopathy VCEP"
+  cspec_url: "https://cspec.genome.network/cspec/ui/svi/doc/GN002"
+  cspec_version: "v1.x updated April 2024"
+  publication: "Kelly 2018 Genet Med (PMID 29300372); 2024 update"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: DN_missense
+      scored_variant_class: raredmg
+      provenance: "motor / converter domain missense for HCM (primary mechanism)"
+      domain_constraint: "phenotype-stratified: HCM uses motor/converter; do not pool with DCM cohort"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  threshold_rule: "OR>=5/10/20 lower 95% CI"
+  notes: "PTVs are NOT a recognised HCM mechanism; PVS1 not applied for MYH7-HCM. PTV class explicitly excluded from PS4-eligible scope."
+
+PALB2:
+  vcep: "ClinGen HBOP VCEP"
+  cspec_url: "https://cspec.genome.network/cspec/ui/svi/doc/GN077"
+  cspec_version: "v1.2.0"
+  publication: "HBOP PALB2 specifications, AJHG 2025"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "HBOP PALB2 CSpec GN077 v1.2.0; tumor suppressor in Fanconi pathway"
+  ps4_threshold_convention: hbop_strong_only
+  threshold_rule: "PS4_Strong only: p<=0.05 AND (OR>=3 OR lower 95% CI>=1.5)"
+  notes: "Effectively PTV-only for PS4. Missense generally not scoreable absent functional evidence (HR-deficiency assays)."
+
+PKP2:
+  vcep: "ARVC GCEP framework (no PKP2 CSpec)"
+  cspec_url: null
+  cspec_version: null
+  publication: "James 2021 ARVC GCEP (PMID 33831308); van Lint 2021 (PMID 34363011)"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "ARVC GCEP; truncating dominant; etiologic fraction ~0.96"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  threshold_rule: "Cardiomyopathy VCEP template: OR>=5/10/20 lower 95% CI"
+  notes: "High VUS rate for missense; default off. Population-screening OR may be lower than clinical-cohort OR (Hylind 2022)."
+
+PMS2:
+  vcep: "ClinGen InSiGHT MMR VCEP"
+  cspec_url: "https://cspec.genome.network/cspec/ui/svi/doc/GN139"
+  cspec_version: "v1.0.0 (2024)"
+  publication: "Walker 2024 Genet Med"
+  ps4_eligible: false
+  ps4_disabled_reason: "InSiGHT VCEP disables PS4 (same rationale as MLH1). Additional PMS2-specific concern: PMS2CL pseudogene confounds calling on exons 11-15."
+  admissible_classes: []
+  pp4_substitute_axis: "tumour IHC concordance + MSI-H; PMS2CL-aware calling required"
+
+TTN:
+  vcep: "Cardiomyopathy VCEP framework (no TTN CSpec)"
+  cspec_url: null
+  cspec_version: null
+  publication: "Schafer 2017 Nat Genet (PMID 27869827); Roberts 2015 STM (PMID 25589632); Morales 2020 DCM PMS"
+  ps4_eligible: true
+  admissible_classes:
+    - mechanism_class: LoF_haploinsufficiency
+      scored_variant_class: ptv
+      provenance: "DCM PMS Morales 2020"
+      domain_constraint: "A-band region OR exon with PSI >= 90%; outside this filter PVS1 downgrades to PVS1_Strong or excluded"
+      caveat: "non-A-band TTN truncations are NOT pathogenic for DCM; whole-gene PTV inflates OR"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  threshold_rule: "Cardiomyopathy VCEP template applied to A-band/PSI>=90% PTV cohort only. Whole-gene OR ~8-15; constitutive-exon OR ~50-70."
+  notes: "Missense not scoreable (huge VUS burden)"

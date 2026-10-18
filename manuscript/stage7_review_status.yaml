@@ -1,0 +1,38 @@
+schema_id: stage7_manual_review_status_v1
+manual_review_status: PASS
+stage7a_signed_off: true
+reviewed_by: Chey Loveday
+reviewed_at: "2026-06-26"
+review_basis:
+  - runs/stage7-analysis-review/audit/signoff.json
+  - runs/stage7-analysis-review/audit/content_findings.json
+  - manuscript/stage7_review_rubric.md
+  - manuscript/controlled_vocabulary.md
+  - config/result_registry.yaml
+  - runs/contract-check/audit/signoff.json
+  - runs/stage9-result-crosscheck/audit/signoff.json
+  - runs/stage9-result-crosscheck/audit/representation_result_links.json
+  - runs/stage6-failure-atlas/audit/failure_atlas_signoff.json
+notes: >-
+  Author signoff accepts all 17 analytical review units for the gated Stage 7A
+  analytical evidence package. This is not a completed journal manuscript and
+  not a main/supplement allocation. The four recorded content findings remain
+  Stage 7B integration requirements and are not treated as waived.
+sections:
+  intro: signed_off
+  correct_null: signed_off
+  self_confirming_validation: signed_off
+  leak_identity: signed_off
+  directionality: signed_off
+  fixed_boundary: signed_off
+  not_profile_likelihood: signed_off
+  tier_distortion: signed_off
+  null_side: signed_off
+  replicate_divergence: signed_off
+  clinical_overlap: signed_off
+  diagnosis: signed_off
+  validation_stack: signed_off
+  lr_geometry: signed_off
+  net_distortion: signed_off
+  worst_regimes: signed_off
+  leak_residual: signed_off

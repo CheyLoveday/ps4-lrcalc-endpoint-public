@@ -1,0 +1,650 @@
+from __future__ import annotations
+
+
+configfile: "workflow/clinical_analysis/config.example.yaml"
+
+
+RUN = config.get("run_id", "clinical-analysis-v1-dev")
+RUNS_DIR = config.get("runs_dir", "runs")
+RUN_ROOT = f"{RUNS_DIR}/{RUN}"
+REQUIRED = config["required_sources"]
+ACQUISITION = config.get("acquisition", {})
+AZPHEWAS = config.get("azphewas", {})
+SNAPSHOT_ID = AZPHEWAS.get("snapshot_id", "clinical_analysis_v1_analysis_subset_probe")
+
+
+def _expand_path(value: str) -> str:
+    return str(value).format(
+        run_id=RUN,
+        runs_dir=RUNS_DIR,
+        run_root=RUN_ROOT,
+        snapshot_id=SNAPSHOT_ID,
+    )
+
+SELECTION_CONFIG = REQUIRED["selection_config"]
+ROW_UNIVERSE = REQUIRED["az_row_universe"]
+ANCHOR_TABLE = REQUIRED["anchor_table"]
+ACQ_ROOT = _expand_path(ACQUISITION.get("root", f"{RUN_ROOT}/inputs/acquisition"))
+SNAPSHOT_ROOT = _expand_path(ACQUISITION.get("snapshot_root", "artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}"))
+RAW_SNAPSHOT_ROOT = _expand_path(ACQUISITION.get("raw_snapshot_root", "artifacts/raw/azphewas/{snapshot_id}"))
+FROZEN_ROW_UNIVERSE = _expand_path(
+    ACQUISITION.get("frozen_row_universe", ROW_UNIVERSE)
+)
+FROZEN_ROW_UNIVERSE_MANIFEST = _expand_path(
+    ACQUISITION.get(
+        "frozen_row_universe_manifest",
+        REQUIRED["az_row_universe_manifest"],
+    )
+)
+FROZEN_ANCHOR_TABLE = _expand_path(
+    ACQUISITION.get("frozen_anchor_table", ANCHOR_TABLE)
+)
+FROZEN_ANCHOR_TABLE_MANIFEST = _expand_path(
+    ACQUISITION.get(
+        "frozen_anchor_table_manifest",
+        REQUIRED["anchor_table_manifest"],
+    )
+)
+
+ACQ_DRY_RUN = bool(ACQUISITION.get("dry_run", True))
+LIVE_API_ENABLED = bool(ACQUISITION.get("live_api_enabled", False))
+SYNTHETIC = ACQUISITION.get("synthetic", {})
+SYNTHETIC_ENABLED = bool(SYNTHETIC.get("enabled", False))
+if not ACQ_DRY_RUN and not LIVE_API_ENABLED:
+    raise ValueError(
+        "Refusing clinical-analysis acquisition with dry_run=false unless "
+        "acquisition.live_api_enabled=true is explicitly set."
+    )
+
+OFFICIAL_SEED_CSV = ACQUISITION.get(
+    "official_seed_csv",
+    "workflow/clinical_analysis/seeds/acmg_sf_v32_official_gene_list_seed.csv",
+)
+SELECTION_CRITERIA = ACQUISITION.get(
+    "selection_criteria",
+    "workflow/clinical_analysis/seeds/selection_criteria_no_caution_late_onset_ad_v1.yaml",
+)
+TRAITS_TYPE = AZPHEWAS.get("traits_type", "binary")
+BASE_URL = AZPHEWAS.get("base_url", "https://azphewas.com")
+TIMEOUT_SECONDS = AZPHEWAS.get("timeout_seconds", 90)
+SLEEP_SECONDS = AZPHEWAS.get("sleep_seconds", 0)
+
+A00_REGISTRY = f"{RUN_ROOT}/inputs/analysis_registry.yaml"
+A00_PANEL_TABLE = f"{RUN_ROOT}/inputs/registry/panel_gene_mechanism_table.csv"
+A00_EXCLUSION_TABLE = f"{RUN_ROOT}/inputs/registry/panel_exclusion_table.csv"
+A00_AUDIT = f"{RUN_ROOT}/audit/A00_declare_analysis_frame/audit.json"
+
+A01_FETCH_PLAN = _expand_path(ACQUISITION.get("fetch_plan_csv", f"{SNAPSHOT_ROOT}/fetch_plan.csv"))
+A01_FETCH_PLAN_MANIFEST = _expand_path(ACQUISITION.get(
+    "fetch_plan_manifest",
+    f"{SNAPSHOT_ROOT}/fetch_plan.manifest.json",
+))
+A02_GENE_LEVEL_CSV = _expand_path(ACQUISITION.get("gene_level_csv", f"{SNAPSHOT_ROOT}/gene_level.csv"))
+A02_GENE_LEVEL_MANIFEST = _expand_path(ACQUISITION.get(
+    "gene_level_manifest",
+    f"{SNAPSHOT_ROOT}/gene_level/fetch_manifest.json",
+))
+A03_VARIANT_LEVEL_CSV = _expand_path(ACQUISITION.get(
+    "variant_level_csv",
+    f"{SNAPSHOT_ROOT}/variant_level.csv",
+))
+A03_VARIANT_LEVEL_MANIFEST = _expand_path(ACQUISITION.get(
+    "variant_level_manifest",
+    f"{SNAPSHOT_ROOT}/variant_level/fetch_manifest.json",
+))
+A02_RAW_JSON_ROOT = _expand_path(ACQUISITION.get("gene_level_raw_root", f"{RAW_SNAPSHOT_ROOT}/gene_level"))
+A03_RAW_JSON_ROOT = _expand_path(ACQUISITION.get("variant_level_raw_root", f"{RAW_SNAPSHOT_ROOT}/variant_level"))
+
+A04_NORMALIZED_CSV = _expand_path(ACQUISITION.get("snapshot_normalized_csv", f"{SNAPSHOT_ROOT}/snapshot_normalized.csv"))
+A04_NORMALIZED_MANIFEST = _expand_path(ACQUISITION.get("snapshot_normalized_manifest", f"{SNAPSHOT_ROOT}/snapshot_manifest.json"))
+A04_SOURCE_RECONCILIATION = f"{RUN_ROOT}/audit/A04_normalize_azphewas_snapshot/source_reconciliation.csv"
+A04_SCHEMA_RECONCILIATION = f"{RUN_ROOT}/audit/A04_normalize_azphewas_snapshot/schema_reconciliation.csv"
+A04_FAILURE_TABLE = f"{RUN_ROOT}/audit/A04_normalize_azphewas_snapshot/failure_rows.csv"
+A04_COVERAGE_TABLE = f"{RUN_ROOT}/audit/A04_normalize_azphewas_snapshot/coverage_rows.csv"
+A04_AUDIT = f"{RUN_ROOT}/audit/A04_normalize_azphewas_snapshot/audit.json"
+A05_AUDIT = f"{RUN_ROOT}/audit/A05_audit_azphewas_snapshot/audit.json"
+A05_RECONCILIATION = f"{RUN_ROOT}/audit/A05_audit_azphewas_snapshot/reconciliation.csv"
+
+A06_ROW_UNIVERSE_AUDIT = f"{RUN_ROOT}/audit/A06_normalize_row_universe/audit.json"
+A07_ANCHOR_TABLE_AUDIT = f"{RUN_ROOT}/audit/A07_build_anchor_table/audit.json"
+
+ROW_UNIVERSE_CONFIG = ACQUISITION.get("row_universe", {})
+ROW_UNIVERSE_SOURCE_CSVS = ROW_UNIVERSE_CONFIG.get("source_csvs", [])
+ROW_UNIVERSE_SOURCE_GLOBS = ROW_UNIVERSE_CONFIG.get("source_globs", [])
+ROW_UNIVERSE_MODE = ROW_UNIVERSE_CONFIG.get("row_mode", "all-rows")
+ROW_UNIVERSE_SOURCE_TYPE = ROW_UNIVERSE_CONFIG.get("row_source_type", "registry_dyad")
+ROW_UNIVERSE_PRIMARY_ANCESTRY = ROW_UNIVERSE_CONFIG.get("primary_ancestry", "European")
+ROW_UNIVERSE_SOURCE_VERSION = ROW_UNIVERSE_CONFIG.get("source_version", "azphewas_wgs_500k")
+ROW_UNIVERSE_EXTRACTION_DATE = ROW_UNIVERSE_CONFIG.get("extraction_date", "2026-04-27")
+
+ANCHOR_CONFIG = ACQUISITION.get("anchor_table", {})
+ANCHOR_SOURCE_JSON = ANCHOR_CONFIG.get("source_anchor_json", "")
+ANCHOR_SOURCE_CSV = ANCHOR_CONFIG.get("source_anchor_csv", "")
+if ANCHOR_SOURCE_JSON and ANCHOR_SOURCE_CSV:
+    raise ValueError("Set only one of acquisition.anchor_table.source_anchor_json or source_anchor_csv.")
+
+FETCH_DRY_RUN_FLAG = "--dry-run" if ACQ_DRY_RUN else "--no-dry-run"
+LIVE_API_NOTE = "dry_run" if ACQ_DRY_RUN else "live_api_enabled"
+
+ADMISSIBILITY_DECISIONS = f"{RUN_ROOT}/inputs/clinical/admissibility_decisions.csv"
+ADMISSIBILITY_MANIFEST = f"{RUN_ROOT}/inputs/clinical/admissibility_manifest.json"
+GEOMETRY_COMPUTED = f"{RUN_ROOT}/analysis/clinical/geometry_computed.csv"
+GEOMETRY_MANIFEST = f"{RUN_ROOT}/analysis/clinical/geometry_manifest.json"
+
+
+def _args(flag: str, values: list[str]) -> str:
+    return " ".join(f"{flag} {value}" for value in values)
+
+
+def _a00_inputs(_wildcards):
+    frame = ACQUISITION.get("analysis_frame", {})
+    if not bool(frame.get("enabled", False)):
+        return []
+    return [
+        frame.get("official_reference", REQUIRED.get("acmg_official_reference")),
+        frame.get("eligibility_review", REQUIRED.get("acmg_eligibility_review")),
+        frame.get("selection_criteria", SELECTION_CRITERIA),
+    ]
+
+
+def _anchor_source_input(_wildcards):
+    if SYNTHETIC_ENABLED:
+        return []
+    return ANCHOR_SOURCE_JSON or ANCHOR_SOURCE_CSV
+
+
+def _row_universe_source_input(_wildcards):
+    if SYNTHETIC_ENABLED:
+        return []
+    return ROW_UNIVERSE_SOURCE_CSVS
+
+
+rule all:
+    input:
+        ADMISSIBILITY_DECISIONS,
+        ADMISSIBILITY_MANIFEST,
+        GEOMETRY_COMPUTED,
+        GEOMETRY_MANIFEST,
+
+
+rule acquisition:
+    input:
+        A00_REGISTRY,
+        A00_PANEL_TABLE,
+        A00_EXCLUSION_TABLE,
+        A00_AUDIT,
+        A01_FETCH_PLAN,
+        A01_FETCH_PLAN_MANIFEST,
+        A02_GENE_LEVEL_CSV,
+        A02_GENE_LEVEL_MANIFEST,
+        A03_VARIANT_LEVEL_CSV,
+        A03_VARIANT_LEVEL_MANIFEST,
+        A04_NORMALIZED_CSV,
+        A04_NORMALIZED_MANIFEST,
+        A04_AUDIT,
+        A05_AUDIT,
+        FROZEN_ROW_UNIVERSE,
+        FROZEN_ROW_UNIVERSE_MANIFEST,
+        A06_ROW_UNIVERSE_AUDIT,
+        FROZEN_ANCHOR_TABLE,
+        FROZEN_ANCHOR_TABLE_MANIFEST,
+        A07_ANCHOR_TABLE_AUDIT,
+
+
+rule A00_declare_analysis_frame:
+    input:
+        _a00_inputs
+    output:
+        registry=A00_REGISTRY,
+        panel=A00_PANEL_TABLE,
+        exclusions=A00_EXCLUSION_TABLE,
+        audit=A00_AUDIT,
+    params:
+        enabled=lambda wildcards: bool(ACQUISITION.get("analysis_frame", {}).get("enabled", False)),
+        official_reference=lambda wildcards: ACQUISITION.get("analysis_frame", {}).get(
+            "official_reference", REQUIRED.get("acmg_official_reference")
+        ),
+        eligibility_review=lambda wildcards: ACQUISITION.get("analysis_frame", {}).get(
+            "eligibility_review", REQUIRED.get("acmg_eligibility_review")
+        ),
+        selection_criteria=lambda wildcards: ACQUISITION.get("analysis_frame", {}).get(
+            "selection_criteria", SELECTION_CRITERIA
+        ),
+    run:
+        if params.enabled:
+            shell(
+                "uv run python -m scripts.clinical_analysis.S00_declare_analysis_frame "
+                "--run-id {RUN} "
+                "--official-reference {params.official_reference} "
+                "--eligibility-review {params.eligibility_review} "
+                "--selection-criteria {params.selection_criteria} "
+                "--analysis-registry-out {output.registry} "
+                "--panel-table-out {output.panel} "
+                "--exclusion-table-out {output.exclusions} "
+                "--audit-out {output.audit}"
+            )
+        else:
+            import json
+            from pathlib import Path
+
+            for path in output:
+                Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(output.registry).write_text(
+                "stage: A00_declare_analysis_frame\n"
+                "status: skipped_pending_frozen_acmg_review\n"
+                f"run_id: {RUN}\n",
+                encoding="utf-8",
+            )
+            Path(output.panel).write_text(
+                "gene,official_phenotype,analysis_decision,primary_set_eligible,mechanism_class,scored_variant_class,decision_rationale\n",
+                encoding="utf-8",
+            )
+            Path(output.exclusions).write_text("gene,analysis_decision,decision_rationale\n", encoding="utf-8")
+            Path(output.audit).write_text(
+                json.dumps(
+                    {
+                        "stage": "A00_declare_analysis_frame",
+                        "status": "SKIPPED",
+                        "reason": "acquisition.analysis_frame.enabled is false; frozen ACMG review is not declared for this example config.",
+                        "run_id": RUN,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+
+rule A01_build_azphewas_fetch_plan:
+    input:
+        official_seed=OFFICIAL_SEED_CSV,
+    output:
+        plan=A01_FETCH_PLAN,
+        manifest=A01_FETCH_PLAN_MANIFEST,
+    shell:
+        "uv run python -m scripts.clinical_analysis.build_azphewas_fetch_plan "
+        "--official-seed-csv {input.official_seed} "
+        "--snapshot-id {SNAPSHOT_ID} "
+        "--traits-type {TRAITS_TYPE} "
+        "--base-url {BASE_URL} "
+        "--plan-out {output.plan} "
+        "--manifest-out {output.manifest}"
+
+
+rule A02_fetch_azphewas_gene_level:
+    input:
+        plan=A01_FETCH_PLAN,
+    output:
+        csv=A02_GENE_LEVEL_CSV,
+        manifest=A02_GENE_LEVEL_MANIFEST,
+    params:
+        dry_run_flag=FETCH_DRY_RUN_FLAG,
+        mode=LIVE_API_NOTE,
+        output_root=lambda wildcards: str(A02_RAW_JSON_ROOT),
+    shell:
+        "uv run python -m scripts.clinical_analysis.fetch_azphewas_gene_level "
+        "--snapshot-id {SNAPSHOT_ID} "
+        "--traits-type {TRAITS_TYPE} "
+        "--base-url {BASE_URL} "
+        "--plan-csv {input.plan} "
+        "--output-root {params.output_root} "
+        "--out-csv {output.csv} "
+        "--manifest-out {output.manifest} "
+        "{params.dry_run_flag} "
+        "--timeout-seconds {TIMEOUT_SECONDS} "
+        "--sleep-seconds {SLEEP_SECONDS}"
+
+
+rule A03_fetch_azphewas_variant_level:
+    input:
+        plan=A01_FETCH_PLAN,
+    output:
+        csv=A03_VARIANT_LEVEL_CSV,
+        manifest=A03_VARIANT_LEVEL_MANIFEST,
+    params:
+        dry_run_flag=FETCH_DRY_RUN_FLAG,
+        mode=LIVE_API_NOTE,
+        output_root=lambda wildcards: str(A03_RAW_JSON_ROOT),
+    shell:
+        "uv run python -m scripts.clinical_analysis.fetch_azphewas_variant_level "
+        "--snapshot-id {SNAPSHOT_ID} "
+        "--traits-type {TRAITS_TYPE} "
+        "--base-url {BASE_URL} "
+        "--plan-csv {input.plan} "
+        "--output-root {params.output_root} "
+        "--out-csv {output.csv} "
+        "--manifest-out {output.manifest} "
+        "{params.dry_run_flag} "
+        "--timeout-seconds {TIMEOUT_SECONDS} "
+        "--sleep-seconds {SLEEP_SECONDS}"
+
+
+rule A04_normalize_azphewas_snapshot:
+    input:
+        gene_level=A02_GENE_LEVEL_CSV,
+        variant_level=A03_VARIANT_LEVEL_CSV,
+        plan=A01_FETCH_PLAN,
+        gene_level_manifest=A02_GENE_LEVEL_MANIFEST,
+        variant_level_manifest=A03_VARIANT_LEVEL_MANIFEST,
+    output:
+        csv=A04_NORMALIZED_CSV,
+        manifest=A04_NORMALIZED_MANIFEST,
+        source_reconciliation=A04_SOURCE_RECONCILIATION,
+        schema_reconciliation=A04_SCHEMA_RECONCILIATION,
+        failure_rows=A04_FAILURE_TABLE,
+        coverage_rows=A04_COVERAGE_TABLE,
+        audit=A04_AUDIT,
+    run:
+        shell(
+            "uv run python -m scripts.clinical_analysis.normalize_azphewas_snapshot "
+            "--gene-level-csv {input.gene_level} "
+            "--variant-level-csv {input.variant_level} "
+            "--snapshot-id {SNAPSHOT_ID} "
+            "--traits-type {TRAITS_TYPE} "
+            "--out-csv {output.csv} "
+            "--manifest-out {output.manifest} "
+            "--source-reconciliation-out {output.source_reconciliation} "
+            "--schema-reconciliation-out {output.schema_reconciliation} "
+            "--plan-csv {input.plan} "
+            "--gene-level-manifest {input.gene_level_manifest} "
+            "--variant-level-manifest {input.variant_level_manifest} "
+            "--failure-table {output.failure_rows} "
+            "--coverage-table {output.coverage_rows} "
+        )
+
+
+rule A05_audit_azphewas_snapshot:
+    input:
+        snapshot=A04_NORMALIZED_CSV,
+        manifest=A04_NORMALIZED_MANIFEST,
+        source_reconciliation=A04_SOURCE_RECONCILIATION,
+        schema_reconciliation=A04_SCHEMA_RECONCILIATION,
+        plan=A01_FETCH_PLAN,
+        coverage_rows=A04_COVERAGE_TABLE,
+        failure_rows=A04_FAILURE_TABLE,
+    output:
+        audit=A05_AUDIT,
+        reconciliation=A05_RECONCILIATION,
+    shell:
+        "uv run python -m scripts.clinical_analysis.audit_azphewas_snapshot "
+        "--snapshot-csv {input.snapshot} "
+        "--manifest {input.manifest} "
+        "--source-reconciliation {input.source_reconciliation} "
+        "--schema-reconciliation {input.schema_reconciliation} "
+        "--plan-csv {input.plan} "
+        "--failure-table {input.failure_rows} "
+        "--audit-out {output.audit} "
+        "--reconciliation-out {output.reconciliation}"
+
+
+rule A06_normalize_row_universe:
+    input:
+        source_csvs=_row_universe_source_input,
+        selection_config=SELECTION_CONFIG,
+    output:
+        csv=FROZEN_ROW_UNIVERSE,
+        manifest=FROZEN_ROW_UNIVERSE_MANIFEST,
+        audit=A06_ROW_UNIVERSE_AUDIT,
+    params:
+        source_csv_args=lambda wildcards: _args("--source-csv", ROW_UNIVERSE_SOURCE_CSVS),
+        source_glob_args=lambda wildcards: _args("--source-glob", ROW_UNIVERSE_SOURCE_GLOBS),
+    run:
+        if SYNTHETIC_ENABLED:
+            import csv
+            import hashlib
+            import json
+            from pathlib import Path
+
+            rows = SYNTHETIC.get("row_universe_rows") or [
+                {
+                    "row_id": "synthetic_azrow_brca1_ptv_c50",
+                    "gene": "BRCA1",
+                    "mechanism_class": "LoF_haploinsufficiency",
+                    "az_mask": "ptv",
+                    "scored_variant_class": "ptv",
+                    "dyad_phenotype": "Union#C509#Breast cancer",
+                    "phenotype_id": "synthetic_p1",
+                    "row_source_type": "registry_dyad",
+                    "ancestry": "European",
+                    "sex_stratum": "all",
+                    "a": 12,
+                    "b": 5,
+                    "c": 88,
+                    "d": 995,
+                    "N1": 100,
+                    "N2": 1000,
+                    "OR_hat": 5.0,
+                    "CI_lo": 2.0,
+                    "CI_hi": 8.0,
+                    "p": 0.001,
+                    "carrier_count_total": 17,
+                    "source_version": "synthetic_no_live_api",
+                    "extraction_date": ROW_UNIVERSE_EXTRACTION_DATE,
+                    "query_hash": "synthetic_query_brca1_ptv_c50",
+                    "source_file": "synthetic",
+                    "source_row": 1,
+                }
+            ]
+            columns = list(rows[0])
+            Path(output.csv).parent.mkdir(parents=True, exist_ok=True)
+            with Path(output.csv).open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=columns)
+                writer.writeheader()
+                writer.writerows(rows)
+            digest = hashlib.sha256(Path(output.csv).read_bytes()).hexdigest()
+            Path(output.manifest).parent.mkdir(parents=True, exist_ok=True)
+            Path(output.manifest).write_text(
+                json.dumps(
+                    {
+                        "stage": "stage1_row_universe",
+                        "schema_id": "az_row_universe_frozen_v1",
+                        "mode": "synthetic_no_live_api",
+                        "rows": len(rows),
+                        "sha256": digest,
+                        "table_path": str(output.csv),
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            Path(output.audit).parent.mkdir(parents=True, exist_ok=True)
+            Path(output.audit).write_text(
+                json.dumps(
+                    {
+                        "stage": "A06_normalize_row_universe",
+                        "mode": "synthetic_no_live_api",
+                        "output_csv": str(output.csv),
+                        "output_manifest": str(output.manifest),
+                        "rows": len(rows),
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+        else:
+            shell(
+                "uv run python -m scripts.clinical_analysis.normalize_row_universe "
+                "{params.source_csv_args} "
+                "{params.source_glob_args} "
+                "--selection-config {input.selection_config} "
+                "--out-csv {output.csv} "
+                "--manifest-out {output.manifest} "
+                "--primary-ancestry {ROW_UNIVERSE_PRIMARY_ANCESTRY} "
+                "--row-source-type {ROW_UNIVERSE_SOURCE_TYPE} "
+                "--row-mode {ROW_UNIVERSE_MODE} "
+                "--source-version {ROW_UNIVERSE_SOURCE_VERSION} "
+                "--extraction-date {ROW_UNIVERSE_EXTRACTION_DATE}"
+            )
+            import json
+            from pathlib import Path
+
+            Path(output.audit).parent.mkdir(parents=True, exist_ok=True)
+            Path(output.audit).write_text(
+                json.dumps(
+                    {
+                        "stage": "A06_normalize_row_universe",
+                        "mode": "local_frozen_source_normalization",
+                        "output_csv": str(output.csv),
+                        "output_manifest": str(output.manifest),
+                        "source_csvs": ROW_UNIVERSE_SOURCE_CSVS,
+                        "source_globs": ROW_UNIVERSE_SOURCE_GLOBS,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+
+rule A07_build_anchor_table:
+    input:
+        selection_config=SELECTION_CONFIG,
+        source=_anchor_source_input,
+    output:
+        csv=FROZEN_ANCHOR_TABLE,
+        manifest=FROZEN_ANCHOR_TABLE_MANIFEST,
+        audit=A07_ANCHOR_TABLE_AUDIT,
+    params:
+        source_arg=lambda wildcards: (
+            f"--source-anchor-json {ANCHOR_SOURCE_JSON}" if ANCHOR_SOURCE_JSON else f"--source-anchor-csv {ANCHOR_SOURCE_CSV}"
+        ),
+        freeze_date=ANCHOR_CONFIG.get("freeze_date", "2026-04-27"),
+        require_moi=ANCHOR_CONFIG.get("require_moi", "AD"),
+        one_anchor_flag="--one-anchor-per-join-key"
+        if bool(ANCHOR_CONFIG.get("one_anchor_per_join_key", True))
+        else "--no-one-anchor-per-join-key",
+    run:
+        if SYNTHETIC_ENABLED:
+            import csv
+            import hashlib
+            import json
+            from pathlib import Path
+
+            rows = SYNTHETIC.get("anchor_rows") or [
+                {
+                    "anchor_key": "synthetic_anchor_brca1_ptv",
+                    "gene": "BRCA1",
+                    "mechanism_class": "LoF_haploinsufficiency",
+                    "scored_variant_class": "ptv",
+                    "phenotype_family": "breast_cancer",
+                    "x_g": 5.0,
+                    "x_g_CI_lo": 2.0,
+                    "x_g_CI_hi": 8.0,
+                    "provenance_source": "external_cohort",
+                    "provenance_study": "Synthetic no-live-API fixture",
+                    "admissibility_rationale": "Synthetic fixture for workflow DAG tests only.",
+                    "freeze_date": str(params.freeze_date),
+                    "checksum": "synthetic_anchor_checksum_brca1_ptv",
+                }
+            ]
+            columns = list(rows[0])
+            Path(output.csv).parent.mkdir(parents=True, exist_ok=True)
+            with Path(output.csv).open("w", newline="", encoding="utf-8") as handle:
+                writer = csv.DictWriter(handle, fieldnames=columns)
+                writer.writeheader()
+                writer.writerows(rows)
+            digest = hashlib.sha256(Path(output.csv).read_bytes()).hexdigest()
+            Path(output.manifest).parent.mkdir(parents=True, exist_ok=True)
+            Path(output.manifest).write_text(
+                json.dumps(
+                    {
+                        "stage": "stage2_anchor_table",
+                        "schema_id": "anchor_table_frozen_v1",
+                        "mode": "synthetic_no_live_api",
+                        "rows": len(rows),
+                        "sha256": digest,
+                        "table_path": str(output.csv),
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            Path(output.audit).parent.mkdir(parents=True, exist_ok=True)
+            Path(output.audit).write_text(
+                json.dumps(
+                    {
+                        "stage": "A07_build_anchor_table",
+                        "mode": "synthetic_no_live_api",
+                        "output_csv": str(output.csv),
+                        "output_manifest": str(output.manifest),
+                        "rows": len(rows),
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+        else:
+            shell(
+                "uv run python -m scripts.clinical_analysis.build_anchor_table "
+                "{params.source_arg} "
+                "--selection-config {input.selection_config} "
+                "--out-csv {output.csv} "
+                "--manifest-out {output.manifest} "
+                "--freeze-date {params.freeze_date} "
+                "--require-moi {params.require_moi} "
+                "{params.one_anchor_flag}"
+            )
+            import json
+            from pathlib import Path
+
+            Path(output.audit).parent.mkdir(parents=True, exist_ok=True)
+            Path(output.audit).write_text(
+                json.dumps(
+                    {
+                        "stage": "A07_build_anchor_table",
+                        "mode": "local_frozen_source_normalization",
+                        "output_csv": str(output.csv),
+                        "output_manifest": str(output.manifest),
+                        "source_anchor_json": ANCHOR_SOURCE_JSON,
+                        "source_anchor_csv": ANCHOR_SOURCE_CSV,
+                    },
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+
+
+rule apply_admissibility:
+    input:
+        row_universe=ROW_UNIVERSE,
+        anchor_table=ANCHOR_TABLE,
+        selection_config=SELECTION_CONFIG,
+    output:
+        decisions=ADMISSIBILITY_DECISIONS,
+        manifest=ADMISSIBILITY_MANIFEST,
+    shell:
+        "uv run python -m scripts.clinical_analysis.apply_admissibility "
+        "--row-universe {input.row_universe} "
+        "--anchor-table {input.anchor_table} "
+        "--selection-config {input.selection_config} "
+        "--out-csv {output.decisions} "
+        "--manifest-out {output.manifest}"
+
+
+rule score_geometry:
+    input:
+        row_universe=ROW_UNIVERSE,
+        decisions=ADMISSIBILITY_DECISIONS,
+        selection_config=SELECTION_CONFIG,
+    output:
+        geometry=GEOMETRY_COMPUTED,
+        manifest=GEOMETRY_MANIFEST,
+    shell:
+        "uv run python -m scripts.clinical_analysis.score_geometry "
+        "--row-universe {input.row_universe} "
+        "--admissibility-decisions {input.decisions} "
+        "--selection-config {input.selection_config} "
+        "--out-csv {output.geometry} "
+        "--manifest-out {output.manifest}"

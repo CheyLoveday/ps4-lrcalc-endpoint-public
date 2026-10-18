@@ -1,0 +1,318 @@
+{
+  "challenge_export": {
+    "binding": {
+      "bytes": 170817282,
+      "sha256": "c2a940cae48b9f71bd45df29ae156a0dbb60fae5c48669ad6cccfc5d71103e69"
+    },
+    "checked_declarations": [
+      "CarfProofs.Projects.PS4LR.p_plug_xR_cast",
+      "CarfProofs.Projects.PS4LR.anchor_recovery",
+      "CarfProofs.Projects.PS4LR.anchor_uniqueness",
+      "CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity",
+      "CarfProofs.Projects.PS4LR.displacement_from_anchor",
+      "CarfProofs.Projects.PS4LR.anchor_iff",
+      "CarfProofs.Projects.PS4LR.betaBernstein_derivative",
+      "CarfProofs.Projects.PS4LR.beta_sum_difference",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_zero",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_one",
+      "CarfProofs.Projects.PS4LR.betaDerivativeScale_pos",
+      "CarfProofs.Projects.PS4LR.betaTail_hasDerivAt",
+      "CarfProofs.Projects.PS4LR.betaTail_integral",
+      "CarfProofs.Projects.PS4LR.betaTail_one",
+      "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos",
+      "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+      "CarfProofs.Projects.PS4LR.betaBinomial_tails_sum",
+      "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail",
+      "CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails",
+      "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound",
+      "CarfProofs.Projects.PS4LR.p_plug_x_difference_identity",
+      "CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone",
+      "CarfProofs.Projects.PS4LR.binomialMass_nonneg",
+      "CarfProofs.Projects.PS4LR.binomialMass_sum",
+      "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic",
+      "CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi",
+      "CarfProofs.Projects.PS4LR.OR_cast",
+      "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real",
+      "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+      "CarfProofs.Projects.PS4LR.root_cells_pos",
+      "CarfProofs.Projects.PS4LR.root_expected_table_or",
+      "CarfProofs.Projects.PS4LR.mixed_table_or_eq_x",
+      "CarfProofs.Projects.PS4LR.plug_minus_pi_identity",
+      "CarfProofs.Projects.PS4LR.expected_null_or_one",
+      "CarfProofs.Projects.PS4LR.QR_cast",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck_iff",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck_sound",
+      "CarfProofs.Projects.PS4LR.Q_at_zero",
+      "CarfProofs.Projects.PS4LR.Q_at_one",
+      "CarfProofs.Projects.PS4LR.Q_zero_pos",
+      "CarfProofs.Projects.PS4LR.Q_one_neg",
+      "CarfProofs.Projects.PS4LR.Q_continuous",
+      "CarfProofs.Projects.PS4LR.root_exists_in_unit_interval",
+      "CarfProofs.Projects.PS4LR.leading_coeff_pos",
+      "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval",
+      "CarfProofs.Projects.PS4LR.distinct_roots_product",
+      "CarfProofs.Projects.PS4LR.root_other_gt_one",
+      "CarfProofs.Projects.PS4LR.root_in_unit_is_smaller"
+    ],
+    "exported_named_declarations": 30534,
+    "rows": 3164978
+  },
+  "challenge_origin": "81a0cd84cb63ae94fce4647c89bb4411e015144d; independently built proof-erased trusted source, no solution imports",
+  "checked_declarations": [
+    "CarfProofs.Projects.PS4LR.p_plug_xR_cast",
+    "CarfProofs.Projects.PS4LR.anchor_recovery",
+    "CarfProofs.Projects.PS4LR.anchor_uniqueness",
+    "CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity",
+    "CarfProofs.Projects.PS4LR.displacement_from_anchor",
+    "CarfProofs.Projects.PS4LR.anchor_iff",
+    "CarfProofs.Projects.PS4LR.betaBernstein_derivative",
+    "CarfProofs.Projects.PS4LR.beta_sum_difference",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_zero",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_one",
+    "CarfProofs.Projects.PS4LR.betaDerivativeScale_pos",
+    "CarfProofs.Projects.PS4LR.betaTail_hasDerivAt",
+    "CarfProofs.Projects.PS4LR.betaTail_integral",
+    "CarfProofs.Projects.PS4LR.betaTail_one",
+    "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos",
+    "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+    "CarfProofs.Projects.PS4LR.betaBinomial_tails_sum",
+    "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail",
+    "CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails",
+    "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint",
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound",
+    "CarfProofs.Projects.PS4LR.p_plug_x_difference_identity",
+    "CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone",
+    "CarfProofs.Projects.PS4LR.binomialMass_nonneg",
+    "CarfProofs.Projects.PS4LR.binomialMass_sum",
+    "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic",
+    "CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi",
+    "CarfProofs.Projects.PS4LR.OR_cast",
+    "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real",
+    "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+    "CarfProofs.Projects.PS4LR.root_cells_pos",
+    "CarfProofs.Projects.PS4LR.root_expected_table_or",
+    "CarfProofs.Projects.PS4LR.mixed_table_or_eq_x",
+    "CarfProofs.Projects.PS4LR.plug_minus_pi_identity",
+    "CarfProofs.Projects.PS4LR.expected_null_or_one",
+    "CarfProofs.Projects.PS4LR.QR_cast",
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_iff",
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_sound",
+    "CarfProofs.Projects.PS4LR.Q_at_zero",
+    "CarfProofs.Projects.PS4LR.Q_at_one",
+    "CarfProofs.Projects.PS4LR.Q_zero_pos",
+    "CarfProofs.Projects.PS4LR.Q_one_neg",
+    "CarfProofs.Projects.PS4LR.Q_continuous",
+    "CarfProofs.Projects.PS4LR.root_exists_in_unit_interval",
+    "CarfProofs.Projects.PS4LR.leading_coeff_pos",
+    "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval",
+    "CarfProofs.Projects.PS4LR.distinct_roots_product",
+    "CarfProofs.Projects.PS4LR.root_other_gt_one",
+    "CarfProofs.Projects.PS4LR.root_in_unit_is_smaller"
+  ],
+  "execution_evidence": [
+    {
+      "commands": [
+        {
+          "exit_code": 0,
+          "id": "protected-build",
+          "log_binding": {
+            "bytes": 43471,
+            "sha256": "d2e43cb276130ac64c9aa8eed0f613bc8a62ce0f7c50e11496c0ea93a89be2d1"
+          },
+          "timed_out": false
+        },
+        {
+          "exit_code": 0,
+          "id": "challenge-export",
+          "log_binding": {
+            "bytes": 53,
+            "sha256": "86fff4d15f004a88656803399ea7bf62c10d69305fdf70107c62a91bcbdfe018"
+          },
+          "timed_out": false
+        },
+        {
+          "exit_code": 0,
+          "id": "solution-export",
+          "log_binding": {
+            "bytes": 53,
+            "sha256": "86fff4d15f004a88656803399ea7bf62c10d69305fdf70107c62a91bcbdfe018"
+          },
+          "timed_out": false
+        },
+        {
+          "exit_code": 0,
+          "id": "comparator",
+          "log_binding": {
+            "bytes": 26009,
+            "sha256": "831594fc9055e8912634030c63518b4913109f7f19ab99264317afbed18488cd"
+          },
+          "timed_out": false
+        },
+        {
+          "exit_code": 0,
+          "id": "publication-build",
+          "log_binding": {
+            "bytes": 42,
+            "sha256": "e7d574143a4e5a9c28775999893ffd87c437612d0a416bae4a902846e00fb4a7"
+          },
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "commands": [
+        {
+          "exit_code": 0,
+          "id": "protected-build",
+          "log_binding": {
+            "bytes": 43470,
+            "sha256": "28af3ce18408191afea754315eb3c20840395e517f044f70a13d7e48c2b95cce"
+          },
+          "timed_out": false
+        },
+        {
+          "exit_code": 0,
+          "id": "challenge-export",
+          "log_binding": {
+            "bytes": 53,
+            "sha256": "86fff4d15f004a88656803399ea7bf62c10d69305fdf70107c62a91bcbdfe018"
+          },
+          "timed_out": false
+        },
+        {
+          "exit_code": 0,
+          "id": "solution-export",
+          "log_binding": {
+            "bytes": 53,
+            "sha256": "86fff4d15f004a88656803399ea7bf62c10d69305fdf70107c62a91bcbdfe018"
+          },
+          "timed_out": false
+        },
+        {
+          "exit_code": 0,
+          "id": "comparator",
+          "log_binding": {
+            "bytes": 26009,
+            "sha256": "d0f32710112b7b5ebda213e216535003f8754a5a299d225ccbf5dbb0d1b3032e"
+          },
+          "timed_out": false
+        },
+        {
+          "exit_code": 0,
+          "id": "publication-build",
+          "log_binding": {
+            "bytes": 42,
+            "sha256": "e7d574143a4e5a9c28775999893ffd87c437612d0a416bae4a902846e00fb4a7"
+          },
+          "timed_out": false
+        }
+      ]
+    }
+  ],
+  "isolation": "F3-qualified Seatbelt adapter; network denied, writes only .lake and /dev; host reads/exec allowed; trusted sources only",
+  "limits": "Proof-erased trusted challenge; placeholders only in challenge. Native replay is not an independent mathematical derivation.",
+  "native_replay": "PASS",
+  "omitted": "Private operational logs, host paths and internal source/evidence inventories; originals remain private and immutable.",
+  "original_private_path": "runs/formal-assurance-f6-20261018/small-retained-reports/comparator-report.json",
+  "original_private_source_sha": "64ef51474451fd72dc166a978bee43c5c97dc2d0",
+  "protected_statement_comparison": "PASS",
+  "provenance": "HISTORICAL private F6/F5 evidence; public field projection, not a new execution",
+  "schema_id": "ps4lr_public_evidence_projection_v1",
+  "solution_export": {
+    "binding": {
+      "bytes": 209844784,
+      "sha256": "1c5571ca0f095bb00fd1431c3eaf03da0fa1e8fc754e23567ac9cece830b1e6a"
+    },
+    "checked_declarations": [
+      "CarfProofs.Projects.PS4LR.p_plug_xR_cast",
+      "CarfProofs.Projects.PS4LR.anchor_recovery",
+      "CarfProofs.Projects.PS4LR.anchor_uniqueness",
+      "CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity",
+      "CarfProofs.Projects.PS4LR.displacement_from_anchor",
+      "CarfProofs.Projects.PS4LR.anchor_iff",
+      "CarfProofs.Projects.PS4LR.betaBernstein_derivative",
+      "CarfProofs.Projects.PS4LR.beta_sum_difference",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_zero",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_one",
+      "CarfProofs.Projects.PS4LR.betaDerivativeScale_pos",
+      "CarfProofs.Projects.PS4LR.betaTail_hasDerivAt",
+      "CarfProofs.Projects.PS4LR.betaTail_integral",
+      "CarfProofs.Projects.PS4LR.betaTail_one",
+      "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos",
+      "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+      "CarfProofs.Projects.PS4LR.betaBinomial_tails_sum",
+      "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail",
+      "CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails",
+      "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound",
+      "CarfProofs.Projects.PS4LR.p_plug_x_difference_identity",
+      "CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone",
+      "CarfProofs.Projects.PS4LR.binomialMass_nonneg",
+      "CarfProofs.Projects.PS4LR.binomialMass_sum",
+      "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic",
+      "CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi",
+      "CarfProofs.Projects.PS4LR.OR_cast",
+      "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real",
+      "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+      "CarfProofs.Projects.PS4LR.root_cells_pos",
+      "CarfProofs.Projects.PS4LR.root_expected_table_or",
+      "CarfProofs.Projects.PS4LR.mixed_table_or_eq_x",
+      "CarfProofs.Projects.PS4LR.plug_minus_pi_identity",
+      "CarfProofs.Projects.PS4LR.expected_null_or_one",
+      "CarfProofs.Projects.PS4LR.QR_cast",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck_iff",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck_sound",
+      "CarfProofs.Projects.PS4LR.Q_at_zero",
+      "CarfProofs.Projects.PS4LR.Q_at_one",
+      "CarfProofs.Projects.PS4LR.Q_zero_pos",
+      "CarfProofs.Projects.PS4LR.Q_one_neg",
+      "CarfProofs.Projects.PS4LR.Q_continuous",
+      "CarfProofs.Projects.PS4LR.root_exists_in_unit_interval",
+      "CarfProofs.Projects.PS4LR.leading_coeff_pos",
+      "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval",
+      "CarfProofs.Projects.PS4LR.distinct_roots_product",
+      "CarfProofs.Projects.PS4LR.root_other_gt_one",
+      "CarfProofs.Projects.PS4LR.root_in_unit_is_smaller"
+    ],
+    "exported_named_declarations": 34713,
+    "rows": 3889230
+  },
+  "status": "PASS",
+  "tool": {
+    "binary": ".lake/build/bin/comparator",
+    "binary_binding": {
+      "bytes": 124882704,
+      "sha256": "0b137ddd60ebae23c72ec4eb67b2bd850c12ecc47c9b1d68c244ae16e2029c9d"
+    },
+    "build": [
+      "lake",
+      "build",
+      "comparator"
+    ],
+    "dependencies": [
+      {
+        "name": "lean4export",
+        "revision": "048394e1afeeb52b0fa27bcf3f1ade2ff0f0ab6d"
+      },
+      {
+        "name": "Lean4Checker",
+        "revision": "b7398199245524275543dec6113229c9bb4902e5"
+      }
+    ],
+    "dependency_lock": {
+      "bytes": 793,
+      "sha256": "5be3c740510626e32819b5b1cbb157facfa5a66031bf21e43a185454818fb04a"
+    },
+    "name": "comparator",
+    "revision": "2a00b30df5e9173e70c4e4ec669fdf03da3163b9",
+    "url": "https://github.com/leanprover/comparator.git"
+  },
+  "used_axiom_guard": "PASS"
+}

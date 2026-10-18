@@ -1,0 +1,161 @@
+# Stage 8 anchor policy
+# Locked 2026-05-05 — promoted from runs/stage8-panel32/generated_configs/full_panel_stage8/anchor_policy.yaml
+# Scope: 28 panel32 genes (GLA, NF1, JUP, PKD1 dropped — GLR-incompatible source).
+# Classes are per-(gene, dyad) since multi-anchor genes can carry distinct canonical masks
+# (e.g. FLNC: HCM=raredmg/ptv, DCM=raredmg/ptv; LMNA: DCM/conduction both ptv).
+# RET: canonical class is "raredmg" pooled with non-hotspot missense in v1 (no hotspot
+# annotation available in AZ data). Manuscript carries explicit caveat row.
+# PKP2: scope_leakage_demonstrator=true — UKB ARVC ascertainment depletion produces
+# population-deflated canonical anchor; appendix framing.
+
+anchor_key:
+  - gene
+  - ancestry
+  - phenotype_id
+  - dyad
+
+K_clinvar_anchor: 10
+K_canonical_anchor: 10
+K_gene_pooled_anchor: 10
+
+fallback_rule: data_unavailable_only
+fallback_order:
+  - clinvar
+  - canonical
+  - gene_pooled
+
+canonical_anchor_classes:
+  ACTA2:
+    thoracic_aortic_aneurysm: [raredmg]
+  ACTC1:
+    HCM: [raredmg]
+  ATM:
+    HBOC_breast: [ptv]
+    pancreatic: [ptv]
+  BRCA1:
+    HBOC_breast: [ptv]
+    HBOC_ovarian: [ptv]
+    HBOC: [ptv]
+  BRCA2:
+    HBOC_breast: [ptv]
+    HBOC_ovarian: [ptv]
+    pancreatic: [ptv]
+    prostate: [ptv]
+  CDH1:
+    gastric: [ptv]
+    lobular_breast: [ptv]
+  CHEK2:
+    HBOC_breast: [ptv]
+    colorectal: [ptv]
+    prostate: [ptv]
+  DSC2:
+    ACM_ARVC: [ptv]
+  DSG2:
+    ACM_ARVC: [ptv]
+  DSP:
+    ACM_ARVC: [ptv]
+  FBN1:
+    marfan: [flexdmg]
+    thoracic_aortic_aneurysm: [flexdmg]
+  FLNC:
+    DCM: [raredmg, ptv]
+    HCM: [raredmg, ptv]
+  HNF1A:
+    MODY_T2DM: [ptv]
+  LDLR:
+    coronary_artery_disease: [ptv]
+    hyperlipidaemia: [ptv]
+    myocardial_infarction: [ptv]
+  LMNA:
+    DCM: [ptv]
+    conduction: [ptv]
+  MYBPC3:
+    HCM: [ptv]
+  MYH7:
+    HCM: [raredmg]
+    cardiomyopathy: [raredmg]   # legacy dyad name retained for backwards-compat
+    cardiomyopathy_broad: [raredmg]
+    DCM: [raredmg]
+  MYL2:
+    HCM: [raredmg]
+  MYL3:
+    HCM: [raredmg]
+  PALB2:
+    HBOC_breast: [ptv]
+    pancreatic: [ptv]
+  PKP2:
+    ACM_ARVC: [ptv]
+  PTEN:
+    breast: [ptv]
+    endometrial: [ptv]
+    thyroid: [ptv]
+  RBM20:
+    DCM: [raredmg]
+  RET:
+    medullary_thyroid: [raredmg]
+    pheochromocytoma: [raredmg]
+  SMAD3:
+    thoracic_aortic_aneurysm: [flexdmg]
+  STK11:
+    breast: [ptv]
+    colon: [ptv]
+    gastric: [ptv]
+    ovarian: [ptv]
+    pancreatic: [ptv]
+  TGFBR1:
+    thoracic_aortic_aneurysm: [flexdmg]
+  TGFBR2:
+    thoracic_aortic_aneurysm: [flexdmg]
+
+anchor_pool_classes:
+  ACTA2: [raredmg]
+  ACTC1: [raredmg]
+  ATM: [ptv]
+  BRCA1: [ptv, raredmg]
+  BRCA2: [ptv]
+  CDH1: [ptv]
+  CHEK2: [ptv]
+  DSC2: [ptv]
+  DSG2: [ptv]
+  DSP: [ptv]
+  FBN1: [flexdmg]
+  FLNC: [raredmg, ptv]
+  HNF1A: [ptv]
+  LDLR: [ptv]
+  LMNA: [ptv]
+  MYBPC3: [ptv]
+  MYH7: [raredmg]
+  MYL2: [raredmg]
+  MYL3: [raredmg]
+  PALB2: [ptv]
+  PKP2: [ptv]
+  PTEN: [ptv]
+  RBM20: [raredmg]
+  RET: [raredmg]
+  SMAD3: [flexdmg]
+  STK11: [ptv]
+  TGFBR1: [flexdmg]
+  TGFBR2: [flexdmg]
+
+exclude_from_anchor_pool:
+  variant_class: [syn]
+  clinvar_status: [B, LB]
+
+# Per-gene caveat / scope flags. Consumed by the manuscript emitter and the lock review
+# page (build_panel32_review_html.py); not used by the scorer kernel.
+gene_caveats:
+  RET:
+    note: "activating_missense_gain_of_function_pooled_with_raredmg"
+    manuscript_caveat_row: true
+  PKP2:
+    note: "ukb_arvc_ascertainment_depletion_produces_population_deflated_canonical_anchor"
+    scope_leakage_demonstrator: true
+    appendix_only: true
+
+generated_from:
+  base_policy: config/stage8/anchor_policy.yaml
+  source_candidate: runs/stage8-panel32/generated_configs/full_panel_stage8/anchor_policy.yaml
+  class_aliases:
+    ptv5pcnt: ptv
+  promotion_date: "2026-05-05"
+  promotion_note: "Promoted to manuscript lock per .dev/plans/2026-05-05_stage8_panel32_lock_handover; 28 genes / 49 dyads."

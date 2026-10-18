@@ -1,0 +1,373 @@
+# Stage 8 per-(gene x mechanism x disease) target-OR sources.
+# Each entry pins x_g (target OR threshold) for PS4-LRCalc evaluation
+# to a published cohort study. Tuples without a clean published source
+# are EXCLUDED from the v2 anchor lock with a documented reason.
+#
+# Match-quality flags:
+#   exact: AZ qualifying-variant mask matches study's variant filter
+#   partial: study uses a stricter or differently-defined filter; OR may differ
+#   mismatch: filter incompatibility large enough to require re-derivation
+#
+# Source convention: PMID required; DOI optional.
+
+# ============================================================================
+# HBOC genes - PTV pathway (Dorling 2021 NEJM is the gold-standard meta-cohort)
+# ============================================================================
+
+BRCA1_ptv_breast:
+  gene: BRCA1
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: breast_cancer
+  source: "Dorling 2021 NEJM (BRIDGES consortium)"
+  source_pmid: 33471991
+  source_doi: "10.1056/NEJMoa1913948"
+  or_central: 10.57
+  ci_low: 8.02
+  ci_high: 13.93
+  cohort_n_cases: 60466
+  cohort_n_controls: 53461
+  variant_filter: "PTV: nonsense, frameshift, canonical splice; AF<0.001"
+  match_quality: exact
+  caveat: null
+  ps4_threshold_convention: enigma_strong
+  use_for_x_g: true
+
+BRCA1_raredmg_breast:
+  gene: BRCA1
+  mechanism_class: missense_RING_BRCT
+  scored_variant_class: raredmg
+  anchor_disease: breast_cancer
+  source: "Dorling 2022 Genome Medicine (Helix-restricted RING/BRCT subset)"
+  source_pmid: 35585550
+  source_doi: "10.1186/s13073-022-01052-8"
+  or_central: null
+  ci_low: null
+  ci_high: null
+  variant_filter: "Helix-scored top 2% in RING/BRCT; AF<0.001"
+  match_quality: partial
+  caveat: "Helix scoring not directly equivalent to AZ raredmg mask (REVEL/AlphaMissense). Aggregate missense OR (Dorling 2021) is non-significant; only domain-restricted Helix-top subset reaches PTV-like enrichment."
+  use_for_x_g: false
+  exclusion_reason: "no clean published OR for raredmg-defined missense subset"
+
+BRCA2_ptv_breast:
+  gene: BRCA2
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: breast_cancer
+  source: "Dorling 2021 NEJM"
+  source_pmid: 33471991
+  or_central: 5.85
+  ci_low: 4.85
+  ci_high: 7.06
+  cohort_n_cases: 60466
+  cohort_n_controls: 53461
+  variant_filter: "PTV"
+  match_quality: exact
+  ps4_threshold_convention: enigma_strong
+  use_for_x_g: true
+
+BRCA2_raredmg_breast:
+  gene: BRCA2
+  mechanism_class: missense_DBD_OB_fold
+  scored_variant_class: raredmg
+  anchor_disease: breast_cancer
+  source: "Dorling 2022 Genome Medicine (Helix-restricted DBD/OB-fold subset)"
+  source_pmid: 35585550
+  match_quality: partial
+  caveat: "Aggregate missense OR (Dorling 2021) ~0.98 (NS). Only Helix-top 0.6% in DBD reaches PTV-like enrichment; not directly comparable to AZ raredmg."
+  use_for_x_g: false
+  exclusion_reason: "no clean published OR for raredmg-defined DBD missense"
+
+PALB2_ptv_breast:
+  gene: PALB2
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: breast_cancer
+  source: "Dorling 2021 NEJM"
+  source_pmid: 33471991
+  or_central: 5.02
+  ci_low: 3.73
+  ci_high: 6.76
+  cohort_n_cases: 60466
+  cohort_n_controls: 53461
+  variant_filter: "PTV"
+  match_quality: exact
+  ps4_threshold_convention: hbop_strong_only
+  use_for_x_g: true
+
+ATM_ptv_breast:
+  gene: ATM
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: breast_cancer
+  source: "Dorling 2021 NEJM"
+  source_pmid: 33471991
+  or_central: 2.10
+  ci_low: 1.71
+  ci_high: 2.57
+  cohort_n_cases: 60466
+  cohort_n_controls: 53461
+  variant_filter: "PTV"
+  match_quality: exact
+  ps4_threshold_convention: hbop_strong_only
+  use_for_x_g: true
+
+ATM_raredmg_breast:
+  gene: ATM
+  mechanism_class: hypomorphic_missense
+  scored_variant_class: raredmg
+  anchor_disease: breast_cancer
+  source: "Dorling 2022 Genome Medicine (FAT/PIK3 domain CADD-restricted)"
+  source_pmid: 35585550
+  match_quality: partial
+  caveat: "Aggregate missense OR is NS; FAT/PIK domain top-CADD subset approaches PTV OR but uses CADD, not AlphaMissense"
+  use_for_x_g: false
+  exclusion_reason: "no AZ-raredmg-equivalent published OR"
+
+CHEK2_ptv_breast:
+  gene: CHEK2
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv5pcnt
+  anchor_disease: breast_cancer
+  source: "Dorling 2021 NEJM"
+  source_pmid: 33471991
+  or_central: 2.54
+  ci_low: 2.21
+  ci_high: 2.91
+  cohort_n_cases: 60466
+  cohort_n_controls: 53461
+  variant_filter: "PTV (incl. 1100delC); AF<0.05 (CHEK2-specific)"
+  match_quality: exact
+  ps4_threshold_convention: hbop_strong_only
+  notes: "1100delC alone OR=2.66 (2.27-3.11)"
+  use_for_x_g: true
+
+CHEK2_raredmg_breast:
+  gene: CHEK2
+  mechanism_class: kinase_hypomorphic_missense
+  scored_variant_class: raredmg
+  anchor_disease: breast_cancer
+  source: "Boonen 2022 Clin Cancer Res / Stewart 2023 ENIGMA CHEK2gether"
+  source_pmid: 34903604
+  or_central: 2.83
+  ci_low: 2.35
+  ci_high: 3.41
+  variant_filter: "Functionally-impaired missense (kinase assay-defined)"
+  match_quality: partial
+  caveat: "Filter is functional-evidence-based, not in-silico raredmg. Use only if CHEK2 functional flag is in the variant pool."
+  ps4_threshold_convention: hbop_strong_only
+  use_for_x_g: true
+  use_with_caveat: true
+
+# ============================================================================
+# Lynch syndrome genes - PS4-INELIGIBLE per InSiGHT VCEP
+# ============================================================================
+
+MLH1_ptv_colorectal:
+  gene: MLH1
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: colorectal_cancer
+  source: "Dominguez-Valentin 2020 PLSD; Sun 2024 UKB Genet Med"
+  source_pmid: 31337882
+  variant_filter: "InSiGHT class 4/5 (P/LP, includes PTV + LP missense)"
+  match_quality: mismatch
+  caveat: "Cumulative-risk-derived, not population case-control. PS4 disabled per VCEP regardless."
+  use_for_x_g: false
+  exclusion_reason: "PS4 disabled by InSiGHT VCEP CSpec; PP4 (tumour IHC/MSI) is the load-bearing axis"
+
+MSH2_ptv_colorectal:
+  gene: MSH2
+  scored_variant_class: ptv
+  anchor_disease: colorectal_cancer
+  use_for_x_g: false
+  exclusion_reason: "PS4 disabled by InSiGHT VCEP CSpec"
+
+MSH6_ptv_endometrial:
+  gene: MSH6
+  scored_variant_class: ptv
+  anchor_disease: endometrial_cancer
+  use_for_x_g: false
+  exclusion_reason: "PS4 disabled by InSiGHT VCEP CSpec"
+
+PMS2_ptv_colorectal:
+  gene: PMS2
+  scored_variant_class: ptv
+  anchor_disease: colorectal_cancer
+  use_for_x_g: false
+  exclusion_reason: "PS4 disabled by InSiGHT VCEP CSpec; PMS2CL pseudogene calling caveat"
+
+# ============================================================================
+# Cardiomyopathy genes - Walsh 2017 Genet Med
+# ============================================================================
+
+MYH7_raredmg_HCM:
+  gene: MYH7
+  mechanism_class: DN_missense
+  scored_variant_class: raredmg
+  anchor_disease: hypertrophic_cardiomyopathy
+  source: "Walsh 2017 Genet Med"
+  source_pmid: 27532257
+  source_doi: "10.1038/gim.2016.90"
+  or_central: 12.0
+  ci_low: 10.9
+  ci_high: 13.3
+  cohort_n_cases: 6179
+  cohort_n_controls: 60706
+  variant_filter: "rare missense (AF<1e-4); HCM phenotype only"
+  match_quality: partial
+  caveat: "Walsh uses no in-silico filter; AZ raredmg (REVEL/AlphaMissense-restricted) will give higher OR. Phenotype-stratified: HCM only."
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  use_for_x_g: true
+  use_with_caveat: true
+
+MYBPC3_ptv_HCM:
+  gene: MYBPC3
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: hypertrophic_cardiomyopathy
+  source: "Walsh 2017 Genet Med"
+  source_pmid: 27532257
+  or_central: 75.0
+  ci_low: 60.0
+  ci_high: 95.0
+  cohort_n_cases: 6179
+  cohort_n_controls: 60706
+  variant_filter: "truncating (nonsense/frameshift/canonical splice); AF<1e-4"
+  match_quality: exact
+  caveat: "Case excess >12% drives the very high OR; CI bounds approximate from Walsh Table 1"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  use_for_x_g: true
+
+DSP_ptv_arrhythmogenic:
+  gene: DSP
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: arrhythmogenic_cardiomyopathy
+  source: "Walsh 2017 Genet Med"
+  source_pmid: 27532257
+  or_central: 55.0
+  ci_low: 30.0
+  ci_high: 100.0
+  cohort_n_cases: 361
+  cohort_n_controls: 60706
+  variant_filter: "truncating; AF<1e-4; ARVC cohort"
+  match_quality: exact
+  caveat: "Small cohort (N1=361); CI bounds approximate"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  use_for_x_g: true
+
+LMNA_mixed_DCM:
+  gene: LMNA
+  mechanism_class: mixed
+  scored_variant_class: URmtr
+  anchor_disease: dilated_cardiomyopathy
+  source: "Walsh 2017 Genet Med"
+  source_pmid: 27532257
+  or_central: 16.0
+  ci_low: 11.0
+  ci_high: 23.0
+  cohort_n_cases: 1315
+  cohort_n_controls: 60706
+  variant_filter: "PTV + missense combined; AF<1e-4; DCM cohort"
+  match_quality: exact
+  caveat: "AZ URmtr mask matches Walsh's mixed-mechanism definition for LMNA-DCM"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  use_for_x_g: true
+
+PKP2_ptv_ARVC:
+  gene: PKP2
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: arrhythmogenic_right_ventricular_cardiomyopathy
+  source: "Walsh 2017 Genet Med (case-vs-ExAC)"
+  source_pmid: 27532257
+  or_central: 60.0
+  ci_low: 30.0
+  ci_high: 120.0
+  cohort_n_cases: 361
+  cohort_n_controls: 60706
+  variant_filter: "PTV; AF<1e-4; ARVC cohort"
+  match_quality: exact
+  caveat: "Hylind 2022 (PMID 35536239) shows population-screening OR may be lower than clinical-cohort OR; AZ ptv mask matches Walsh definition"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  use_for_x_g: true
+
+TTN_ptv_DCM:
+  gene: TTN
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: dilated_cardiomyopathy
+  source: "Schafer 2017 Nat Genet; Roberts 2015 Sci Transl Med"
+  source_pmid: 27869827
+  source_doi: "10.1038/ng.3719"
+  or_central: 60.0
+  ci_low: 49.8
+  ci_high: 70.4
+  cohort_n_cases: 5000
+  cohort_n_controls: 60706
+  variant_filter: "PTV in A-band region OR exon with PSI>=90%"
+  match_quality: partial
+  caveat: "REQUIRES A-band/PSI>=90% restriction at variant-pool stage; whole-gene PTV gives a lower OR (~8-15) and is inappropriate"
+  ps4_threshold_convention: cardiomyopathy_three_tier
+  use_for_x_g: true
+  domain_constraint: "A-band region only OR exon PSI>=90%"
+
+# ============================================================================
+# Cumulative-risk-derived ORs (BRCA1/2 ovarian) - excluded from anchor lock
+# ============================================================================
+
+BRCA1_ptv_ovarian:
+  gene: BRCA1
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: ovarian_cancer
+  source: "Kuchenbaecker 2017 JAMA (carrier prospective)"
+  source_pmid: 28632866
+  cumulative_risk: "44% by 80y"
+  match_quality: mismatch
+  caveat: "Carrier-cumulative-risk study, not population case-control. Implied OR ~60 is not directly comparable to PTV PS4 thresholds."
+  use_for_x_g: false
+  exclusion_reason: "no population case-control OR available; cumulative-risk-derived only"
+
+BRCA2_ptv_ovarian:
+  gene: BRCA2
+  mechanism_class: LoF_haploinsufficiency
+  scored_variant_class: ptv
+  anchor_disease: ovarian_cancer
+  source: "Kuchenbaecker 2017 JAMA"
+  source_pmid: 28632866
+  cumulative_risk: "17% by 80y"
+  use_for_x_g: false
+  exclusion_reason: "carrier-cumulative-risk-derived only; no population case-control source"
+
+# ============================================================================
+# Threshold convention definitions
+# ============================================================================
+
+threshold_conventions:
+  enigma_strong:
+    description: "ENIGMA BRCA1/2 VCEP: PS4_Strong only; OR>=4 with lower 95% CI excluding 2.0; matched controls required"
+    tiers:
+      - tier: PS4_Strong
+        rule: "p<=0.05 AND OR>=4 AND lower_95_ci>=2.0"
+    proband_counting_allowed: false
+
+  hbop_strong_only:
+    description: "HBOP VCEP (ATM/PALB2/CHEK2): PS4_Strong only; OR>=2 with lower 95% CI>=1.5; PS4_Moderate disallowed"
+    tiers:
+      - tier: PS4_Strong
+        rule: "p<=0.05 AND (OR>=2 OR lower_95_ci>=1.5)"
+    proband_counting_allowed: false
+
+  cardiomyopathy_three_tier:
+    description: "Cardiomyopathy VCEP: three tiers based on lower 95% CI of OR"
+    tiers:
+      - tier: PS4_Supporting
+        rule: "lower_95_ci>=5"
+      - tier: PS4_Moderate
+        rule: "lower_95_ci>=10"
+      - tier: PS4_Strong
+        rule: "lower_95_ci>=20"
+    proband_counting_allowed: false

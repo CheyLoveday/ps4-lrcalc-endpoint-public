@@ -1,0 +1,17 @@
+MYH7_cardiomyopathy_European:
+  gene: MYH7
+  vcep_family: CardiomyopathyVCEP
+  disease_family: cardiomyopathy
+  ancestry: European
+  n1: 475
+  n2: 120430
+  anchor_OR: 7.2685
+  anchor_phenotype: "Other hypertrophic cardiomyopathy"
+  collapsing_model: raredmg
+  x_targets:
+    - 0.5
+    - 1.0
+    - 2.0
+  a_max: 475
+  b_max: 1205
+  bounds_rationale: "a_max=475 is the cohort-size cap (n1=475 European cases at the CardiomyopathyVCEP raredmg Union#I422 anchor phenotype); the raw heuristic of 3x the maximum observed case-carrier count in MYH7 related-phenotype scoreable rows (max observed = 21670 at the Union#I48 atrial fibrillation stratum) exceeds n1, and the anchor cohort is the strictest allowed lattice ceiling; b_max=1205 is ceil(1% of the 120430 European controls at the same anchor phenotype), matching the rare-pathogenic control carrier-rate ceiling for MYH7."

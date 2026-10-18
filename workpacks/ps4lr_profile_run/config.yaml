@@ -1,0 +1,17 @@
+profile_run:
+  master_seed: 20260418
+  default_reps: 500
+  escalation_reps: 2000
+  workers: 8
+  truth_axis: true
+  source_inputs:
+    rowlands_pdf: artifacts/raw/rowlands_2024/983.full.pdf
+    supplementary_xlsx: artifacts/raw/rowlands_2024/Supplementary_Tables_Large_tocirculate.xlsx
+  output_roots:
+    tier0: runs/tier0
+    tier1_smoke: runs/tier1_smoke
+    tier1: runs/tier1
+    tier1_profile_d: runs/tier1_profile_d
+    tier1_profile_f: runs/tier1_profile_f
+  variants_dir: artifacts/source/variants
+  rowlands_source_dir: artifacts/source/rowlands_2024

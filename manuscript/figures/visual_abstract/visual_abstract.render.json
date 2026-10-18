@@ -1,0 +1,51 @@
+{
+  "lr_axis": {
+    "center": "LR=1 neutral evidence, not benign",
+    "comparator_side_reciprocal_markers": [
+      0.4807692307692307,
+      0.23113905325443784,
+      0.05342526193935786,
+      0.0028542586132889996
+    ],
+    "display_labels": [
+      "1/350",
+      "1/18.7",
+      "1/4.3",
+      "1/2.08",
+      "1",
+      "2.08",
+      "4.3",
+      "18.7",
+      "350"
+    ],
+    "forbidden_axis_labels": [
+      "generic evidence bins",
+      "LR=1 benign"
+    ],
+    "pathogenic_side_cutpoints": [
+      2.08,
+      4.3264000000000005,
+      18.717736960000003,
+      350.3536769037501
+    ],
+    "scale": "continuous log10 LR axis centered at LR=1"
+  },
+  "outputs": {
+    "pdf": {
+      "bytes": 34501,
+      "path": "manuscript/figures/visual_abstract/visual_abstract.pdf",
+      "sha256": "82fc73b4e7ff59e73bf4eda354a0f330bf487374260eaff1ea05f171e2e10cca"
+    },
+    "png": {
+      "bytes": 316537,
+      "path": "manuscript/figures/visual_abstract/visual_abstract.png",
+      "sha256": "c879ab26b73c94c877e7de63d74c06eaf7a517a1aaf58072030dfcdb267c8902"
+    }
+  },
+  "schema_id": "visual_abstract_render_v1",
+  "visible_text_contract": {
+    "clinical_front_door": "PS4 evidence strength",
+    "cutoff_language": "observed-count-dependent cutoff shift",
+    "formal_scope": "validation, not derivation"
+  }
+}

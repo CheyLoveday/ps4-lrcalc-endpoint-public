@@ -1,0 +1,17 @@
+MSH2_colorectal_European:
+  gene: MSH2
+  vcep_family: InSiGHTMMR
+  disease_family: colorectal
+  ancestry: European
+  n1: 7946
+  n2: 243689
+  anchor_OR: 52.8087
+  anchor_phenotype: "Malignant neoplasm of colon"
+  collapsing_model: ptv
+  x_targets:
+    - 0.5
+    - 1.0
+    - 2.0
+  a_max: 7946
+  b_max: 2437
+  bounds_rationale: "a_max=7946 is the cohort-size cap (n1=7946 European cases at the InSiGHTMMR ptv Union#C18 anchor phenotype); the raw heuristic of 3x the maximum observed case-carrier count in MSH2 related-phenotype scoreable rows (max observed = 8368 at the Union#K621 rectal polyp stratum, which itself sits in a broader phenotype with n1=13721) exceeds n1, and the anchor cohort is the strictest allowed lattice ceiling; b_max=2437 is ceil(1% of the 243689 European controls at the same anchor phenotype), matching the rare-pathogenic control carrier-rate ceiling for MSH2."

@@ -1,0 +1,73 @@
+schema_id: ps4lr_release_expected_skips_v1
+private: []
+public:
+- nodeid: tests/test_build_panel32_review_html.py::test_per_dyad_canonical_mask_present_for_locked
+  reason_contains: Stage 8 panel32 inputs not present
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_build_panel32_review_html.py::test_per_dyad_lock_partition
+  reason_contains: Stage 8 panel32 inputs not present
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_build_panel32_review_html.py::test_per_dyad_no_dropped_gene_locked
+  reason_contains: Stage 8 panel32 inputs not present
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_build_panel32_review_html.py::test_per_dyad_variant_headline_nonneg_int
+  reason_contains: Stage 8 panel32 inputs not present
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_delta_EP_kernel_parity.py::test_parity_geneburden
+  reason_contains: restricted companion input geneburden_scored_0p5_1_2x_msh6_pms2_ttn.csv
+    is not distributed
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_delta_EP_kernel_parity.py::test_parity_variant_level
+  reason_contains: restricted companion input full_variantlevel_scored_0p5_1_2x_gene_anchor.csv
+    is not distributed
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_result_logic_baseline.py::test_clinical_geometry_is_locked_scope_overlay
+  reason_contains: restricted Stage 8 row-derived geometry is not distributed in the public
+    release
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_stage9e_figure_style_check.py::test_figure4_labels_match_evidence_point_differences
+  reason_contains: restricted Stage 8 row payload is not distributed in the public release
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_stage9e_figure_style_check.py::test_figure5_exact_mle_targets_remain_in_their_declared_bins
+  reason_contains: restricted Stage 8 row payload is not distributed in the public release
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_stage9e_figure_style_check.py::test_figure5_target_placement_is_numeric_not_anchor_forced
+  reason_contains: restricted Stage 8 row payload is not distributed in the public release
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_stage9e_figure_style_check.py::test_main_empirical_figures_use_full_panel_tier_changes
+  reason_contains: restricted Stage 8 row payload is not distributed in the public release
+  explanation: Observed in the exact restricted-input preflight with one passing sentinel;
+    this restricted input is absent from the clean export. Earlier private provenance replay
+    is separately attested; full release regressions remain a separate gate.
+- nodeid: tests/test_failure_atlas_stage6.py::test_overlay_preflight_flags_direct_schema_gap_and_join_path
+  reason_contains: baseline geometry output not present
+  explanation: Observed in the full clean-export diagnostic suite and an exact two-node probe.
+    This test requires excluded record-level clinical geometry and raw row-universe inputs.
+    The public reproduction does not rebuild those restricted inputs; final EU verification
+    must record this exact observed skip and preserve the private-replay/non-rerun boundary.
+- nodeid: tests/test_failure_atlas_stage6.py::test_clinical_consequence_summary_uses_probe_row_denominators
+  reason_contains: baseline geometry output not present
+  explanation: Observed in the full clean-export diagnostic suite and an exact two-node probe.
+    This test requires excluded record-level clinical geometry and raw row-universe inputs.
+    The public reproduction does not rebuild those restricted inputs; final EU verification
+    must record this exact observed skip and preserve the private-replay/non-rerun boundary.

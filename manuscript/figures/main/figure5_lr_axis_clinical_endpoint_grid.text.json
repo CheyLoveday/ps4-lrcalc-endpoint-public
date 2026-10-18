@@ -1,0 +1,169 @@
+{
+  "coverage": "all visible Matplotlib Text artists after draw",
+  "image_sha256": "4de0b59bebef4841b6b0665e279f6ee541ca5f5d564bf6f22a35f393e5a37bc5",
+  "schema_id": "ps4lr_figure_text_v1",
+  "texts": [
+    {
+      "text": "A"
+    },
+    {
+      "text": "eval=641; rows=454\nshift=74; +74/-0"
+    },
+    {
+      "text": "target below / at\nobserved OR"
+    },
+    {
+      "text": "B"
+    },
+    {
+      "text": "eval=840; rows=727\nshift=93; +12/-81"
+    },
+    {
+      "text": "target just above\nobserved OR"
+    },
+    {
+      "text": "C"
+    },
+    {
+      "text": "eval=637; rows=616\nshift=161; +0/-161"
+    },
+    {
+      "text": "target far above\nobserved OR"
+    },
+    {
+      "text": "D"
+    },
+    {
+      "text": "eval=1,078; rows=761\nshift=28; +28/-0"
+    },
+    {
+      "text": "E"
+    },
+    {
+      "text": "eval=703; rows=647\nshift=10; +3/-7"
+    },
+    {
+      "text": "F"
+    },
+    {
+      "text": "eval=414; rows=405\nshift=11; +0/-11"
+    },
+    {
+      "text": "G"
+    },
+    {
+      "text": "eval=3,170; rows=1,179\nshift=12; +12/-0"
+    },
+    {
+      "text": "1/350"
+    },
+    {
+      "text": "1/18.7"
+    },
+    {
+      "text": "1/4.3"
+    },
+    {
+      "text": "1/2.08"
+    },
+    {
+      "text": "1"
+    },
+    {
+      "text": "2.08"
+    },
+    {
+      "text": "4.3"
+    },
+    {
+      "text": "18.7"
+    },
+    {
+      "text": "350"
+    },
+    {
+      "text": "H"
+    },
+    {
+      "text": "eval=1,333; rows=996\nshift=3; +1/-2"
+    },
+    {
+      "text": "1/350"
+    },
+    {
+      "text": "1/18.7"
+    },
+    {
+      "text": "1/4.3"
+    },
+    {
+      "text": "1/2.08"
+    },
+    {
+      "text": "1"
+    },
+    {
+      "text": "2.08"
+    },
+    {
+      "text": "4.3"
+    },
+    {
+      "text": "18.7"
+    },
+    {
+      "text": "350"
+    },
+    {
+      "text": "I"
+    },
+    {
+      "text": "eval=575; rows=563\nshift=1; +0/-1"
+    },
+    {
+      "text": "1/350"
+    },
+    {
+      "text": "1/18.7"
+    },
+    {
+      "text": "1/4.3"
+    },
+    {
+      "text": "1/2.08"
+    },
+    {
+      "text": "1"
+    },
+    {
+      "text": "2.08"
+    },
+    {
+      "text": "4.3"
+    },
+    {
+      "text": "18.7"
+    },
+    {
+      "text": "350"
+    },
+    {
+      "text": "near Tavtigian\ncutpoint"
+    },
+    {
+      "text": "intermediate\ncutpoint distance"
+    },
+    {
+      "text": "far from\ncutpoint"
+    },
+    {
+      "text": "Green circle: fixed LR. Red square: implemented LR. Dashed arrow: LR shift.\nOrange diamond: PS4 tier change. Pale trajectory: assigned strength unchanged."
+    },
+    {
+      "text": "Counts: all eligible evaluations and unique source rows; shifts (+up / \u2212down).\nSelected trajectories illustrate contrasts, not rates. Full details: Table S9."
+    },
+    {
+      "text": "Edge triangles: LR outside 1/800\u2013800. Gridlines: Tavtigian LR cutpoints.\nEach panel uses the same log-scaled LR axis."
+    }
+  ]
+}

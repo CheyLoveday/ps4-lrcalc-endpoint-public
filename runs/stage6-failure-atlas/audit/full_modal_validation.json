@@ -1,0 +1,76 @@
+{
+  "compare_csv": {
+    "path": "runs/stage6-failure-atlas/exact/full_exact_modal.csv",
+    "sha256": "a671c68299833ab1e28058ed21b79a9dd74bd0ac031a467b2a541239acc00aa2"
+  },
+  "compare_tolerances": {
+    "atol": 1e-08,
+    "rtol": 1e-12
+  },
+  "exact_csv": {
+    "path": "runs/stage6-failure-atlas/exact/full_exact_local.csv",
+    "rows": 2100,
+    "sha256": "986539e38201efa606187074ff1f23ba5a59a5118d802e7ab319ba3c884623e1"
+  },
+  "hard_failures": [],
+  "mc_csv": null,
+  "mc_parity": null,
+  "schema_id": "failure_atlas_validation_v1",
+  "soft_warnings": [
+    {
+      "bad_rows": 5,
+      "check": "numeric_compare",
+      "column": "mean_log_lr_fixed",
+      "max_abs": 11.733755225877985,
+      "max_rel": 0.017258394898064446,
+      "secondary_atol": 1e-08,
+      "secondary_rtol": 1e-06,
+      "softened_reason": "secondary log-LR descriptors can be platform-sensitive at extreme tail scales; primary probability/tier fields remain strict"
+    },
+    {
+      "bad_rows": 2,
+      "check": "numeric_compare",
+      "column": "mean_log_lr_plug",
+      "max_abs": 4.715675284272038,
+      "max_rel": 0.006668371822940427,
+      "secondary_atol": 1e-08,
+      "secondary_rtol": 1e-06,
+      "softened_reason": "secondary log-LR descriptors can be platform-sensitive at extreme tail scales; primary probability/tier fields remain strict"
+    },
+    {
+      "bad_rows": 6,
+      "check": "numeric_compare",
+      "column": "mean_log_ratio",
+      "max_abs": 7.018079941605954,
+      "max_rel": 0.20459874047671897,
+      "secondary_atol": 1e-08,
+      "secondary_rtol": 1e-06,
+      "softened_reason": "secondary log-LR descriptors can be platform-sensitive at extreme tail scales; primary probability/tier fields remain strict"
+    },
+    {
+      "bad_rows": 11,
+      "check": "numeric_compare",
+      "column": "median_lr_fixed",
+      "max_abs": 3.7671485842467836e+293,
+      "max_rel": 0.45677948359963005,
+      "softened_reason": "raw weighted-median LR descriptors can pick adjacent support points under platform tail arithmetic; primary probability/tier fields remain strict"
+    },
+    {
+      "bad_rows": 11,
+      "check": "numeric_compare",
+      "column": "median_lr_plug",
+      "max_abs": 4.5405367041914876e+293,
+      "max_rel": 0.45804140241200514,
+      "softened_reason": "raw weighted-median LR descriptors can pick adjacent support points under platform tail arithmetic; primary probability/tier fields remain strict"
+    },
+    {
+      "bad_rows": 15,
+      "check": "numeric_compare",
+      "column": "median_ratio",
+      "max_abs": 3.580617916730944e+66,
+      "max_rel": 0.9921507118726146,
+      "softened_reason": "raw weighted-median LR descriptors can pick adjacent support points under platform tail arithmetic; primary probability/tier fields remain strict"
+    }
+  ],
+  "status": "PASS"
+}

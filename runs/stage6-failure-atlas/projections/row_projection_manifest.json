@@ -1,0 +1,31 @@
+{
+  "anchor_role": "target_threshold_and_provenance_only",
+  "distinct_genes": [
+    "BRCA1",
+    "BRCA2",
+    "MLH1",
+    "MSH6",
+    "MYBPC3",
+    "MYH7",
+    "PALB2"
+  ],
+  "projection_unit": "row_id_x_probe_label",
+  "rows": 10836,
+  "schema_id": "failure_space_row_projection_v1",
+  "sources": {
+    "anchors_csv": {
+      "path": "artifacts/source/clinical_analysis_v1/anchor_table_frozen.csv",
+      "sha256": "81bb479f107634333075f4e4fee2f9b55223e1029750fa00ec4e09827d906fa1"
+    },
+    "geometry_csv": {
+      "path": "runs/contract-check/analysis/clinical/geometry_computed.csv",
+      "sha256": "64dc7ec10177222e01b1db9158d7106c27b421070a784ffdf10b33ee33abc5b3"
+    },
+    "row_universe_csv": {
+      "path": "artifacts/source/clinical_analysis_v1/az_row_universe_frozen.csv",
+      "sha256": "700954fa92155dd020af2529e907b6a6ad30efa6f81e96c42c4c3e185f69dc42"
+    }
+  },
+  "truth_policy": "agnostic",
+  "unique_row_ids": 2709
+}

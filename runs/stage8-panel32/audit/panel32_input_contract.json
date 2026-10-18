@@ -1,0 +1,132 @@
+{
+  "config": "config/stage8/panel32_analysis.yaml",
+  "full_panel_stage8_locked_dropped_genes": [
+    "GLA",
+    "NF1",
+    "JUP",
+    "PKD1"
+  ],
+  "full_panel_stage8_locked_panel_size": 28,
+  "full_panel_stage8_scoring_blockers": [],
+  "full_panel_stage8_scoring_ready": true,
+  "glr_compatible_genes": [
+    "BRCA1",
+    "BRCA2",
+    "PALB2",
+    "LDLR",
+    "MYBPC3",
+    "MYH7",
+    "HNF1A",
+    "ATM",
+    "CHEK2",
+    "CDH1",
+    "PTEN",
+    "STK11",
+    "RET",
+    "ACTC1",
+    "MYL2",
+    "MYL3",
+    "FLNC",
+    "LMNA",
+    "RBM20",
+    "DSP",
+    "PKP2",
+    "DSC2",
+    "DSG2",
+    "FBN1",
+    "ACTA2",
+    "SMAD3",
+    "TGFBR1",
+    "TGFBR2"
+  ],
+  "manifest_failures": [],
+  "n_glr_compatible_genes": 28,
+  "n_manifest_failures": 0,
+  "n_non_glr_gene_level_entries": 4,
+  "n_panel_genes": 32,
+  "non_glr_gene_level_entries": [
+    {
+      "gene": "NF1",
+      "missing_columns": [
+        "cases",
+        "collapsing_model",
+        "controls",
+        "n_cases_with_qv",
+        "n_controls_with_qv",
+        "p_value"
+      ],
+      "source_label": "wide_export_extracted"
+    },
+    {
+      "gene": "JUP",
+      "missing_columns": [
+        "cases",
+        "collapsing_model",
+        "controls",
+        "n_cases_with_qv",
+        "n_controls_with_qv",
+        "p_value"
+      ],
+      "source_label": "wide_export_extracted"
+    },
+    {
+      "gene": "PKD1",
+      "missing_columns": [
+        "cases",
+        "collapsing_model",
+        "controls",
+        "n_cases_with_qv",
+        "n_controls_with_qv",
+        "p_value"
+      ],
+      "source_label": "wide_export_extracted"
+    },
+    {
+      "gene": "GLA",
+      "missing_columns": [
+        "cases",
+        "collapsing_model",
+        "controls",
+        "n_cases_with_qv",
+        "n_controls_with_qv",
+        "p_value"
+      ],
+      "source_label": "wide_export_extracted"
+    }
+  ],
+  "panel_genes": [
+    "BRCA1",
+    "BRCA2",
+    "PALB2",
+    "LDLR",
+    "MYBPC3",
+    "MYH7",
+    "HNF1A",
+    "ATM",
+    "CHEK2",
+    "CDH1",
+    "PTEN",
+    "STK11",
+    "RET",
+    "NF1",
+    "ACTC1",
+    "MYL2",
+    "MYL3",
+    "FLNC",
+    "LMNA",
+    "RBM20",
+    "DSP",
+    "PKP2",
+    "DSC2",
+    "DSG2",
+    "JUP",
+    "FBN1",
+    "ACTA2",
+    "SMAD3",
+    "TGFBR1",
+    "TGFBR2",
+    "PKD1",
+    "GLA"
+  ],
+  "panel_root": "artifacts/source/azphewas_panel32"
+}

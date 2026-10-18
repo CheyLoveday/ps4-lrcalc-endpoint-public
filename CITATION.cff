@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this publication workspace, please cite the manuscript and repository."
+title: "PS4-LRCalc endpoint analysis: reproducible manuscript and validation workspace"
+version: "1.0.0"
+type: software
+authors:
+  - family-names: "Loveday"
+    given-names: "Chey"
+    email: "chey@overdog.ai"
+    affiliation: "Overdog.AI LTD"
+    orcid: "https://orcid.org/0000-0002-2291-372X"
+repository-code: "https://github.com/CheyLoveday/ps4-lrcalc-endpoint-public"
+license: "MIT"
+abstract: >-
+  Standalone publication workspace for the Rowlands et al. (2024)
+  observed-noncarrier endpoint formulation, including the manuscript,
+  deterministic analysis pipeline, frozen public inputs, figure package, and
+  a local Lean formal validation layer. It does not analyse the public
+  updated-thresholds implementation documented by Allen et al. (2026). Manuscript
+  text and original figures are separately licensed under CC BY 4.0;
+  third-party inputs retain their upstream terms.

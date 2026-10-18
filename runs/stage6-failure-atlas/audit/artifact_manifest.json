@@ -1,0 +1,194 @@
+{
+  "file_count": 37,
+  "files": [
+    {
+      "bytes": 5147,
+      "path": "runs/stage6-failure-atlas/audit/clinical_consequences.json",
+      "sha256": "4d9495038ee6c9b2c90d1cbbaf999c0928399fbfdcc74ead7bc13a2ec4b58088"
+    },
+    {
+      "bytes": 16361,
+      "path": "runs/stage6-failure-atlas/audit/full_atlas_summary.json",
+      "sha256": "9fcedbdc25196852b077ccff535ed07083baa951ffedd8a3445faf0193c50380"
+    },
+    {
+      "bytes": 516,
+      "path": "runs/stage6-failure-atlas/audit/full_local_validation.json",
+      "sha256": "ad7963acbde4fc7692804ee02b1d244c43566587425224fb781130d4bb832304"
+    },
+    {
+      "bytes": 661,
+      "path": "runs/stage6-failure-atlas/audit/full_modal_dry_run.json",
+      "sha256": "ed5fd091024d3487c35fb7d3f83bfe0cf2f9edea693e39e7f819a1e8f662d9fa"
+    },
+    {
+      "bytes": 2828,
+      "path": "runs/stage6-failure-atlas/audit/full_modal_validation.json",
+      "sha256": "8e3bc5ccac9afcbb68df4b36206797705a3ca3967895522ca7371b3f29c91e57"
+    },
+    {
+      "bytes": 507,
+      "path": "runs/stage6-failure-atlas/audit/medium_local_1000_validation.json",
+      "sha256": "23e3dfa5ea4c3aad999dfa6068fe9c5b1819ea6051f9f38874f88cf83c2ae712"
+    },
+    {
+      "bytes": 625,
+      "path": "runs/stage6-failure-atlas/audit/medium_modal_1000_dry_run.json",
+      "sha256": "582b2b7e71cb5402c7f88f1104cd01bca9cd299797464a58faa6bb190246dc3b"
+    },
+    {
+      "bytes": 2395,
+      "path": "runs/stage6-failure-atlas/audit/medium_modal_1000_validation.json",
+      "sha256": "1039b8ac287906332b1b6dcebb01e9c558436c47dcf330a540474b31e42e71fc"
+    },
+    {
+      "bytes": 608,
+      "path": "runs/stage6-failure-atlas/audit/modal_dry_run_probe.json",
+      "sha256": "89de2c46c767adbfc6b0e4bad876b42feb3df89664523143def5214a726287f4"
+    },
+    {
+      "bytes": 4102,
+      "path": "runs/stage6-failure-atlas/audit/overlay_input_feasibility.json",
+      "sha256": "912bc57a4b78fcc548dae1ed1d443950df13537e27c4dd559438e6117987fe6d"
+    },
+    {
+      "bytes": 933,
+      "path": "runs/stage6-failure-atlas/audit/pilot_exact_validation.json",
+      "sha256": "0427cd927ce0830de24134ce15897391a139b6cd039bf554eba5b265f0c5b75d"
+    },
+    {
+      "bytes": 16452,
+      "path": "runs/stage6-failure-atlas/audit/pilot_mc_parity.csv",
+      "sha256": "07fcd5be15cd638cf248ce83a90da4c1617139395775583c41fba7681b114f4b"
+    },
+    {
+      "bytes": 438,
+      "path": "runs/stage6-failure-atlas/audit/pilot_mc_parity_manifest.json",
+      "sha256": "972bf381b6cc32bdc85e3adf14e53ac233bdacafa7ef6831aa5614060c388de9"
+    },
+    {
+      "bytes": 920,
+      "path": "runs/stage6-failure-atlas/audit/pilot_modal_200_validation.json",
+      "sha256": "cdd1b29c790a4a104ef96277e99d49c00422375f94671b08ae08aba5becb2759"
+    },
+    {
+      "bytes": 507,
+      "path": "runs/stage6-failure-atlas/audit/pilot_modal_smoke_validation.json",
+      "sha256": "6b9a53c0cb5915c85811d2c8b28c8875a6b3905ccc92c1745bb56f837631383c"
+    },
+    {
+      "bytes": 1114462,
+      "path": "runs/stage6-failure-atlas/exact/full_exact_local.csv",
+      "sha256": "986539e38201efa606187074ff1f23ba5a59a5118d802e7ab319ba3c884623e1"
+    },
+    {
+      "bytes": 869,
+      "path": "runs/stage6-failure-atlas/exact/full_exact_local_manifest.json",
+      "sha256": "44af1d3c74d4229a33710acfdc4dcfc2d9fc0017dcf85f872e8422b1190a92f6"
+    },
+    {
+      "bytes": 1116371,
+      "path": "runs/stage6-failure-atlas/exact/full_exact_modal.csv",
+      "sha256": "a671c68299833ab1e28058ed21b79a9dd74bd0ac031a467b2a541239acc00aa2"
+    },
+    {
+      "bytes": 558,
+      "path": "runs/stage6-failure-atlas/exact/full_exact_modal_manifest.json",
+      "sha256": "ea010071a57e8d2e7f8ab8283cfd47d66f494e372a3cc1c6c7f3a900694fc1a8"
+    },
+    {
+      "bytes": 523896,
+      "path": "runs/stage6-failure-atlas/exact/medium_exact_local_1000.csv",
+      "sha256": "31f5646f13db6e9beb39f302ac87a7e86145688aa15cbd2039e8a50560bb014c"
+    },
+    {
+      "bytes": 876,
+      "path": "runs/stage6-failure-atlas/exact/medium_exact_local_1000_manifest.json",
+      "sha256": "2d469dc43515f1c8990ea0a2513bad1d8e8aa9edae454a12182f723be5b3eb2c"
+    },
+    {
+      "bytes": 525426,
+      "path": "runs/stage6-failure-atlas/exact/medium_exact_modal_1000.csv",
+      "sha256": "95497c30400a132856a9b790f04793179067b2648f4530793e50795aa1fdde5e"
+    },
+    {
+      "bytes": 566,
+      "path": "runs/stage6-failure-atlas/exact/medium_exact_modal_1000_manifest.json",
+      "sha256": "884a231cb6c552816ddf0d26189461a5d14fa91ac6c357f23a0fdc59e27fae53"
+    },
+    {
+      "bytes": 96803,
+      "path": "runs/stage6-failure-atlas/exact/pilot_exact.csv",
+      "sha256": "2f3e57e231e2525cf91935af673908bad336e6a19de62a573cd35c2bc2406c93"
+    },
+    {
+      "bytes": 4360,
+      "path": "runs/stage6-failure-atlas/exact/pilot_exact_local_smoke10.csv",
+      "sha256": "017d0c966d23ca098748c6282ae7dc5f03894316c3550d21f49d167b1e988ff6"
+    },
+    {
+      "bytes": 875,
+      "path": "runs/stage6-failure-atlas/exact/pilot_exact_local_smoke10_manifest.json",
+      "sha256": "77fdb2c4dfffbfcc3c1da191325253ba41f9a6cf0e960a49f39f7db74c028472"
+    },
+    {
+      "bytes": 863,
+      "path": "runs/stage6-failure-atlas/exact/pilot_exact_manifest.json",
+      "sha256": "e3603720f6d69ab993f6ae18ac3af8d3cb49137109696c107e04d2c8fbe8d9d0"
+    },
+    {
+      "bytes": 84778,
+      "path": "runs/stage6-failure-atlas/exact/pilot_exact_modal_200.csv",
+      "sha256": "7eb1ec953fb62a8f959f5264951918841898b4af72d11d9879b6a8544673f5f1"
+    },
+    {
+      "bytes": 561,
+      "path": "runs/stage6-failure-atlas/exact/pilot_exact_modal_200_manifest.json",
+      "sha256": "d9915fa6c74a36d61d985b68ca84ac6c49830ae3b4155252c75c6200c6ee1a66"
+    },
+    {
+      "bytes": 4376,
+      "path": "runs/stage6-failure-atlas/exact/pilot_exact_modal_smoke.csv",
+      "sha256": "e53bf62a36bd28efe5273dd9c7ae36e2b7cb748d8cb9d1ebf5df0ac0010040d0"
+    },
+    {
+      "bytes": 494,
+      "path": "runs/stage6-failure-atlas/exact/pilot_exact_modal_smoke_manifest.json",
+      "sha256": "97e121a29315b91f51016404515a39871afd9cfeeef3867566f6e354adf9b6ee"
+    },
+    {
+      "bytes": 140937,
+      "path": "runs/stage6-failure-atlas/plan/full_cells.csv",
+      "sha256": "cbc7ea0a7c1db94db351d83969e8e99cde987ac17b593e538222b42f279ee516"
+    },
+    {
+      "bytes": 2086,
+      "path": "runs/stage6-failure-atlas/plan/full_plan_manifest.json",
+      "sha256": "0c7b1cb06b56a5ee07a4fafe40cd48d485fadfb61b4356d6f831c71e8b846b85"
+    },
+    {
+      "bytes": 13287,
+      "path": "runs/stage6-failure-atlas/plan/pilot_cells.csv",
+      "sha256": "bb4cd691d17a7eb7bab2e01e9a0fdeecae2982765df8e162ff271737db00e269"
+    },
+    {
+      "bytes": 1900,
+      "path": "runs/stage6-failure-atlas/plan/pilot_plan_manifest.json",
+      "sha256": "ae81d34add61ac32f7eb59b7dbb0dcf0d671ad9f1fa0d35173aef817a9c92c4f"
+    },
+    {
+      "bytes": 5535207,
+      "path": "runs/stage6-failure-atlas/projections/row_projection.csv",
+      "sha256": "e76b4415916ad7a2fcfe8962113460b063c40c787e48477eb3972088cc172a4a"
+    },
+    {
+      "bytes": 939,
+      "path": "runs/stage6-failure-atlas/projections/row_projection_manifest.json",
+      "sha256": "287a0b0179e58f1092a0323f9c0fc5c920a04e29644795b07672baaa1c9e1f0a"
+    }
+  ],
+  "run_root": "runs/stage6-failure-atlas",
+  "schema_id": "failure_atlas_artifact_manifest_v1",
+  "status": "PASS",
+  "total_bytes": 9223490
+}

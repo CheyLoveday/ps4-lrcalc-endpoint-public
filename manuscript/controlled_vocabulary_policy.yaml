@@ -1,0 +1,167 @@
+schema_id: ps4lr_controlled_vocabulary_policy_v1
+source_glossary: manuscript/controlled_vocabulary.md
+scope:
+  markdown_strip:
+  - fenced_code
+  - link_destinations
+  visible_render_metadata_fields:
+  - message
+  - caption_title
+  - claim
+  - caption_sentence
+  - title
+  - description
+  - x
+  - y
+  - x_label
+  - y_label
+  - foreground_definition
+  - background_definition
+  - highlighted_subset
+  - text
+  - label
+  - x_variable
+  - y_variable
+  - encoding_variable
+hard_fail_rules:
+- id: old_manuscript_title
+  pattern: A fixed-region formulation restores construct validity to continuous PS4 likelihood-ratio scoring
+  replacement: Observed-count-dependent cutoffs in PS4-LRCalc can misassign ACMG/AMP PS4 evidence strength
+- id: policy_matrix
+  pattern: \bpolicy matrix\b
+  replacement: target-rule sensitivity analysis
+- id: target_policy
+  pattern: \btarget[- ]policy\b
+  replacement: target OR selection rule
+- id: granularity
+  pattern: \bgranularity\b
+  replacement: analysis level
+- id: probe_rows
+  pattern: \bprobe rows?\b
+  replacement: selected rows
+- id: canonical_headline
+  pattern: \bcanonical_headline\b
+  replacement: primary reported result
+- id: oracle
+  pattern: \boracle\b
+  replacement: independent numerical check
+- id: stage8
+  pattern: \bStage\s*8\b
+  replacement: empirical analysis
+- id: fixed_hypothesis
+  pattern: \bfixed hypothesis\b
+  replacement: pre-specified pathogenic-enrichment and lower-OR comparator regions
+- id: leaky
+  pattern: \bleaky\b
+  replacement: observed-count-dependent
+- id: endpoint_construction
+  pattern: \bendpoint construction\b
+  replacement: definition of the PS4 evidence comparison
+- id: endpoint_movement
+  pattern: \bendpoint movement\b
+  replacement: observed-count-dependent shift in the evidence cutoff
+- id: endpoint_displacement
+  pattern: \bendpoint displacement\b
+  replacement: shift in the PS4 evidence cutoff
+- id: endpoint_component
+  pattern: \bendpoint[- ]component\b
+  replacement: cutoff-effect
+- id: clinical_endpoint
+  pattern: \bclinical endpoint\b
+  replacement: clinical PS4 evidence cutoff
+- id: fixed_region_formulation
+  pattern: \bfixed-region formulation\b
+  replacement: fixed-cutoff formulation
+- id: fixed_region_scoring
+  pattern: \bfixed-region likelihood-ratio scoring\b
+  replacement: likelihood-ratio scoring against pre-specified pathogenic-enrichment and lower-OR comparator
+    regions
+- id: failure_space
+  pattern: \bfailure-space\b
+  replacement: finite-sample conditions
+- id: theorem_spine
+  pattern: \btheorem spine\b
+  replacement: algebraic validation layer
+- id: decision_silent_endpoint
+  pattern: \bdecision-silent endpoint mismatch\b
+  replacement: cutoff shift that leaves assigned PS4 evidence strength unchanged
+- id: benign_neutral_cutoff
+  pattern: \bbenign/neutral[- ]cutoff\b
+  replacement: lower-OR comparator cutoff
+- id: pathogenicity_benignity_models
+  pattern: \bmodels? for (?:pathogenicity and benignity|benignity)\b
+  replacement: pathogenic-enrichment and lower-OR comparator regions
+- id: policy_evaluations
+  pattern: \bpolicy evaluations\b
+  replacement: target-rule evaluations
+- id: chained_anchor
+  pattern: \bchained anchor\b
+  replacement: dataset-derived gene/dyad anchor
+- id: retired_leak
+  pattern: \b(?:boundary leak|leak identity)\b
+  replacement: neutral-cutoff displacement identity
+- id: p_parameter_conflation
+  pattern: (?:p[- ]value that maps|control prevalence|probability parameter[^.\n]{0,30}(?:is|as) a p[- ]value)
+  replacement: carrier-case probability cutoff
+- id: ratio_log_conflation
+  pattern: "(?<!log10 )LR ratio\\s*(?:is|=|:)\\s*(?:log10|log10_LR_p\\s*[-\u2212])"
+  message: LR ratio and log10 LR ratio are distinct.
+- id: negative_tier_benignity
+  pattern: negative (?:analytical )?tiers? (?:therefore )?(?:establish|prove|imply|confirm) (?:clinical )?benignity|lower[-
+    ]OR comparator\s+(?:is|equals)\s+(?:a )?(?:clinical )?benign
+  message: Evidence tier/comparator does not independently establish benignity.
+- id: fixed_cutoff_calibration
+  pattern: fixed cutoffs? (?:alone )?(?:establish|guarantee|prove)[^.\n]{0,35}(?:calibrated|clinical validity)
+  message: Fixed cutoffs alone do not establish calibration or clinical validity.
+- id: neutral_region_conflation
+  pattern: "OR\\s*(?:<=|\u2264)\\s*1\\s+(?:means|is|denotes)\\s+(?:the )?(?:neutral boundary|no association)"
+  message: OR<=1 contains neutral and opposite-direction association.
+- id: internal_anchor_external
+  pattern: dataset[- ]derived (?:gene/dyad )?anchors?\s+(?:are|is)\s+external
+  message: Dataset-derived anchors are internal targets.
+- id: evaluation_independence
+  pattern: (?:repeated |target[- ]rule )?evaluations?\s+(?:are|count as)\s+independent (?:participants|variants)
+  message: Evaluation counts are not independent participant/variant counts.
+- id: screening_ci_conflation
+  pattern: "(?:Clopper[-\u2013 ]Pearson[- ]derived|screening) bounds?\\s+(?:are|is)\\s+(?:an? |95% )?(?:OR|odds[-\
+    \ ]ratio) confidence interval"
+  message: Screening bounds are not an OR confidence interval.
+- id: exact_mc_conflation
+  pattern: exact (?:finite[- ]sum |atlas )?probabilities\s+(?:are|is)\s+Monte Carlo estimates
+  message: Exact probabilities and Monte Carlo estimates have different uncertainty.
+warning_rules:
+- id: paper_is_not
+  pattern: (?:^|(?<=[.!?])\s+)(?:This|The present) (?:paper|manuscript|analysis) (?:is not|does not)\b
+  message: Lead with the positive scientific scope or claim.
+- id: defensive_it_is_not
+  pattern: (?:^|(?<=[.!?])\s+)It is not (?:a reason|a new|a broad)\b
+  message: State the supported interpretation before the exclusion.
+- id: defensive_it_does_not
+  pattern: (?:^|(?<=[.!?])\s+)It does not (?:compare|validate|reject)\b
+  message: State the analysis scope positively.
+- id: defect_is_not_objective
+  pattern: (?:^|(?<=[.!?])\s+)The defect (?:identified here )?is not\b
+  message: State the identified cutoff problem directly.
+- id: analyses_do_not_estimate
+  pattern: (?:^|(?<=[.!?])\s+)These analyses do not estimate\b
+  message: State what the analyses estimate before their boundary.
+allowed_examples:
+- In the integral, these probability cutoffs are the mathematical endpoints of the likelihood ranges.
+- '`runs/stage8-panel32/audit/endpoint_decomposition_rows.csv`'
+- '`canonical_headline`'
+revision: '2026-09-29'
+identifier_patterns:
+- (?:[A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]+
+- '[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+'
+- (?:[A-Za-z0-9_]+\.)+(?:py|json|csv|yaml|md|lean)
+scoped_exceptions:
+- rule: stage8
+  paths:
+  - README.md
+  - REPRODUCE.md
+  - DATA_DICTIONARY.md
+  - PIPELINE.md
+  - RESULTS.md
+  - THIRD_PARTY_NOTICES.md
+  pattern: \bStage\s*8\b
+  reason: Exact internal workflow stage identifier in reproduction/data documentation; not clinical terminology.

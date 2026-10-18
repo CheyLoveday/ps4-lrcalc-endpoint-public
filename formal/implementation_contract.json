@@ -1,0 +1,173 @@
+{
+  "schema_id": "ps4lr_implementation_contract_v1",
+  "surfaces": [
+    {
+      "path": "scripts/pipeline/fixed_boundary.py",
+      "file_sha256": "541d4df5826cc416af63807dc235648559657ae096b51b87c516dfb60dee5d54",
+      "function": "fixed_boundary_p_vector",
+      "ast_sha256": "c6859e453891340f955180dfe66a2f325725e13200ee16e8e85eae6631bfe7dd"
+    },
+    {
+      "path": "scripts/pipeline/fixed_boundary.py",
+      "file_sha256": "541d4df5826cc416af63807dc235648559657ae096b51b87c516dfb60dee5d54",
+      "function": "fixed_boundary_x",
+      "ast_sha256": "a7baf8e910a5cb7520c18866ca06f8dc9e0f522541958af506c0fdbe6ec086da"
+    },
+    {
+      "path": "scripts/pipeline/beta_tails.py",
+      "file_sha256": "7f9057bb7f9255a983939c0a5c512ea0f8bc0c91d7b4ffb28537882ac9051b28",
+      "function": "beta_tail_logs",
+      "ast_sha256": "027fb6db0232b537b8395ae9e58b70052afd0e1566683b6a79c7082131268ffa"
+    },
+    {
+      "path": "scripts/pipeline/beta_tails.py",
+      "file_sha256": "7f9057bb7f9255a983939c0a5c512ea0f8bc0c91d7b4ffb28537882ac9051b28",
+      "function": "_integer_parameter",
+      "ast_sha256": "edafd4dd000f7f646befec5a71d098ccb3253868270e45b0f1780e10407f9dfc"
+    },
+    {
+      "path": "scripts/pipeline/beta_tails.py",
+      "file_sha256": "7f9057bb7f9255a983939c0a5c512ea0f8bc0c91d7b4ffb28537882ac9051b28",
+      "function": "_recover_log_tail",
+      "ast_sha256": "fb15e6a63ad4dec10aceb9c350f184b627a035af7df29841141e747d70e1399b"
+    },
+    {
+      "path": "scripts/pipeline/beta_tails.py",
+      "file_sha256": "7f9057bb7f9255a983939c0a5c512ea0f8bc0c91d7b4ffb28537882ac9051b28",
+      "function": "beta_log_lr",
+      "ast_sha256": "afc6a0b64cb49c823d9289cea149d15472e0b9bb7fd36ad4a2951c570b78c56e"
+    },
+    {
+      "path": "scripts/pipeline/beta_tails.py",
+      "file_sha256": "7f9057bb7f9255a983939c0a5c512ea0f8bc0c91d7b4ffb28537882ac9051b28",
+      "function": "exp_log_lr",
+      "ast_sha256": "05229d793d10eb844ab66e80d3f25bf98334b07204ba93b7638d940936b634f5"
+    },
+    {
+      "path": "scripts/pipeline/beta_tails.py",
+      "file_sha256": "7f9057bb7f9255a983939c0a5c512ea0f8bc0c91d7b4ffb28537882ac9051b28",
+      "function": "log_binom_cdf_left",
+      "ast_sha256": "891b6793b0a7bbbc2562369b383d18a8418d7cc43ed18fb24609242bdc9b8c9f"
+    },
+    {
+      "path": "scripts/pipeline/beta_tails.py",
+      "file_sha256": "7f9057bb7f9255a983939c0a5c512ea0f8bc0c91d7b4ffb28537882ac9051b28",
+      "function": "log_binom_sf_right",
+      "ast_sha256": "56005da55d4eb98a7bbba5286e29fbc1c97bf3a43fd408419e80998157c19adb"
+    },
+    {
+      "path": "scripts/heavy/failure_atlas_exact.py",
+      "file_sha256": "60188b0332d4bbd53f21e2c442bab8f1669c67160457629959a479bb698981fb",
+      "function": "binomial_pmf",
+      "ast_sha256": "bec3c3a8496cab6c4a665478588120118012a79278c3d1aff9b7244c81b6a017"
+    },
+    {
+      "path": "scripts/heavy/failure_atlas_exact.py",
+      "file_sha256": "60188b0332d4bbd53f21e2c442bab8f1669c67160457629959a479bb698981fb",
+      "function": "probability",
+      "ast_sha256": "e0aa0bfa8abbfc8ac6bf374753b0f9e5c264fa72c5615ec275c340daf0a09f28"
+    },
+    {
+      "path": "scripts/heavy/failure_atlas_exact.py",
+      "file_sha256": "60188b0332d4bbd53f21e2c442bab8f1669c67160457629959a479bb698981fb",
+      "function": "fixed_boundary_x",
+      "ast_sha256": "edca71c96f724f7bef8e5f035a999ff3b4fc8decca92ddd1d14a65dd69ee453e"
+    },
+    {
+      "path": "scripts/heavy/failure_atlas_exact.py",
+      "file_sha256": "60188b0332d4bbd53f21e2c442bab8f1669c67160457629959a479bb698981fb",
+      "function": "plug_boundary_x",
+      "ast_sha256": "d58c270b4c15e3517261889ce9c73eb99b31901c22981478065ab469975bdf86"
+    },
+    {
+      "path": "artifacts/source/sweeps/clare_refute_sweep_v1/run_sweep.py",
+      "file_sha256": "7414c8c777e62ea91fed1e5eaaddaadc6cca662181a67e4416ad8d44937c7270",
+      "function": "pi_boundary",
+      "ast_sha256": "4a4d3fd137df5c4e9da8643304d88efc436814679d8a6005c87bff6273ca0c95"
+    },
+    {
+      "path": "artifacts/source/sweeps/clare_refute_sweep_v1/run_sweep.py",
+      "file_sha256": "7414c8c777e62ea91fed1e5eaaddaadc6cca662181a67e4416ad8d44937c7270",
+      "function": "plug_boundary_null",
+      "ast_sha256": "b025d2953110e47b22ef3f4f72cea6fbefde57dc3ab93e459a382d24fe9e22be"
+    },
+    {
+      "path": "artifacts/source/sweeps/clare_refute_sweep_v1/run_sweep.py",
+      "file_sha256": "7414c8c777e62ea91fed1e5eaaddaadc6cca662181a67e4416ad8d44937c7270",
+      "function": "plug_boundary_x",
+      "ast_sha256": "0f938044725da2a78bd4194ef93c93f4a25c3b14220b9821827573a803620ffe"
+    },
+    {
+      "path": "artifacts/source/sweeps/clare_refute_sweep_v1/run_sweep.py",
+      "file_sha256": "7414c8c777e62ea91fed1e5eaaddaadc6cca662181a67e4416ad8d44937c7270",
+      "function": "fixed_boundary_x",
+      "ast_sha256": "8bc74bac00689198968bf5671784540642456f24bdf224e932c66baf0a56f539"
+    },
+    {
+      "path": "scripts/validators/root_certificates.py",
+      "file_sha256": "4b9c3df87a8d3c28a21da976dbd8c92f28f88d87c9ef89b177ff4c26dcc59409",
+      "function": "check_certificate",
+      "ast_sha256": "b73a26a9f34b26751cace4afe46a52b6fde81e02e5dc0793ba54b96fe879084a"
+    },
+    {
+      "path": "scripts/validators/root_certificates.py",
+      "file_sha256": "4b9c3df87a8d3c28a21da976dbd8c92f28f88d87c9ef89b177ff4c26dcc59409",
+      "function": "condition",
+      "ast_sha256": "8ae6a71945fcee57770643c48ddbe9bb0c2a67ae56670ce01401f382835305c2"
+    },
+    {
+      "path": "scripts/validators/root_certificates.py",
+      "file_sha256": "4b9c3df87a8d3c28a21da976dbd8c92f28f88d87c9ef89b177ff4c26dcc59409",
+      "function": "decode_rational",
+      "ast_sha256": "2fc5fbdc31c9ba187dcfe21a29f0ee0495d12097dcd367af37843eb5c8c49e85"
+    },
+    {
+      "path": "scripts/validators/root_certificates.py",
+      "file_sha256": "4b9c3df87a8d3c28a21da976dbd8c92f28f88d87c9ef89b177ff4c26dcc59409",
+      "function": "produce_bracket",
+      "ast_sha256": "a8ff14afb5517cba7fb44eb7ee266e7e40ac151bd72e991534e5cd637a03e289"
+    },
+    {
+      "path": "scripts/validators/root_certificates.py",
+      "file_sha256": "4b9c3df87a8d3c28a21da976dbd8c92f28f88d87c9ef89b177ff4c26dcc59409",
+      "function": "candidate_error_bound",
+      "ast_sha256": "01db938c61428f475a649e54f3c937d5a2bfd15820c544195d6c915b74b3eeab"
+    },
+    {
+      "path": "scripts/heavy/failure_atlas_exact.py",
+      "function": "pi_boundary",
+      "file_sha256": "60188b0332d4bbd53f21e2c442bab8f1669c67160457629959a479bb698981fb",
+      "ast_sha256": "a51769e7731a21e532953e111d4dbb8e2b247581a2dcd90cdc1ccb085b3225c9"
+    },
+    {
+      "path": "scripts/heavy/failure_atlas_exact.py",
+      "function": "plug_boundary_null",
+      "file_sha256": "60188b0332d4bbd53f21e2c442bab8f1669c67160457629959a479bb698981fb",
+      "ast_sha256": "56e76dbe881c77519b95f5080fb89f72b3f33d969268c2f5665ea1fe55361cf8"
+    }
+  ],
+  "proof_registry": "formal/claims.yaml",
+  "tests": [
+    "tests/test_formal_implementation_conformance.py"
+  ],
+  "test_sha256": "c9859db3bebf14f6df2ab8187a0850a959e1375c0739c130701dd14f5e64e8b8",
+  "domains_and_policies": "manuscript/appendices/ps4lr_formal_mathematics.md#c-implementation-assurance-and-remaining-boundaries",
+  "exact_checker_scope": "x>1;positive n,N1,N2,S;open-unit bracket;exact rational signs",
+  "encoding": "reduced numerator/positive-denominator canonical integer strings;4096-bit integers;32KiB file",
+  "test_tolerances": {
+    "root_absolute_error": "1e-12 per tested certificate",
+    "finite_weight_atol": 2e-14,
+    "finite_weight_rtol": 2e-13,
+    "log_tail_absolute_error": 2e-12
+  },
+  "binary64_formally_verified": false,
+  "calibration_or_coverage_proved": false,
+  "raw_data_used": false,
+  "event_contracts": {
+    "atlas_thresholds": "log_lr >= log(threshold); equality is included",
+    "undefined_scores": "NaN fails >= comparison; this is not a validity theorem",
+    "infinite_scores": "positive infinity satisfies finite upper thresholds; negative infinity does not",
+    "finite_sum_support": "0..n inclusive",
+    "beta_tail_support": "0..alpha+beta-1 inclusive"
+  }
+}

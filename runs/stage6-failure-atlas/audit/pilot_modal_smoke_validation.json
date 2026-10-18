@@ -1,0 +1,16 @@
+{
+  "compare_csv": {
+    "path": "runs/stage6-failure-atlas/exact/pilot_exact_modal_smoke.csv",
+    "sha256": "e53bf62a36bd28efe5273dd9c7ae36e2b7cb748d8cb9d1ebf5df0ac0010040d0"
+  },
+  "exact_csv": {
+    "path": "runs/stage6-failure-atlas/exact/pilot_exact_local_smoke10.csv",
+    "rows": 10,
+    "sha256": "017d0c966d23ca098748c6282ae7dc5f03894316c3550d21f49d167b1e988ff6"
+  },
+  "hard_failures": [],
+  "mc_csv": null,
+  "mc_parity": null,
+  "schema_id": "failure_atlas_validation_v1",
+  "status": "PASS"
+}

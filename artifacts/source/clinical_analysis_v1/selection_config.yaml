@@ -1,0 +1,238 @@
+selection_config_id: clinical_analysis_v1_admissibility_gates
+status: locked
+created: 2026-04-27
+contract_version: clinical_analysis_v1_stage1_stage2_contract
+
+notation:
+  a: case_carriers
+  b: control_carriers
+  c: case_noncarriers
+  d: control_noncarriers
+  N1: a + c
+  N2: b + d
+  n: a + b
+  p_plug_1: c / (c + d)
+  pi: N1 / (N1 + N2)
+
+gate_order:
+  - G1_mechanism_admissibility
+  - G2_target_or_credibility
+  - G3_geometry_coverage
+  - G4_presentation_clarity
+
+gates:
+  G1_mechanism_admissibility:
+    role: admissibility
+    predicate_version: G1_v1
+    description: >-
+      The scored row belongs to a single declared gene-mechanism family, the
+      AZ mask is mechanism-matched for that family, and the scored variant
+      class does not invert direction relative to the phenotype.
+    required_inputs:
+      - az_row_universe
+      - anchor_table
+  G2_target_or_credibility:
+    role: admissibility
+    predicate_version: G2_v1
+    description: >-
+      The target odds ratio x_g is frozen independently of the row being
+      scored, uses the same evaluated variant class, and has x_g_CI_lo above
+      the configured minimum anchor-confidence threshold.
+    required_inputs:
+      - anchor_table
+    thresholds:
+      minimum_anchor_ci_low: null
+      status: pending_stage2_lock
+  G3_geometry_coverage:
+    role: geometry
+    predicate_version: G3_v1
+    description: >-
+      Compute K_1, K_x, and log(OR_hat / x_probe) at probes
+      {0.5*x_g, x_g, 2*x_g, 1}; retain all G1/G2-admissible rows regardless
+      of discrepancy magnitude.
+    probes:
+      - 0.5*x_g
+      - x_g
+      - 2*x_g
+      - 1
+  G4_presentation_clarity:
+    role: display_threshold
+    predicate_version: G4_v1
+    description: >-
+      Apply display-only count thresholds after admissibility and geometry
+      computation. G4 does not remove rows from the admissible pool.
+    thresholds:
+      minimum_case_carriers_a: 10
+      minimum_control_carriers_b: 5
+
+mask_outputs:
+  admissibility_decisions: runs/{run_id}/inputs/clinical/admissibility_decisions.csv
+  admissibility_manifest: runs/{run_id}/inputs/clinical/admissibility_manifest.json
+
+stage_artifacts:
+  stage1_row_universe:
+    artifact_id: az_row_universe
+    path: artifacts/source/clinical_analysis_v1/az_row_universe_frozen.csv
+    manifest_path: artifacts/source/clinical_analysis_v1/az_row_universe_frozen.manifest.json
+    schema_id: az_row_universe_frozen_v1
+  stage2_anchor_table:
+    artifact_id: anchor_table
+    path: artifacts/source/clinical_analysis_v1/anchor_table_frozen.csv
+    manifest_path: artifacts/source/clinical_analysis_v1/anchor_table_frozen.manifest.json
+    schema_id: anchor_table_frozen_v1
+  gate_decisions:
+    artifact_id: admissibility_decisions
+    path: runs/{run_id}/inputs/clinical/admissibility_decisions.csv
+    manifest_path: runs/{run_id}/inputs/clinical/admissibility_manifest.json
+    schema_id: admissibility_decisions_v1
+
+schemas:
+  az_row_universe_frozen_v1:
+    format: csv
+    primary_key:
+      - row_id
+    required_columns:
+      row_id: string
+      gene: string
+      mechanism_class: enum
+      az_mask: enum
+      dyad_phenotype: string
+      row_source_type: enum
+      ancestry: string
+      sex_stratum: enum
+      a: integer
+      b: integer
+      c: integer
+      d: integer
+      N1: integer
+      N2: integer
+      OR_hat: number
+      CI_lo: number
+      CI_hi: number
+      p: number
+      carrier_count_total: integer
+      source_version: string
+      extraction_date: date
+      query_hash: string
+    enum_values:
+      mechanism_class:
+        - LoF_haploinsufficiency
+        - DN_missense
+        - activating_missense
+        - toxic_misfolding
+        - mixed
+        - other
+      az_mask:
+        - ptv
+        - raredmg
+        - raredmg_mtr
+        - flexdmg
+        - flexnonsynmtr
+        - UR
+        - URmtr
+        - syn
+      row_source_type:
+        - registry_dyad
+        - portal_top_hit
+      sex_stratum:
+        - all
+        - female
+        - male
+    invariants:
+      - a + c == N1
+      - b + d == N2
+      - a + b == carrier_count_total
+    notes:
+      - ancestry == European for the primary freeze
+      - source_version == azphewas_wgs_500k
+
+  anchor_table_frozen_v1:
+    format: csv
+    primary_key:
+      - gene
+      - mechanism_class
+      - scored_variant_class
+      - phenotype_family
+    required_columns:
+      gene: string
+      mechanism_class: enum
+      scored_variant_class: string
+      phenotype_family: string
+      x_g: number
+      x_g_CI_lo: number
+      x_g_CI_hi: number
+      provenance_source: enum
+      provenance_study: string
+      admissibility_rationale: string
+      freeze_date: date
+      checksum: string
+    enum_values:
+      provenance_source:
+        - UKB_independent_paper
+        - UKB_meta
+        - external_cohort
+        - pedigree_derived
+    invariants:
+      - x_g > 1
+      - x_g_CI_lo <= x_g <= x_g_CI_hi
+    notes:
+      - x_g is independent of the row being scored
+      - no AZ row defines its own anchor
+
+  admissibility_decisions_v1:
+    format: csv
+    primary_key:
+      - row_id
+      - x_probe_label
+    required_columns:
+      row_id: string
+      anchor_key: string
+      gene: string
+      mechanism_class: enum
+      scored_variant_class: string
+      x_probe_label: enum
+      x_probe: number
+      G1_mechanism_admissibility: enum
+      G1_rationale: string
+      G2_target_or_credibility: enum
+      G2_rationale: string
+      G3_geometry_coverage: enum
+      G3_rationale: string
+      G4_presentation_clarity: enum
+      G4_rationale: string
+    enum_values:
+      x_probe_label:
+        - 0.5x_g
+        - x_g
+        - 2x_g
+        - "1"
+      gate_status:
+        - pass
+        - fail
+        - not_applicable
+    invariants: []
+    notes:
+      - G4 is display-only and must not remove rows from the admissible pool
+      - G1 and G2 are evaluated before G3 geometry coverage
+
+acceptance_criteria:
+  AC1_notation_locked:
+    description: >-
+      Contract files use a=case carriers, b=control carriers, c=case
+      non-carriers, d=control non-carriers, with N1=a+c and N2=b+d.
+  AC2_stage1_artifacts_named:
+    description: >-
+      Stage 1 row-universe artifact names are exactly az_row_universe_frozen.csv
+      and az_row_universe_frozen.manifest.json under artifacts/source/clinical_analysis_v1/.
+  AC3_stage2_artifacts_named:
+    description: >-
+      Stage 2 anchor artifact names are exactly anchor_table_frozen.csv and
+      anchor_table_frozen.manifest.json under artifacts/source/clinical_analysis_v1/.
+  AC4_schemas_locked:
+    description: >-
+      Stage 1 row universe, Stage 2 anchor table, and admissibility decisions
+      reference schema ids in this config.
+  AC5_no_row_self_anchor:
+    description: >-
+      The anchor table is independent of the AZ row universe and no scored row
+      provides its own x_g.

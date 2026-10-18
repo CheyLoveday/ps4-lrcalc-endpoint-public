@@ -1,0 +1,42 @@
+{
+  "compare_csv": null,
+  "compare_tolerances": {
+    "atol": 1e-12,
+    "rtol": 1e-12
+  },
+  "exact_csv": {
+    "path": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+    "rows": 2100,
+    "sha256": "2c4fde9bbefc528b1de33cbb0106daeb6b4deec3b81856b7d51cfa42f196ec74"
+  },
+  "hard_failures": [],
+  "mc_csv": null,
+  "mc_parity": null,
+  "schema_id": "failure_atlas_validation_v1",
+  "soft_warnings": [],
+  "status": "PASS",
+  "threshold_convention_id": "tavtigian_ep_base_2p08_exact_powers_v1",
+  "thresholds": [
+    {
+      "label": "2_08",
+      "name": "supporting",
+      "value": 2.08
+    },
+    {
+      "label": "4_3",
+      "name": "moderate",
+      "value": 4.3264000000000005
+    },
+    {
+      "label": "18_7",
+      "name": "strong",
+      "value": 18.717736960000003
+    },
+    {
+      "label": "350",
+      "name": "very_strong",
+      "value": 350.3536769037501
+    }
+  ],
+  "tier_contract_id": "signed_tavtigian_ep_base_2p08_v1"
+}

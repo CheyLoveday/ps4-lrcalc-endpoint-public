@@ -1,0 +1,21 @@
+{
+  "derived_from": "rendered from analytical inputs without internal review heading",
+  "display_label": "Supplementary Figure S1",
+  "manifest_id": "supplementary_figure_1",
+  "output": {
+    "bytes": 114845,
+    "path": "manuscript/figures/supplement/supplementary_figure_s1_mixed_table_validation.png",
+    "sha256": "e5fb6befef004821fd035c0b34d248ad482eab8627bbe724ee704b5341a224c1"
+  },
+  "placement": "supplement",
+  "schema_id": "manuscript_figure_package_record_v1",
+  "sources": [
+    {
+      "bytes": 2131,
+      "exists": true,
+      "path": "runs/contract-check/reporter/manifests/figure01_clare_check.json",
+      "sha256": "437791a58e62f8d675a8408b70c87bfa4a01f035d9d7573747c63fdc07933726"
+    }
+  ],
+  "title": "Mixed-table validation argument"
+}

@@ -1,0 +1,95 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.29.0",
+  "limits": {
+    "command_timeout_seconds": 900,
+    "max_export_bytes": 2147483648,
+    "max_process_tree_rss_bytes": 12884901888,
+    "max_scratch_bytes": 6442450944,
+    "minimum_free_bytes": 1073741824
+  },
+  "mathlib_revision": "8a178386ffc0f5fef0b77738bb5449d50efeea95",
+  "optional_lean4lean": "OPTIONAL_COMPATIBILITY_NOT_MET; no further escalation under A2",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "platform": "macOS arm64; no container",
+  "qualification_receipt": "runs/formal-assurance-f3-a2-20261018/small-retained-reports/core/f3-validation.json",
+  "qualification_source": "4414850b2a32446ed0f90400da8971fe63d72660",
+  "schema_id": "ps4lr_f4_toolchain_v1",
+  "tools": [
+    {
+      "binary": ".lake/build/bin/lean4export",
+      "binary_binding": {
+        "bytes": 188852432,
+        "sha256": "dac79591dffbd075e1588eda0860a7e1f98206b7db00b14fbd101649f2f2c29d"
+      },
+      "build": [
+        "lake",
+        "build",
+        "lean4export"
+      ],
+      "dependencies": [],
+      "dependency_lock": {
+        "bytes": 117,
+        "sha256": "f1b9d60d0ebd46f79f48e6833deefeaa835fdee12b4078241635ee14b6a0f07a"
+      },
+      "name": "lean4export",
+      "revision": "5a53b634f6a3e21e55b4852337c4fcf0781ad1aa",
+      "url": "https://github.com/leanprover/lean4export.git"
+    },
+    {
+      "binary": ".lake/build/bin/comparator",
+      "binary_binding": {
+        "bytes": 124882704,
+        "sha256": "0b137ddd60ebae23c72ec4eb67b2bd850c12ecc47c9b1d68c244ae16e2029c9d"
+      },
+      "build": [
+        "lake",
+        "build",
+        "comparator"
+      ],
+      "dependencies": [
+        {
+          "name": "lean4export",
+          "revision": "048394e1afeeb52b0fa27bcf3f1ade2ff0f0ab6d"
+        },
+        {
+          "name": "Lean4Checker",
+          "revision": "b7398199245524275543dec6113229c9bb4902e5"
+        }
+      ],
+      "dependency_lock": {
+        "bytes": 793,
+        "sha256": "5be3c740510626e32819b5b1cbb157facfa5a66031bf21e43a185454818fb04a"
+      },
+      "name": "comparator",
+      "revision": "2a00b30df5e9173e70c4e4ec669fdf03da3163b9",
+      "url": "https://github.com/leanprover/comparator.git"
+    },
+    {
+      "binary": "target/release/nanoda_bin",
+      "binary_binding": {
+        "bytes": 1226496,
+        "sha256": "0636fe4db70f6034b2328cca21caf9318d81f261f9fee0fcd0e33e5103991fed"
+      },
+      "build": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "-j",
+        "2"
+      ],
+      "dependencies": [],
+      "dependency_lock": {
+        "bytes": 6444,
+        "sha256": "b007b2dd1d04fc1cffbd494e0f409ed589d926b3e455a0ad2e605414da028248"
+      },
+      "name": "nanoda",
+      "revision": "f67473ba5f9397266f89c7852082c9c914b5d219",
+      "url": "https://github.com/ammkrn/nanoda_lib.git"
+    }
+  ]
+}

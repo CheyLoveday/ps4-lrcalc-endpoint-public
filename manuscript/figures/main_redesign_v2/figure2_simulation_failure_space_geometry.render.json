@@ -1,0 +1,122 @@
+{
+  "analysis_run": "simulation",
+  "axis_label_locks": {},
+  "axis_labels_checked": true,
+  "caption_file": "manuscript/figure_captions.md",
+  "caption_title": "Finite-sample conditions where cutoff shifts change PS4 evidence strength.",
+  "counting_unit": "simulation cell",
+  "data_source_hashes": {
+    "runs/stage9-exact-threshold-atlas/audit/summary.json": "5bff79bfa2f3c27a460396a0720b125b1fab0ffc78fd25f4eb23f93d6c52a388",
+    "runs/stage9-exact-threshold-atlas/exact/full_exact.csv": "2c4fde9bbefc528b1de33cbb0106daeb6b4deec3b81856b7d51cfa42f196ec74"
+  },
+  "data_sources": [
+    "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+    "runs/stage9-exact-threshold-atlas/audit/summary.json"
+  ],
+  "display_constraints": {},
+  "figure": "Figure 2",
+  "forbidden_encodings_used": false,
+  "generated_artifacts": [],
+  "internal_title": false,
+  "lr_axis_labels": [],
+  "message": "Threshold-level disagreement concentrates in structured simulation regimes.",
+  "outputs": {
+    "png": {
+      "bytes": 458089,
+      "height_px": 2035,
+      "path": "manuscript/figures/main_redesign_v2/figure2_simulation_failure_space_geometry.png",
+      "sha256": "93f373386c8103a6cddd8f52d9dba4448c554450ad8c1517ea71592172b53d87",
+      "width_px": 1987
+    },
+    "svg": {
+      "bytes": 162444,
+      "path": "manuscript/figures/main_redesign_v2/figure2_simulation_failure_space_geometry.svg",
+      "sha256": "0198d3c6da5aa1c5acd47cbd5d7c51f1b3ff91ea46401ad94507630b7cb0af06"
+    }
+  },
+  "panels": [
+    {
+      "background_definition": "remaining eligible source rows or reference geometry for the panel",
+      "caption_sentence": "The target-boundary heatmap maps where an implemented cutoff shift crosses evidence thresholds.",
+      "claim": "Target-boundary upward disagreement is concentrated in sparse-carrier and moderate/high target-OR cells.",
+      "data_source": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+      "encoding_variable": "pr_tier_plug_gt_fixed under alt_fixed",
+      "foreground_definition": "maximum balanced target-boundary exact cell",
+      "highlighted_subset": "maximum balanced target-boundary exact cell",
+      "panel": "A",
+      "plot_type": "heatmap",
+      "x": "x",
+      "x_variable": "x",
+      "y": "n",
+      "y_variable": "n"
+    },
+    {
+      "background_definition": "remaining eligible source rows or reference geometry for the panel",
+      "caption_sentence": "The neutral-boundary heatmap separates the near-neutral regime from target-boundary behavior.",
+      "claim": "Neutral-boundary upward disagreement is concentrated in a different carrier-count regime.",
+      "data_source": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+      "encoding_variable": "pr_tier_plug_gt_fixed under null_pi",
+      "foreground_definition": "maximum balanced neutral-boundary exact cell",
+      "highlighted_subset": "maximum balanced neutral-boundary exact cell",
+      "panel": "B",
+      "plot_type": "heatmap",
+      "x": "x",
+      "x_variable": "x",
+      "y": "n",
+      "y_variable": "n"
+    },
+    {
+      "background_definition": "remaining eligible source rows or reference geometry for the panel",
+      "caption_sentence": "The imbalanced design panel checks that the structure is not a single-grid artifact.",
+      "claim": "Design imbalance changes the finite-sample disagreement geometry.",
+      "data_source": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+      "encoding_variable": "pr_tier_plug_gt_fixed under alt_fixed",
+      "foreground_definition": "1:4 imbalanced-grid target-boundary exact cells",
+      "highlighted_subset": "1:4 imbalanced-grid target-boundary exact cells",
+      "panel": "C",
+      "plot_type": "heatmap",
+      "x": "x",
+      "x_variable": "x",
+      "y": "n",
+      "y_variable": "n"
+    },
+    {
+      "background_definition": "remaining eligible source rows or reference geometry for the panel",
+      "caption_sentence": "A filtered overlay shows the geometry of the highest-probability cells without reproducing the full table.",
+      "claim": "Top-ranked target-boundary and neutral-boundary cells occupy distinct regions of x and n.",
+      "data_source": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+      "encoding_variable": "regime and disagreement probability",
+      "foreground_definition": "top 350 nonzero cells per regime",
+      "highlighted_subset": "top 350 nonzero cells per regime",
+      "panel": "D",
+      "plot_type": "heatmap",
+      "x": "x",
+      "x_variable": "x",
+      "y": "n",
+      "y_variable": "n"
+    }
+  ],
+  "plot_types": [
+    "heatmap",
+    "contour",
+    "scatter"
+  ],
+  "primary_outcome": "tier disagreement probability",
+  "schema_id": "main_figure_render_metadata_v1",
+  "style_guide": "manuscript/figure_style_guide.md",
+  "table_duplication_ban_checked": true,
+  "threshold_convention_id": "tavtigian_ep_base_2p08_exact_powers_v1",
+  "threshold_cutpoints": [],
+  "visibility_standards": {
+    "background_alpha_max": 0.15,
+    "foreground_visible_at_50_percent": "manual_review_required",
+    "grayscale_colorblind_check": "manual_review_required",
+    "open_marker_linewidth_min_pt": 1.3,
+    "publication_typography": {
+      "minimum_font_at_5_833_inches_pt": 7.397664821338703,
+      "minimum_font_at_6_5_inches_pt": 8.243583291394062,
+      "minimum_native_font_pt": 8.4,
+      "saved_width_inches": 6.623333333333333
+    }
+  }
+}

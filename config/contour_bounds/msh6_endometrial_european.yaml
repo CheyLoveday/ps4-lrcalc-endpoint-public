@@ -1,0 +1,17 @@
+MSH6_endometrial_European:
+  gene: MSH6
+  vcep_family: InSiGHTMMR
+  disease_family: endometrial
+  ancestry: European
+  n1: 2865
+  n2: 143431
+  anchor_OR: 26.9558
+  anchor_phenotype: "Malignant neoplasm of corpus uteri"
+  collapsing_model: ptv
+  x_targets:
+    - 0.5
+    - 1.0
+    - 2.0
+  a_max: 650
+  b_max: 1435
+  bounds_rationale: "a_max=650 is 3x the maximum observed case-carrier count across MSH6 European related-phenotype scoreable gene-burden rows (max observed = 203 at the Union#D25 uterine leiomyoma stratum) rounded up to the nearest 50, well within n1=2865; b_max=1435 is ceil(1% of the 143431 European controls at the InSiGHTMMR ptv Union#C54 anchor phenotype), matching the rare-pathogenic control carrier-rate ceiling for MSH6."

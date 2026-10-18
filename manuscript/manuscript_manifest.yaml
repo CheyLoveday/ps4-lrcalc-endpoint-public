@@ -1,0 +1,251 @@
+schema_id: manuscript_manifest_v1
+title: >-
+  Observed-count-dependent cutoffs in PS4-LRCalc can misassign ACMG/AMP PS4
+  evidence strength
+
+sources:
+  main_manuscript: manuscript/main_manuscript.md
+  supplement: manuscript/supplementary/supplementary_material.md
+  references: manuscript/references.bib
+  figure_captions: manuscript/figure_captions.md
+  controlled_vocabulary_policy: manuscript/controlled_vocabulary_policy.yaml
+  manuscript_versions: manuscript/manuscript_versions.yaml
+  figure_package_manifest: manuscript/figures/figure_package_manifest.json
+  triple_check_report: runs/stage9-manuscript-checks/audit/triple_check_report.md
+  quantities: runs/contract-check/quantities/quantities.json
+  stage8_publication_status: runs/stage8-panel32/audit/publication_status.json
+  endpoint_decomposition: runs/stage8-panel32/audit/endpoint_decomposition.json
+  beta_tail_check: artifacts/source/manuscript_public_v1/numerical_stability_summary.json
+  exact_threshold_atlas: runs/stage9-exact-threshold-atlas/exact/full_exact.csv
+
+supplement_methods:
+  - id: supplementary_method_1
+    display_number: 1
+    title: Complete notation and integrated-likelihood score
+  - id: supplementary_method_2
+    display_number: 2
+    title: Fixed-cutoff derivation
+  - id: supplementary_method_3
+    display_number: 3
+    title: Mixed-table validation argument
+  - id: supplementary_method_4
+    display_number: 4
+    title: Simulation and finite-sample sensitivity-map detail
+  - id: supplementary_method_5
+    display_number: 5
+    title: Empirical full-panel sensitivity analysis
+  - id: supplementary_method_6
+    display_number: 6
+    title: Controlled-target validation and cutoff-effect decomposition
+  - id: supplementary_method_7
+    display_number: 7
+    title: Numerical stability and OR-bound validation
+  - id: supplementary_method_8
+    display_number: 8
+    title: Formal validation scope
+  - id: supplementary_method_9
+    display_number: 9
+    title: Clinical PS4 evidence-cutoff grid selection rules
+
+supplement_sections:
+  - id: supplementary_validation_scope
+    title: Supplementary Validation Scope
+
+figures:
+  - id: main_figure_1
+    display_number: 1
+    placement: main
+    title: Observed-count-dependent shift in PS4 evidence cutoffs
+    copy_source_file: manuscript/figures/main_redesign_v2/figure1_endpoint_identity_displacement.png
+    output_file: manuscript/figures/main/figure1_endpoint_identity_displacement.png
+    result_ids:
+      - endpoint_leak_identity
+      - endpoint_leak_directionality
+      - fixed_margin_endpoint
+  - id: main_figure_2
+    display_number: 2
+    placement: main
+    title: Finite-sample conditions where cutoff shifts change PS4 evidence strength
+    copy_source_file: manuscript/figures/main_redesign_v2/figure2_simulation_failure_space_geometry.png
+    output_file: manuscript/figures/main/figure2_simulation_failure_space_geometry.png
+    result_ids:
+      - alt_tier_upgrade_max
+      - null_side_upgrade_max
+  - id: main_figure_3
+    display_number: 3
+    placement: main
+    title: PS4 evidence disagreement by target OR placement and Tavtigian cutpoint proximity
+    copy_source_file: manuscript/figures/main_redesign_v2/figure3_empirical_vulnerability_landscape.png
+    output_file: manuscript/figures/main/figure3_empirical_vulnerability_landscape.png
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: main_figure_4
+    display_number: 4
+    placement: main
+    title: Lower-OR-comparator versus pathogenic-enrichment cutoff drivers of PS4 evidence disagreement
+    copy_source_file: manuscript/figures/main_redesign_v2/figure4_endpoint_decomposition_phase_plane.png
+    output_file: manuscript/figures/main/figure4_endpoint_decomposition_phase_plane.png
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: main_figure_5
+    display_number: 5
+    placement: main
+    title: Clinical PS4 evidence-cutoff shift grid on a shared LR scale
+    copy_source_file: manuscript/figures/main_redesign_v2/figure5_lr_axis_clinical_endpoint_grid.png
+    output_file: manuscript/figures/main/figure5_lr_axis_clinical_endpoint_grid.png
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: supplementary_figure_1
+    display_number: 1
+    placement: supplement
+    title: Mixed-table validation argument
+    source_figures:
+      - figure01_clare_check
+    output_file: manuscript/figures/supplement/supplementary_figure_s1_mixed_table_validation.png
+    result_ids:
+      - mixed_table_self_confirmation
+  - id: supplementary_figure_2
+    display_number: 2
+    placement: supplement
+    title: Exact median likelihood-ratio geometry
+    copy_source_file: manuscript/figures/supplement_exact_v1/supplementary_figure_s2_exact_lr_geometry.png
+    copy_source_vector_file: manuscript/figures/supplement_exact_v1/supplementary_figure_s2_exact_lr_geometry.pdf
+    output_file: manuscript/figures/supplement/supplementary_figure_s2_median_lr_geometry.png
+    vector_output_file: manuscript/figures/supplement/supplementary_figure_s2_median_lr_geometry.pdf
+    result_ids:
+      - lr_geometry_max_inflation
+  - id: supplementary_figure_3
+    display_number: 3
+    placement: supplement
+    title: Exact support-level exemplars
+    copy_source_file: manuscript/figures/supplement_exact_v1/supplementary_figure_s3_exact_support_exemplars.png
+    copy_source_vector_file: manuscript/figures/supplement_exact_v1/supplementary_figure_s3_exact_support_exemplars.pdf
+    output_file: manuscript/figures/supplement/supplementary_figure_s3_replicate_exemplars.png
+    vector_output_file: manuscript/figures/supplement/supplementary_figure_s3_replicate_exemplars.pdf
+    result_ids:
+      - replicate_lr_divergence
+  - id: supplementary_figure_4
+    display_number: 4
+    placement: supplement
+    title: Exact truth-regime tier-change contrast
+    copy_source_file: manuscript/figures/supplement_exact_v1/supplementary_figure_s4_exact_truth_contrast.png
+    copy_source_vector_file: manuscript/figures/supplement_exact_v1/supplementary_figure_s4_exact_truth_contrast.pdf
+    output_file: manuscript/figures/supplement/supplementary_figure_s4_net_distortion.png
+    vector_output_file: manuscript/figures/supplement/supplementary_figure_s4_net_distortion.pdf
+    result_ids:
+      - net_distortion_summary
+  - id: supplementary_figure_5
+    display_number: 5
+    placement: supplement
+    title: Cutoff identity residual validation
+    source_figures:
+      - figureS01_leak_residual_validation
+    output_file: manuscript/figures/supplement/supplementary_figure_s5_leak_identity_residual.png
+    result_ids:
+      - leak_residual_validation
+
+tables:
+  - id: main_table_1
+    display_number: 1
+    placement: main
+    title: Intended versus implemented PS4 evidence models
+    source: manuscript/main_manuscript.md
+    result_ids:
+      - correct_neutral_endpoint
+      - endpoint_leak_identity
+      - fixed_margin_endpoint
+  - id: main_table_2
+    display_number: 2
+    placement: main
+    title: PS4 evidence-strength disagreement by target OR selection rule
+    generated_from: stage8_publication_status
+    output_markdown: runs/stage9-manuscript-checks/tables/target_rule_sensitivity.md
+    output_json: runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: main_table_3
+    display_number: 3
+    placement: main
+    title: Lower-OR-comparator versus pathogenic-enrichment cutoff drivers of disagreement
+    generated_from: endpoint_decomposition
+    output_markdown: runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.md
+    output_json: runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: supplementary_table_1
+    display_number: 1
+    placement: supplement
+    title: Exact signed-tier fixed-target-generated top cells
+    generated_from: exact_threshold_atlas
+    output_markdown: runs/stage9-manuscript-checks/tables/exact_target_top_cells.md
+    output_json: runs/stage9-manuscript-checks/tables/exact_target_top_cells.json
+    result_ids:
+      - alt_tier_upgrade_max
+  - id: supplementary_table_2
+    display_number: 2
+    placement: supplement
+    title: Exact signed-tier neutral-generated top cells
+    generated_from: exact_threshold_atlas
+    output_markdown: runs/stage9-manuscript-checks/tables/exact_neutral_top_cells.md
+    output_json: runs/stage9-manuscript-checks/tables/exact_neutral_top_cells.json
+    result_ids:
+      - null_side_upgrade_max
+  - id: supplementary_table_3
+    display_number: 3
+    placement: supplement
+    title: Worst-regime ranked cells
+    generated_from: exact_threshold_atlas
+    output_markdown: runs/stage9-manuscript-checks/tables/exact_ranked_cells.md
+    output_json: runs/stage9-manuscript-checks/tables/exact_ranked_cells.json
+    result_ids:
+      - worst_regime_ranked_cells
+  - id: supplementary_table_4
+    display_number: 4
+    placement: supplement
+    title: Full target-rule sensitivity matrix
+    generated_from: stage8_publication_status
+    output_markdown: runs/stage9-manuscript-checks/tables/target_rule_sensitivity.md
+    output_json: runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: supplementary_table_5
+    display_number: 5
+    placement: supplement
+    title: Full endpoint-component decomposition
+    generated_from: endpoint_decomposition
+    output_markdown: runs/stage9-manuscript-checks/tables/full_endpoint_component_decomposition.md
+    output_json: runs/stage9-manuscript-checks/tables/full_endpoint_component_decomposition.json
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: supplementary_table_6
+    display_number: 6
+    placement: supplement
+    title: Numerical stability validation summary
+    generated_from: beta_tail_check
+    output_markdown: runs/stage9-manuscript-checks/tables/numerical_stability_validation.md
+    output_json: runs/stage9-manuscript-checks/tables/numerical_stability_validation.json
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: supplementary_table_7
+    display_number: 7
+    placement: supplement
+    title: Formal theorem crosswalk
+    source: runs/contract-check/inputs/formal/theorem_crosswalk.md
+    result_ids:
+      - validation_stack_crosswalk
+  - id: supplementary_table_8
+    display_number: 8
+    placement: supplement
+    title: Clinical-regime overlap details
+    source_quantity: stage6_stage8_clinical_overlay
+    result_ids:
+      - stage6_stage8_clinical_overlay
+  - id: supplementary_table_9
+    display_number: 9
+    placement: supplement
+    title: Clinical PS4 evidence-cutoff shift grid rows
+    generated_from: clinical_endpoint_grid
+    output_markdown: runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.md
+    output_json: runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.json
+    result_ids:
+      - stage6_stage8_clinical_overlay

@@ -1,0 +1,195 @@
+{
+  "baseline_commit": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+  "original_plan_sha256": "500c921ad31b914e1e4efd5378908d4082b34f66b779fe6bfb2e045c90f3cc94",
+  "private_protected_artifact_count": 35,
+  "protected_artifacts": [
+    {
+      "bytes": 4607,
+      "path": "artifacts/source/clinical_analysis_v1/freeze_manifest.json",
+      "role": "frozen_results_and_table_inputs",
+      "sha256": "b9f6c6d8c12d5e2290de454d0d56286e68b1dd8359db0e014bbaec944263e410"
+    },
+    {
+      "bytes": 991,
+      "path": "artifacts/source/manuscript_public_v1/numerical_stability_summary.json",
+      "role": "frozen_results_and_table_inputs",
+      "sha256": "d645196915dd9968ec8fec4c80b6066ecc7e2875f68f777d5a98fe31a2a5f559"
+    },
+    {
+      "bytes": 2866,
+      "path": "artifacts/source/sweep_integrity.json",
+      "role": "frozen_results_and_table_inputs",
+      "sha256": "ec35673362990a66d6b3b209f678bda253d775d0657275c55802222179916274"
+    },
+    {
+      "bytes": 3121,
+      "path": "formal/lean/lake-manifest.json",
+      "role": "formal_environment",
+      "sha256": "59c4606b368f3d9bde269b6d49fed5c53957b204639315c8543a5f2904bee579"
+    },
+    {
+      "bytes": 359,
+      "path": "formal/lean/lakefile.toml",
+      "role": "formal_environment",
+      "sha256": "b27efa415f2dbf1975854daac1c2592454b5b7d7b6521c9c3b8ef69ee11172ac"
+    },
+    {
+      "bytes": 25,
+      "path": "formal/lean/lean-toolchain",
+      "role": "formal_environment",
+      "sha256": "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"
+    },
+    {
+      "bytes": 21492,
+      "path": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "role": "review_and_historical_appendix",
+      "sha256": "f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d"
+    },
+    {
+      "bytes": 10477,
+      "path": "manuscript/figures/figure_package_manifest.json",
+      "role": "submission_figures",
+      "sha256": "75df2f1778faae72bf2e3d97521808115e9707bfc0f6b1251fcb358d4bfcecac"
+    },
+    {
+      "bytes": 553453,
+      "path": "manuscript/figures/main/figure1_endpoint_identity_displacement.png",
+      "role": "submission_figures",
+      "sha256": "f52385e0ce6efe6f511c249b37bb63811d3fda86af3eb5cb16268530dc869263"
+    },
+    {
+      "bytes": 458089,
+      "path": "manuscript/figures/main/figure2_simulation_failure_space_geometry.png",
+      "role": "submission_figures",
+      "sha256": "93f373386c8103a6cddd8f52d9dba4448c554450ad8c1517ea71592172b53d87"
+    },
+    {
+      "bytes": 999940,
+      "path": "manuscript/figures/main/figure3_empirical_vulnerability_landscape.png",
+      "role": "submission_figures",
+      "sha256": "75b1b2d3f1f400e910ff2911118c4a2d4a1707468ac8912ea50803846bd0dc34"
+    },
+    {
+      "bytes": 495216,
+      "path": "manuscript/figures/main/figure4_endpoint_decomposition_phase_plane.png",
+      "role": "submission_figures",
+      "sha256": "c21b8fad10a819f8e9d5e1cc55329a7dd298bd73f28834f91de7c828b02eb03b"
+    },
+    {
+      "bytes": 455200,
+      "path": "manuscript/figures/main/figure5_lr_axis_clinical_endpoint_grid.png",
+      "role": "submission_figures",
+      "sha256": "4de0b59bebef4841b6b0665e279f6ee541ca5f5d564bf6f22a35f393e5a37bc5"
+    },
+    {
+      "bytes": 114845,
+      "path": "manuscript/figures/supplement/supplementary_figure_s1_mixed_table_validation.png",
+      "role": "submission_figures",
+      "sha256": "e5fb6befef004821fd035c0b34d248ad482eab8627bbe724ee704b5341a224c1"
+    },
+    {
+      "bytes": 36112,
+      "path": "manuscript/figures/supplement/supplementary_figure_s2_median_lr_geometry.pdf",
+      "role": "submission_figures",
+      "sha256": "12cf547f0ca5e83696b2caf2c2e7b66b71dd2aff14cb64b618e5f22237753372"
+    },
+    {
+      "bytes": 481062,
+      "path": "manuscript/figures/supplement/supplementary_figure_s2_median_lr_geometry.png",
+      "role": "submission_figures",
+      "sha256": "0c877cccff3151a83d66388933f1a2decb64d59c6f08db796530e8bccf923b1e"
+    },
+    {
+      "bytes": 61222,
+      "path": "manuscript/figures/supplement/supplementary_figure_s3_replicate_exemplars.pdf",
+      "role": "submission_figures",
+      "sha256": "3a615909dcb366f6a5f65c5574b858b67010ab09f4070938b56eb35fc395148b"
+    },
+    {
+      "bytes": 832668,
+      "path": "manuscript/figures/supplement/supplementary_figure_s3_replicate_exemplars.png",
+      "role": "submission_figures",
+      "sha256": "0fa5984b7faf35a71f4f715ad1df168b9e3c1d5f08394e1a9b396763f1cde94c"
+    },
+    {
+      "bytes": 26405,
+      "path": "manuscript/figures/supplement/supplementary_figure_s4_net_distortion.pdf",
+      "role": "submission_figures",
+      "sha256": "cec78c9e18d856ab2d8b2d4168273fa9005f5d538aef02d51c4eec5e80778720"
+    },
+    {
+      "bytes": 406956,
+      "path": "manuscript/figures/supplement/supplementary_figure_s4_net_distortion.png",
+      "role": "submission_figures",
+      "sha256": "85e6e54c393ba2badea9cf2177ee4eab0f84cdce20de65945c0e736612b44a96"
+    },
+    {
+      "bytes": 45450,
+      "path": "manuscript/figures/supplement/supplementary_figure_s5_leak_identity_residual.png",
+      "role": "submission_figures",
+      "sha256": "25d674abe922b4fb833e3fd0bcb335ba4b6d6a94058cc72f1ad0bb3e7806e50b"
+    },
+    {
+      "bytes": 10957,
+      "path": "manuscript/manuscript_manifest.yaml",
+      "role": "frozen_results_and_table_inputs",
+      "sha256": "0285301150fe7cf35049079259a2173e50e0ade9bc9773fb036a0e13b8b3da2c"
+    },
+    {
+      "bytes": 2865852,
+      "path": "manuscript/versions/medrxiv/final/main_manuscript.docx",
+      "role": "paper_documents",
+      "sha256": "a32f2055127ad9786f7a31f36e95a8e614375363eb9d3ff66b1b482c94306e46"
+    },
+    {
+      "bytes": 2155552,
+      "path": "manuscript/versions/medrxiv/final/main_manuscript.pdf",
+      "role": "paper_documents",
+      "sha256": "7ad0de08b19399bde2d8983244d76b06ee27008f27b1b3084a3092f29d71b3cd"
+    },
+    {
+      "bytes": 1519455,
+      "path": "manuscript/versions/medrxiv/final/supplementary_material.docx",
+      "role": "paper_documents",
+      "sha256": "9d416468808765d5518deb35d7906284bd2c87362529e134682f569660987afd"
+    },
+    {
+      "bytes": 2098992,
+      "path": "manuscript/versions/medrxiv/final/supplementary_material.pdf",
+      "role": "paper_documents",
+      "sha256": "d61fd3c9d5ee4c2cf3019c2bee0cdea88f8a2653da51809442fd53ea7b4a9464"
+    },
+    {
+      "bytes": 58548,
+      "path": "runs/stage8-panel32/audit/endpoint_decomposition.json",
+      "role": "frozen_results_and_table_inputs",
+      "sha256": "73154cb83325e3571567327412c1ac9ea0752fb3cd4b227698a86bc458a5c67e"
+    },
+    {
+      "bytes": 25649,
+      "path": "runs/stage8-panel32/audit/publication_status.json",
+      "role": "frozen_results_and_table_inputs",
+      "sha256": "baa513284f9a1585d0ec61e22cb112e3d0cfd312cd0e0ffd83642c5c11e29fac"
+    },
+    {
+      "bytes": 1209638,
+      "path": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+      "role": "frozen_results_and_table_inputs",
+      "sha256": "2c4fde9bbefc528b1de33cbb0106daeb6b4deec3b81856b7d51cfa42f196ec74"
+    }
+  ],
+  "provenance": "Private preservation assessment; only redistributed protected files are listed here.",
+  "specifications": [
+    {
+      "bytes": 1269,
+      "path": "formal/spec/root_candidate_error.lean.txt",
+      "sha256": "b5823555ef1f0afa2818744110a02277e944dbbf3ebec268fb5afa4d54ce61c2"
+    },
+    {
+      "bytes": 1974,
+      "path": "formal/spec/beta_binomial.lean.txt",
+      "sha256": "0304fd82c48eca6d71449839cac62f3d8d68c9197c5201069fd65a389a876311"
+    }
+  ],
+  "status": "PASS"
+}

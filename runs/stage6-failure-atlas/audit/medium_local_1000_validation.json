@@ -1,0 +1,16 @@
+{
+  "compare_csv": {
+    "path": "runs/stage6-failure-atlas/exact/medium_exact_local_1000.csv",
+    "sha256": "60cd3565ab9f1d9b6be9b8b22a4813a3f79a0b9b9768b7132e7fcbe4ee3194be"
+  },
+  "exact_csv": {
+    "path": "runs/stage6-failure-atlas/exact/medium_exact_local_1000.csv",
+    "rows": 1000,
+    "sha256": "60cd3565ab9f1d9b6be9b8b22a4813a3f79a0b9b9768b7132e7fcbe4ee3194be"
+  },
+  "hard_failures": [],
+  "mc_csv": null,
+  "mc_parity": null,
+  "schema_id": "failure_atlas_validation_v1",
+  "status": "PASS"
+}

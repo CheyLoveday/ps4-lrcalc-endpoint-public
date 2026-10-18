@@ -1,0 +1,46 @@
+# Stage 8 scoring policies
+# Locked 2026-04-29
+
+manuscript_reported:
+  - id: P_MLE
+    role: target_rule_sensitivity
+    target_source: row_mle
+  - id: P_MLE_CI_upper
+    role: sensitivity_S2_policy
+    target_source: row_mle_cp_upper
+  - id: P_anchor_chained
+    role: dataset_derived_anchor_sensitivity
+    target_source: anchor_chained
+
+transparency_only:
+  - id: P_MLE_CI_lower
+    target_source: row_mle_cp_lower
+  - id: P_MLE_x0.5
+    target_source: row_mle_multiplied
+    multiplier: 0.5
+  - id: P_MLE_x2
+    target_source: row_mle_multiplied
+    multiplier: 2.0
+  - id: P_anchor_clinvar_only
+    target_source: anchor_priority_only
+    priority: clinvar
+  - id: P_anchor_canonical_only
+    target_source: anchor_priority_only
+    priority: canonical
+  - id: P_anchor_gene_pooled
+    target_source: anchor_priority_only
+    priority: gene_pooled
+
+# Quality-gate parameters (locked 2026-04-29)
+gates:
+  K_carrier: 3
+  W_max: 4.0
+  ep_clip_cap: 8.0
+  disagreement_threshold: 1.0
+
+outcome_contract:
+  primary: mask_tier_flip
+  primary_label: Tavtigian evidence-tier change
+  secondary: mask_clipped_disagree
+  secondary_label: clipped evidence-point displacement of at least one
+  threshold_convention_id: tavtigian_ep_base_2p08_exact_powers_v1

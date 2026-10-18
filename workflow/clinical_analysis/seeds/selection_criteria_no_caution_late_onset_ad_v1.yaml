@@ -1,0 +1,81 @@
+criteria_id: no_caution_late_onset_reproduction_neutral_ad_v1
+status: planning
+created: 2026-04-23
+
+upstream_frame:
+  source: ACMG_SF_v3.2
+  source_gene_list: acmg_sf_v32_official_gene_list_seed.csv
+  source_urls:
+    - https://pubmed.ncbi.nlm.nih.gov/37347242/
+    - https://www.ncbi.nlm.nih.gov/clinvar/docs/acmg/
+    - https://doi.org/10.1016/j.gim.2023.100866
+
+primary_inclusion:
+  official_acmg_sf_v32_gene: true
+  is_autosomal_dominant: true
+  adult_or_late_onset: true
+  reproduction_neutral_enough_for_ukb: true
+  ukb_adult_population_cohort_fit: good
+  caution_flag: false
+  trigger_only_susceptibility: false
+  phenotype_anchor_expected_in_azphewas: true
+
+uncertainty_policy:
+  any_uncertain_primary_criterion: CAUTION_AD
+  caution_enters_headline_denominator: false
+  rationale: The primary set prioritizes the tightest defensible ACMG-focused adult AD subset over comprehensive coverage.
+
+primary_exclusion:
+  non_ad:
+    reason: Not in the autosomal-dominant analytic frame.
+  caution:
+    reason: Excluded from headline set; may enter audit or sensitivity only.
+  early_or_de_novo:
+    reason: Early-onset, severe, de novo, developmental, or pediatric phenotype may distort UKB ascertainment.
+  reproduction_or_survival_bias:
+    reason: Pathogenic variants may substantially affect survival to or reproduction before UKB ascertainment age.
+  trigger_only:
+    reason: Susceptibility is primarily trigger-dependent rather than a spontaneous adult population phenotype.
+  weak_az_anchor_expectation:
+    reason: Expected clinical phenotype is not coherently represented in AZ PheWAS.
+
+caution_triggers:
+  surveillance_or_prophylactic_intervention: UKB prevalence and phenotype capture may be distorted.
+  early_onset_not_hard_excluded: Adult cohort survival or ascertainment may be biased.
+  high_de_novo_fraction: Inherited adult population carriage may not represent disease mechanism cleanly.
+  broad_syndromic_architecture: No single AZ PheWAS phenotype is likely to be coherent enough for a headline anchor.
+  phenotype_heterogeneity: Anchor selection may become arbitrary or unstable.
+  weak_or_ambiguous_az_anchor: Target OR would float free of the declared clinical frame.
+  sex_limited_or_sex_skewed_denominator: UKB case/control structure may require special handling before headline use.
+
+decision_classes:
+  PRIMARY_LATE_ONSET_AD:
+    headline_denominator: true
+    description: Conservative adult AD ACMG-focused row with no caution flag.
+  CAUTION_AD:
+    headline_denominator: false
+    description: AD row retained for accounting but excluded from headline rates.
+  EXCLUDE_EARLY_REPRO_AD:
+    headline_denominator: false
+    description: AD row excluded for early-onset, de novo, survival, or reproductive-selection concerns.
+  EXCLUDE_TRIGGER_ONLY_AD:
+    headline_denominator: false
+    description: AD row excluded because the phenotype is mainly trigger-dependent.
+  EXCLUDE_NON_AD:
+    headline_denominator: false
+    description: Official ACMG SF v3.2 gene outside the AD frame.
+  COMPARISON_ONLY:
+    headline_denominator: false
+    description: Available from old project scope but not part of the declared primary panel.
+
+required_accounting:
+  - total_official_genes
+  - total_official_gene_phenotype_rows
+  - non_ad_excluded_genes
+  - ad_reviewed_genes
+  - primary_no_caution_ad_genes
+  - primary_no_caution_ad_rows
+  - caution_ad_genes
+  - excluded_early_repro_ad_genes
+  - excluded_trigger_only_ad_genes
+  - excluded_other_ad_genes

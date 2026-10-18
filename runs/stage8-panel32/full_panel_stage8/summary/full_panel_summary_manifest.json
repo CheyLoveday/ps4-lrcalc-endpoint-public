@@ -1,0 +1,25 @@
+{
+  "burden_wide": "runs/stage8-panel32/full_panel_stage8/scored_burden_wide.csv",
+  "counting_unit": "unique_clinical_comparison",
+  "default_policy": "P_MLE",
+  "default_predicate": "mask_clipped_disagree_MLE",
+  "domain_rollup_csv": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_domain_rollup.csv",
+  "headline_filters": [
+    "filter_dyad_permissive",
+    "filter_observed",
+    "mask_meaningful_lr",
+    "filter_target_gt1_MLE"
+  ],
+  "n_domain_rollup_rows": 10,
+  "n_summary_rows": 403,
+  "review_csv": "runs/stage8-panel32/phenotype_audit/clinical_dyad_decision_review.csv",
+  "schema_id": "stage8_full_panel_summary_v1",
+  "summary_csv": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_table.csv",
+  "usable_review_class_counts": {
+    "burden_anchor_only": 7,
+    "ready_burden_and_variant": 42
+  },
+  "usable_review_dyads": 49,
+  "usable_review_genes": 28,
+  "variant_wide": "runs/stage8-panel32/full_panel_stage8/scored_variant_wide.csv"
+}

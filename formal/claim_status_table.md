@@ -1,0 +1,81 @@
+# Formal assurance status — F4 registry
+
+Generated from the active `f4_registry` in `formal/claims.yaml`.
+
+51 theorems and 20 named definitions; no hand-maintained checker totals.
+
+| Stable claim | Declaration | Role |
+| --- | --- | --- |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.p_plug_xR` | definition |
+| PS4LR-ANCHOR-001 | `CarfProofs.Projects.PS4LR.p_plug_xR_cast` | field_adapter |
+| PS4LR-ANCHOR-001 | `CarfProofs.Projects.PS4LR.anchor_recovery` | supporting_lemma |
+| PS4LR-ANCHOR-001 | `CarfProofs.Projects.PS4LR.anchor_uniqueness` | supporting_lemma |
+| PS4LR-ANCHOR-001 | `CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity` | supporting_lemma |
+| PS4LR-ANCHOR-001 | `CarfProofs.Projects.PS4LR.displacement_from_anchor` | scientific_corollary |
+| PS4LR-ANCHOR-001 | `CarfProofs.Projects.PS4LR.anchor_iff` | principal |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaKernel` | definition |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.incompleteBeta` | definition |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.regularizedIncompleteBeta` | definition |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaBinomialSize` | definition |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaBinomialUpperTail` | definition |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaBinomialLowerTail` | definition |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaTailPolynomial` | definition |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaBernstein_derivative` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.beta_sum_difference` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaTailPolynomial_eval` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaTailPolynomial_zero` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaTailPolynomial_one` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaDerivativeScale` | definition |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaDerivativeScale_pos` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaTail_hasDerivAt` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaTail_integral` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaTail_one` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.incompleteBeta_one_pos` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail` | principal |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.betaBinomial_tails_sum` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail` | supporting_lemma |
+| PS4LR-TAIL-001 | `CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails` | supporting_lemma |
+| PS4LR-ROOT-ERROR-001 | `CarfProofs.Projects.PS4LR.candidateErrorBound` | definition |
+| PS4LR-ROOT-ERROR-001 | `CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint` | supporting_lemma |
+| PS4LR-ROOT-ERROR-001 | `CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound` | principal |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.π` | definition |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.p_plug` | definition |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.p_plug_x` | definition |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.OR` | definition |
+| PS4LR-MONOTONICITY-001 | `CarfProofs.Projects.PS4LR.p_plug_x_difference_identity` | supporting_lemma |
+| PS4LR-MONOTONICITY-001 | `CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone` | principal |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.binomialMass` | definition |
+| PS4LR-PROBABILITY-001 | `CarfProofs.Projects.PS4LR.binomialMass_nonneg` | supporting_lemma |
+| PS4LR-PROBABILITY-001 | `CarfProofs.Projects.PS4LR.binomialMass_sum` | principal |
+| PS4LR-QUADRATIC-001 | `CarfProofs.Projects.PS4LR.fixed_boundary_quadratic` | principal |
+| PS4LR-QUADRATIC-001 | `CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi` | scientific_corollary |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.ORR` | definition |
+| PS4LR-CELLS-001 | `CarfProofs.Projects.PS4LR.OR_cast` | field_adapter |
+| PS4LR-CELLS-001 | `CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real` | supporting_lemma |
+| PS4LR-CELLS-001 | `CarfProofs.Projects.PS4LR.Q_eq_cell_form` | supporting_lemma |
+| PS4LR-CELLS-001 | `CarfProofs.Projects.PS4LR.root_cells_pos` | scientific_corollary |
+| PS4LR-CELLS-001 | `CarfProofs.Projects.PS4LR.root_expected_table_or` | principal |
+| PS4LR-MIXED-001 | `CarfProofs.Projects.PS4LR.mixed_table_or_eq_x` | principal |
+| PS4LR-DISPLACEMENT-001 | `CarfProofs.Projects.PS4LR.plug_minus_pi_identity` | principal |
+| PS4LR-NULL-001 | `CarfProofs.Projects.PS4LR.expected_null_or_one` | principal |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.QR` | definition |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.rootBracketCondition` | definition |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.rootBracketCheck` | definition |
+| PS4LR-ROOT-CERT-001 | `CarfProofs.Projects.PS4LR.QR_cast` | field_adapter |
+| PS4LR-ROOT-CERT-001 | `CarfProofs.Projects.PS4LR.rootBracketCheck_iff` | supporting_lemma |
+| PS4LR-ROOT-CERT-001 | `CarfProofs.Projects.PS4LR.rootBracketCheck_sound` | principal |
+| PS4LR-DEFINITIONS-001 | `CarfProofs.Projects.PS4LR.Q` | definition |
+| PS4LR-ROOT-EXISTS-001 | `CarfProofs.Projects.PS4LR.Q_at_zero` | supporting_lemma |
+| PS4LR-ROOT-EXISTS-001 | `CarfProofs.Projects.PS4LR.Q_at_one` | supporting_lemma |
+| PS4LR-ROOT-EXISTS-001 | `CarfProofs.Projects.PS4LR.Q_zero_pos` | supporting_lemma |
+| PS4LR-ROOT-EXISTS-001 | `CarfProofs.Projects.PS4LR.Q_one_neg` | supporting_lemma |
+| PS4LR-ROOT-EXISTS-001 | `CarfProofs.Projects.PS4LR.Q_continuous` | supporting_lemma |
+| PS4LR-ROOT-EXISTS-001 | `CarfProofs.Projects.PS4LR.root_exists_in_unit_interval` | principal |
+| PS4LR-ROOT-UNIQUE-001 | `CarfProofs.Projects.PS4LR.leading_coeff_pos` | supporting_lemma |
+| PS4LR-ROOT-UNIQUE-001 | `CarfProofs.Projects.PS4LR.root_unique_in_unit_interval` | principal |
+| PS4LR-ROOT-ORDER-001 | `CarfProofs.Projects.PS4LR.distinct_roots_product` | supporting_lemma |
+| PS4LR-ROOT-ORDER-001 | `CarfProofs.Projects.PS4LR.root_other_gt_one` | principal |
+| PS4LR-ROOT-ORDER-001 | `CarfProofs.Projects.PS4LR.root_in_unit_is_smaller` | scientific_corollary |
+
+Evidence is source-bound in the F4 receipt, not asserted by this table. Historical registry sections and earlier outcomes remain historical. F5 clean reproduction, F6 correspondence review, full release assurance, independent/author approval and P0–P4 are not promoted by inventory generation. No binary64, clinical, calibration or coverage verification is claimed. lean4lean remains optional under A2.

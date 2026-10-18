@@ -1,0 +1,643 @@
+schema_id: result_registry_v1
+run_id: contract-check
+
+description: >-
+  Stable result-object registry for the analytical evidence package. Result IDs
+  are scientific identities. Section IDs, figure stems, AU/AF labels, and final
+  publication figure/table numbers are representations only.
+
+quantity_exemptions:
+  stage9_exact_atlas_provenance:
+    category: provenance
+    reason: Exact-atlas source and hash binding, not a scientific result.
+  run_id:
+    category: provenance
+    reason: Run identity, not a scientific result.
+  seed:
+    category: sweep_design
+    reason: Deterministic Monte Carlo provenance.
+  reps:
+    category: sweep_design
+    reason: Deterministic Monte Carlo provenance.
+  total_cells:
+    category: sweep_design
+    reason: Shared sweep-design denominator.
+  n_value_count:
+    category: sweep_design
+    reason: Shared sweep-design grid descriptor.
+  x_value_count:
+    category: sweep_design
+    reason: Shared sweep-design grid descriptor.
+  gridA_N1:
+    category: sweep_design
+    reason: Shared sweep-design case-count parameter.
+  gridA_N2:
+    category: sweep_design
+    reason: Shared sweep-design control-count parameter.
+  gridB_N1:
+    category: sweep_design
+    reason: Shared sweep-design case-count parameter.
+  gridB_N2:
+    category: sweep_design
+    reason: Shared sweep-design control-count parameter.
+  supporting_cutpoint:
+    category: threshold_config
+    reason: Tavtigian threshold, not an observed result.
+  moderate_cutpoint:
+    category: threshold_config
+    reason: Tavtigian threshold, not an observed result.
+  strong_cutpoint:
+    category: threshold_config
+    reason: Tavtigian threshold, not an observed result.
+  vstrong_cutpoint:
+    category: threshold_config
+    reason: Tavtigian threshold, not an observed result.
+
+results:
+  primary_endpoint_dependence_claim:
+    title: Observed-data-dependent hypothesis endpoint
+    evidence_class: synthesis
+    claim: >-
+      The PS4-LRCalc workflow uses an observed-data-dependent hypothesis
+      endpoint for the parameter of interest.
+    quantity_keys:
+      - max_u_alt_overall
+      - total_cells
+    theorem_refs:
+      - plugin_boundary_diff_eq_score
+      - mixed_table_or_artifact
+    source_artifacts:
+      - config/reporting_contract.yaml
+      - manuscript/walkthrough_config.yaml
+    representations:
+      sections: [intro]
+      figures: []
+      notebooks: [00_intro]
+      visual_nodes: [primary]
+      tables: []
+    allowed_wording:
+      - observed-data-dependent hypothesis endpoint
+      - endpoint construction
+    forbidden_wording:
+      - completed manuscript
+      - empirical proof
+
+  correct_neutral_endpoint:
+    title: Correct neutral endpoint under the shared binomial
+    evidence_class: theorem_backed
+    claim: >-
+      The fully expected carrier table recovers the study-conditioned neutral
+      endpoint under the shared carrier-conditional model.
+    quantity_keys: []
+    theorem_refs:
+      - expected_null_or_one
+    source_artifacts:
+      - formal/theorem_cards/expected_null_or_one.md
+      - runs/contract-check/inputs/formal/theorem_crosswalk.json
+    representations:
+      sections: [correct_null]
+      figures:
+        - stable_id: mixed_table_validation_check
+          stem: figure01_clare_check
+      notebooks: [01_correct_null]
+      visual_nodes: []
+      tables: []
+    allowed_wording:
+      - theorem-backed
+      - shared carrier-conditional model
+    forbidden_wording:
+      - simulation proves
+
+  mixed_table_self_confirmation:
+    title: Mixed-table validation self-confirmation
+    evidence_class: theorem_backed
+    claim: >-
+      The mixed-table validation construction is algebraically self-confirming
+      rather than an external neutral-boundary check.
+    quantity_keys: []
+    theorem_refs:
+      - mixed_table_or_artifact
+    source_artifacts:
+      - formal/theorem_cards/mixed_table_or_artifact.md
+      - runs/contract-check/inputs/formal/theorem_crosswalk.json
+    representations:
+      sections: [self_confirming_validation]
+      figures:
+        - stable_id: mixed_table_validation_check
+          stem: figure01_clare_check
+      notebooks: [02_self_confirming]
+      visual_nodes: [self_confirm]
+      tables: []
+    allowed_wording:
+      - self-confirming
+      - algebraic cancellation
+    forbidden_wording:
+      - external validation
+      - valid neutral-boundary check
+
+  endpoint_leak_identity:
+    title: Exact endpoint leak identity
+    evidence_class: theorem_backed
+    claim: >-
+      The published endpoint differs from the neutral anchor by an exact linear
+      identity in the centered carrier statistic.
+    quantity_keys:
+      - leak_residual_max_abs
+    theorem_refs:
+      - plugin_boundary_diff_eq_score
+    source_artifacts:
+      - formal/theorem_cards/plugin_boundary_diff_eq_score.md
+      - runs/contract-check/inputs/formal/theorem_crosswalk.json
+    representations:
+      sections: [leak_identity]
+      figures:
+        - stable_id: endpoint_leak_identity_curve
+          stem: figure02_boundary_leak
+      notebooks: [03_leak_identity]
+      visual_nodes: [leak]
+      tables: []
+    allowed_wording:
+      - exact identity
+      - theorem-backed
+      - under stated nonzero-denominator assumptions
+    forbidden_wording:
+      - empirical validation
+      - simulation proves
+
+  endpoint_leak_directionality:
+    title: Directional endpoint shift
+    evidence_class: theorem_backed
+    claim: >-
+      The endpoint shift is directionally coupled to the observed carrier
+      enrichment signal.
+    quantity_keys: []
+    theorem_refs:
+      - directional_monotonicity
+      - plugin_boundary_diff_eq_score
+    source_artifacts:
+      - formal/theorem_cards/directional_monotonicity.md
+      - formal/theorem_cards/plugin_boundary_diff_eq_score.md
+    representations:
+      sections: [directionality]
+      figures:
+        - stable_id: endpoint_leak_identity_curve
+          stem: figure02_boundary_leak
+      notebooks: [04_directionality]
+      visual_nodes: [direction]
+      tables: []
+    allowed_wording:
+      - directional
+      - observed carrier signal
+    forbidden_wording:
+      - averages away
+
+  fixed_margin_endpoint:
+    title: Fixed-margin endpoint replacement
+    evidence_class: theorem_backed_constructive
+    claim: >-
+      A data-independent endpoint can be computed from the same likelihood by
+      selecting the admissible root of the fixed-margin quadratic.
+    quantity_keys: []
+    theorem_refs:
+      - fixed_boundary_quadratic_equivalence
+      - root_properties
+    source_artifacts:
+      - formal/theorem_cards/fixed_boundary_quadratic_equivalence.md
+      - formal/theorem_cards/root_properties.md
+    representations:
+      sections: [fixed_boundary]
+      figures:
+        - stable_id: fixed_margin_endpoint_curve
+          stem: figure03_fixed_boundary_replacement
+      notebooks: [05_fixed_boundary]
+      visual_nodes: [fixed]
+      tables: []
+    allowed_wording:
+      - data-independent endpoint
+      - constructive replacement
+    forbidden_wording:
+      - different likelihood
+
+  profile_likelihood_scope:
+    title: Profile-likelihood scope distinction
+    evidence_class: methodological_scope
+    claim: >-
+      The endpoint rule is not a standard profile-likelihood construction
+      because the interest endpoint itself is outcome-dependent.
+    quantity_keys: []
+    theorem_refs:
+      - plugin_boundary_diff_eq_score
+    source_artifacts:
+      - manuscript/sections/07_not_profile_likelihood.md
+    representations:
+      sections: [not_profile_likelihood]
+      figures: []
+      notebooks: [06_not_profile_likelihood]
+      visual_nodes: []
+      tables: []
+    allowed_wording:
+      - not profile likelihood
+      - outcome-dependent endpoint
+    forbidden_wording:
+      - profile likelihood validates
+
+  lr_geometry_max_inflation:
+    title: Maximum likelihood-ratio inflation geometry
+    evidence_class: simulation_backed
+    claim: >-
+      Median likelihood-ratio inflation concentrates in a structured region of
+      the deterministic sweep geometry.
+    quantity_keys:
+      - lr_geometry_example_gridA_n103_x2
+      - lr_geometry_example_gridB_n103_x2
+      - lr_geometry_max_median_ratio
+    theorem_refs: []
+    source_artifacts:
+      - runs/contract-check/metrics/lr_geometry_summary.json
+      - runs/contract-check/quantities/quantities.json
+    representations:
+      sections: [lr_geometry]
+      figures:
+        - stable_id: lr_geometry_surface
+          stem: figure04_distortion_geometry
+      notebooks: [S1_lr_geometry]
+      visual_nodes: []
+      tables: []
+    allowed_wording:
+      - deterministic Monte Carlo sweep
+      - LR inflation geometry
+    forbidden_wording:
+      - patient-level harm
+      - universal theorem
+
+  alt_tier_upgrade_max:
+    title: Maximum pathogenic-enrichment-side tier-upgrade probability
+    evidence_class: simulation_backed
+    claim: >-
+      The deterministic sweep identifies nonzero and sometimes large
+      pathogenic-enrichment-side tier-upgrade probabilities under the plug-in
+      endpoint relative to the fixed-margin reference.
+    quantity_keys:
+      - example_alt_gridA_n103_x2
+      - max_u_alt_supporting
+      - max_u_alt_moderate
+      - max_u_alt_strong
+      - max_u_alt_vstrong
+      - max_u_alt_very_strong
+      - max_u_alt_overall
+      - top_u_alt_table_markdown
+    theorem_refs: []
+    source_artifacts:
+      - runs/contract-check/metrics/tier_distortion_summary.json
+      - runs/contract-check/quantities/quantities.json
+    representations:
+      sections: [tier_distortion]
+      figures:
+        - stable_id: alt_tier_upgrade_surface
+          stem: figure05_upgrade_burden
+      notebooks: [07_tier_distortion]
+      visual_nodes: []
+      tables: [tier_upgrade_top_cells]
+    allowed_wording:
+      - in the deterministic Monte Carlo sweep
+      - tier-upgrade probability
+      - under pathogenic-enrichment-generated data
+    forbidden_wording:
+      - clinical validation
+      - patient-level harm
+      - universal theorem
+
+  null_side_upgrade_max:
+    title: Maximum neutral-boundary-side tier-upgrade probability
+    evidence_class: simulation_backed
+    claim: >-
+      The same endpoint construction can produce upward tier movement under
+      neutral-boundary-generated data.
+    quantity_keys:
+      - max_u_null_supporting
+      - max_u_null_moderate
+      - max_u_null_strong
+      - max_u_null_vstrong
+      - max_u_null_very_strong
+      - max_u_null_overall
+      - top_u_null_table_markdown
+    theorem_refs: []
+    source_artifacts:
+      - runs/contract-check/metrics/null_side_summary.json
+      - runs/contract-check/quantities/quantities.json
+    representations:
+      sections: [null_side]
+      figures:
+        - stable_id: null_side_tier_upgrade_surface
+          stem: figure06_null_harm
+      notebooks: [08_null_side]
+      visual_nodes: []
+      tables: [neutral_boundary_top_cells]
+    allowed_wording:
+      - neutral-boundary-side tier-upgrade probability
+      - under neutral-boundary-generated data
+    forbidden_wording:
+      - clinical harm estimate
+      - patient-level harm
+
+  replicate_lr_divergence:
+    title: Per-replicate likelihood-ratio divergence
+    evidence_class: simulation_backed
+    claim: >-
+      Per-replicate likelihood-ratio trajectories show threshold movement in
+      exemplar cells rather than only in aggregate averages.
+    quantity_keys:
+      - replicate_alt_control
+      - replicate_alt_hot
+      - replicate_null_hot
+      - replicate_seed
+      - replicate_reps
+    theorem_refs: []
+    source_artifacts:
+      - runs/contract-check/metrics/replicate_divergence_summary.json
+      - runs/contract-check/quantities/quantities.json
+    representations:
+      sections: [replicate_divergence]
+      figures:
+        - stable_id: replicate_lr_divergence_scatter
+          stem: figure08_replicate_divergence
+      notebooks: [09_replicate_divergence]
+      visual_nodes: []
+      tables: []
+    allowed_wording:
+      - per-replicate
+      - exemplar cells
+    forbidden_wording:
+      - averaging artefact
+
+  net_distortion_summary:
+    title: Lambda-weighted net distortion summary
+    evidence_class: simulation_synthesis
+    claim: >-
+      The paired sweep summarizes pathogenic-enrichment-side and
+      neutral-boundary-side tier movement under the D1 net-distortion scalar.
+    quantity_keys:
+      - net_zero_share
+      - net_negative_cell_count
+      - net_negative_cell_share
+      - net_most_negative
+      - net_example_gridA_n103_x2
+    theorem_refs: []
+    source_artifacts:
+      - runs/contract-check/metrics/net_distortion_summary.json
+      - runs/contract-check/analysis/decision_table.csv
+    representations:
+      sections: [net_distortion]
+      figures:
+        - stable_id: net_distortion_surface
+          stem: figure07_net_distortion
+      notebooks: [S2_net_distortion]
+      visual_nodes: []
+      tables: []
+    allowed_wording:
+      - paired
+      - net distortion
+    forbidden_wording:
+      - cancels the flaw
+
+  worst_regime_ranked_cells:
+    title: Ranked worst-regime cells
+    evidence_class: simulation_table
+    claim: >-
+      Ranked table extracts identify the cells that dominate the reported
+      distortion summaries.
+    quantity_keys:
+      - worst_alt_table_markdown
+      - worst_null_table_markdown
+      - worst_net_table_markdown
+    theorem_refs: []
+    source_artifacts:
+      - runs/contract-check/metrics/worst_regimes_summary.json
+    representations:
+      sections: [worst_regimes]
+      figures: []
+      notebooks: [S3_worst_regimes]
+      visual_nodes: []
+      tables: [worst_alt_cells, worst_null_cells, worst_net_cells]
+    allowed_wording:
+      - ranked cells
+      - direct inspection
+    forbidden_wording:
+      - clinical reclassification
+
+  leak_residual_validation:
+    title: Machine-precision residual validation of the leak identity
+    evidence_class: numerical_validation
+    claim: >-
+      Numerical residuals for the leak identity remain at floating-point
+      precision scale across the full sweep grid.
+    quantity_keys:
+      - leak_residual_max_abs
+    theorem_refs:
+      - plugin_boundary_diff_eq_score
+    source_artifacts:
+      - runs/contract-check/metrics/leak_residual_summary.json
+      - formal/theorem_cards/plugin_boundary_diff_eq_score.md
+    representations:
+      sections: [leak_residual]
+      figures:
+        - stable_id: leak_residual_histogram
+          stem: figureS01_leak_residual_validation
+      notebooks: [S4_leak_residual]
+      visual_nodes: [residual]
+      tables: []
+    allowed_wording:
+      - machine-precision consistency check
+      - numerical residual
+    forbidden_wording:
+      - independent proof
+
+  stage6_historical_parity_audit:
+    title: Historical Stage 6 parity snapshot
+    evidence_class: numerical_validation
+    claim: >-
+      The retained Stage 6 values record the earlier one-direction threshold
+      calculation for historical parity only; current manuscript claims use
+      the exact signed-tier atlas.
+    quantity_keys:
+      - stage6_historical_parity_max_tier_discordance
+      - stage6_historical_parity_nonzero_discordance_cells
+    theorem_refs: []
+    source_artifacts:
+      - runs/stage6-failure-atlas/audit/full_atlas_summary.json
+      - runs/contract-check/quantities/quantities.json
+    representations:
+      sections: []
+      figures: []
+      notebooks: []
+      visual_nodes: []
+      tables: []
+    allowed_wording:
+      - historical parity only
+      - earlier one-direction calculation
+    forbidden_wording:
+      - current signed-tier result
+      - primary manuscript estimate
+
+  exact_signed_tier_atlas:
+    title: Exact signed Tavtigian-tier atlas
+    evidence_class: exact_finite_sum
+    claim: >-
+      Exact finite sums over the declared 2,100-cell atlas quantify any
+      signed Tavtigian-tier change, implemented-only upgrade, and
+      implemented-only downgrade under the locked evidence-threshold contract.
+    quantity_keys:
+      - stage9_exact_signed_atlas_rows
+      - stage9_exact_signed_nonzero_tier_change_cells
+      - stage9_exact_signed_zero_tier_change_cells
+      - stage9_exact_signed_upgrade_cells
+      - stage9_exact_signed_downgrade_cells
+      - stage9_exact_signed_both_direction_cells
+      - stage9_exact_signed_cells_ge_5_percent
+      - stage9_exact_signed_cells_ge_10_percent
+      - stage9_exact_positive_only_discordance_cells
+      - stage9_exact_signed_max_tier_change_probability
+      - stage9_exact_signed_max_upgrade_probability
+      - stage9_exact_signed_max_downgrade_probability
+    theorem_refs: []
+    source_artifacts:
+      - runs/stage9-exact-threshold-atlas/exact/full_exact.csv
+      - runs/stage9-exact-threshold-atlas/audit/summary.json
+      - runs/contract-check/quantities/quantities.json
+    representations:
+      sections:
+        - intro
+        - tier_distortion
+      figures: []
+      notebooks:
+        - 00_intro
+        - 07_tier_distortion
+      visual_nodes:
+        - tier_distortion
+        - null_harm
+      tables: []
+    allowed_wording:
+      - exact finite sums
+      - signed Tavtigian-tier change
+      - implemented-only upgrade
+      - implemented-only downgrade
+    forbidden_wording:
+      - Monte Carlo estimate
+      - final variant classification
+
+  stage6_stage8_clinical_overlay:
+    title: Stage 6/8 overlap with clinical cohort-scale parameters
+    evidence_class: clinical_overlay
+    claim: >-
+      Frozen Stage 6/8 overlays place clinical cohort-scale comparisons inside
+      the already characterized endpoint-distortion regime without making
+      patient-level harm or per-variant reclassification claims.
+    quantity_keys:
+      - stage6_full_atlas_rows
+      - stage6_clinical_probe_rows
+      - stage6_clinical_tier_shift_count
+      - stage6_clinical_tier_shift_rate
+      - stage6_clinical_unique_shift_rows
+      - stage6_myh7_probe_rows
+      - stage6_myh7_probe_row_share
+      - stage6_myh7_tier_shift_count
+      - stage6_myh7_shift_share
+      - stage6_mc_rows
+      - stage6_mc_reps
+      - stage8_full_panel_gene_count
+      - stage8_full_panel_dyad_count
+      - stage8_excluded_gene_count
+      - stage8_excluded_gene_list
+      - stage8_publication_status
+      - stage8_clinvar_anchor_status
+      - stage8_variant_mle_denominator
+      - stage8_variant_mle_disagree_count
+      - stage8_variant_mle_disagree_fraction
+      - stage8_variant_mle_ci_upper_denominator
+      - stage8_variant_mle_ci_upper_disagree_count
+      - stage8_variant_mle_ci_upper_disagree_fraction
+      - stage8_burden_mle_denominator
+      - stage8_burden_mle_disagree_count
+      - stage8_burden_mle_disagree_fraction
+      - stage8_burden_mle_ci_upper_denominator
+      - stage8_burden_mle_ci_upper_disagree_count
+      - stage8_burden_mle_ci_upper_disagree_fraction
+      - stage8_variant_anchor_chained_denominator
+      - stage8_variant_anchor_chained_disagree_count
+      - stage8_variant_anchor_chained_disagree_fraction
+    theorem_refs: []
+    source_artifacts:
+      - runs/stage6-failure-atlas/audit/full_atlas_summary.json
+      - artifacts/source/manuscript_public_v1/clinical_consequences_summary.json
+      - runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json
+      - runs/stage8-panel32/audit/publication_status.json
+    representations:
+      sections: [clinical_overlap]
+      figures: []
+      notebooks: [10_clinical_overlap]
+      visual_nodes: []
+      tables: [clinical_overlay_stage6_stage8]
+    allowed_wording:
+      - frozen empirical relevance overlay
+      - not a clinical-harm estimate
+      - not a per-variant reclassification claim
+    forbidden_wording:
+      - clinical validation
+      - patient-level harm
+      - per-variant reclassification
+
+  endpoint_defect_diagnosis:
+    title: Endpoint-level diagnosis
+    evidence_class: synthesis
+    claim: >-
+      The retained object is the likelihood family; the rejected object is the
+      observed-data-dependent endpoint rule.
+    quantity_keys: []
+    theorem_refs:
+      - plugin_boundary_diff_eq_score
+      - fixed_boundary_quadratic_equivalence
+    source_artifacts:
+      - manuscript/sections/12_diagnosis.md
+    representations:
+      sections: [diagnosis]
+      figures: []
+      notebooks: [11_diagnosis]
+      visual_nodes: []
+      tables: []
+    allowed_wording:
+      - endpoint-level flaw
+      - keep the likelihood model
+    forbidden_wording:
+      - reject the binomial likelihood
+
+  validation_stack_crosswalk:
+    title: Validation-stack crosswalk
+    evidence_class: validation_crosswalk
+    claim: >-
+      The analytical package separates theorem-backed algebra validation,
+      deterministic sweep summaries, clinical overlay evidence, and numerical
+      residual checks.
+    quantity_keys: []
+    theorem_refs:
+      - expected_null_or_one
+      - mixed_table_or_artifact
+      - plugin_boundary_diff_eq_score
+      - directional_monotonicity
+      - fixed_boundary_quadratic_equivalence
+      - root_properties
+    source_artifacts:
+      - formal/theorem_index.md
+      - runs/contract-check/inputs/formal/theorem_crosswalk.json
+    representations:
+      sections: [validation_stack]
+      figures: []
+      notebooks: [12_validation_stack]
+      visual_nodes: [formal, simulation]
+      tables: [theorem_crosswalk]
+    allowed_wording:
+      - formal validation layer
+      - simulation layer
+      - clinical overlay
+    forbidden_wording:
+      - Lean derives the result
+      - simulation proves the theorem

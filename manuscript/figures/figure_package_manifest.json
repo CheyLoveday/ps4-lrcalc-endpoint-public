@@ -1,0 +1,257 @@
+{
+  "figure_count": 10,
+  "figures": [
+    {
+      "derived_from": "copied from reviewed main figure redesign pack",
+      "display_label": "Figure 1",
+      "manifest_id": "main_figure_1",
+      "output": {
+        "bytes": 553453,
+        "path": "manuscript/figures/main/figure1_endpoint_identity_displacement.png",
+        "sha256": "f52385e0ce6efe6f511c249b37bb63811d3fda86af3eb5cb16268530dc869263"
+      },
+      "placement": "main",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 553453,
+          "exists": true,
+          "path": "manuscript/figures/main_redesign_v2/figure1_endpoint_identity_displacement.png",
+          "sha256": "f52385e0ce6efe6f511c249b37bb63811d3fda86af3eb5cb16268530dc869263"
+        }
+      ],
+      "title": "Observed-count-dependent shift in PS4 evidence cutoffs"
+    },
+    {
+      "derived_from": "copied from reviewed main figure redesign pack",
+      "display_label": "Figure 2",
+      "manifest_id": "main_figure_2",
+      "output": {
+        "bytes": 458089,
+        "path": "manuscript/figures/main/figure2_simulation_failure_space_geometry.png",
+        "sha256": "93f373386c8103a6cddd8f52d9dba4448c554450ad8c1517ea71592172b53d87"
+      },
+      "placement": "main",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 458089,
+          "exists": true,
+          "path": "manuscript/figures/main_redesign_v2/figure2_simulation_failure_space_geometry.png",
+          "sha256": "93f373386c8103a6cddd8f52d9dba4448c554450ad8c1517ea71592172b53d87"
+        }
+      ],
+      "title": "Finite-sample conditions where cutoff shifts change PS4 evidence strength"
+    },
+    {
+      "derived_from": "copied from reviewed main figure redesign pack",
+      "display_label": "Figure 3",
+      "manifest_id": "main_figure_3",
+      "output": {
+        "bytes": 999940,
+        "path": "manuscript/figures/main/figure3_empirical_vulnerability_landscape.png",
+        "sha256": "75b1b2d3f1f400e910ff2911118c4a2d4a1707468ac8912ea50803846bd0dc34"
+      },
+      "placement": "main",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 999940,
+          "exists": true,
+          "path": "manuscript/figures/main_redesign_v2/figure3_empirical_vulnerability_landscape.png",
+          "sha256": "75b1b2d3f1f400e910ff2911118c4a2d4a1707468ac8912ea50803846bd0dc34"
+        }
+      ],
+      "title": "PS4 evidence disagreement by target OR placement and Tavtigian cutpoint proximity"
+    },
+    {
+      "derived_from": "copied from reviewed main figure redesign pack",
+      "display_label": "Figure 4",
+      "manifest_id": "main_figure_4",
+      "output": {
+        "bytes": 495216,
+        "path": "manuscript/figures/main/figure4_endpoint_decomposition_phase_plane.png",
+        "sha256": "c21b8fad10a819f8e9d5e1cc55329a7dd298bd73f28834f91de7c828b02eb03b"
+      },
+      "placement": "main",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 495216,
+          "exists": true,
+          "path": "manuscript/figures/main_redesign_v2/figure4_endpoint_decomposition_phase_plane.png",
+          "sha256": "c21b8fad10a819f8e9d5e1cc55329a7dd298bd73f28834f91de7c828b02eb03b"
+        }
+      ],
+      "title": "Lower-OR-comparator versus pathogenic-enrichment cutoff drivers of PS4 evidence disagreement"
+    },
+    {
+      "derived_from": "copied from reviewed main figure redesign pack",
+      "display_label": "Figure 5",
+      "manifest_id": "main_figure_5",
+      "output": {
+        "bytes": 455200,
+        "path": "manuscript/figures/main/figure5_lr_axis_clinical_endpoint_grid.png",
+        "sha256": "4de0b59bebef4841b6b0665e279f6ee541ca5f5d564bf6f22a35f393e5a37bc5"
+      },
+      "placement": "main",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 455200,
+          "exists": true,
+          "path": "manuscript/figures/main_redesign_v2/figure5_lr_axis_clinical_endpoint_grid.png",
+          "sha256": "4de0b59bebef4841b6b0665e279f6ee541ca5f5d564bf6f22a35f393e5a37bc5"
+        }
+      ],
+      "title": "Clinical PS4 evidence-cutoff shift grid on a shared LR scale"
+    },
+    {
+      "derived_from": "rendered from analytical inputs without internal review heading",
+      "display_label": "Supplementary Figure S1",
+      "manifest_id": "supplementary_figure_1",
+      "output": {
+        "bytes": 114845,
+        "path": "manuscript/figures/supplement/supplementary_figure_s1_mixed_table_validation.png",
+        "sha256": "e5fb6befef004821fd035c0b34d248ad482eab8627bbe724ee704b5341a224c1"
+      },
+      "placement": "supplement",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 2131,
+          "exists": true,
+          "path": "runs/contract-check/reporter/manifests/figure01_clare_check.json",
+          "sha256": "437791a58e62f8d675a8408b70c87bfa4a01f035d9d7573747c63fdc07933726"
+        }
+      ],
+      "title": "Mixed-table validation argument"
+    },
+    {
+      "derived_from": "copied from reviewed supplementary figure source",
+      "display_label": "Supplementary Figure S2",
+      "manifest_id": "supplementary_figure_2",
+      "output": {
+        "bytes": 481062,
+        "path": "manuscript/figures/supplement/supplementary_figure_s2_median_lr_geometry.png",
+        "sha256": "0c877cccff3151a83d66388933f1a2decb64d59c6f08db796530e8bccf923b1e"
+      },
+      "placement": "supplement",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 481062,
+          "exists": true,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s2_exact_lr_geometry.png",
+          "sha256": "0c877cccff3151a83d66388933f1a2decb64d59c6f08db796530e8bccf923b1e"
+        },
+        {
+          "bytes": 36112,
+          "exists": true,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s2_exact_lr_geometry.pdf",
+          "sha256": "12cf547f0ca5e83696b2caf2c2e7b66b71dd2aff14cb64b618e5f22237753372"
+        }
+      ],
+      "title": "Exact median likelihood-ratio geometry",
+      "vector_output": {
+        "bytes": 36112,
+        "path": "manuscript/figures/supplement/supplementary_figure_s2_median_lr_geometry.pdf",
+        "sha256": "12cf547f0ca5e83696b2caf2c2e7b66b71dd2aff14cb64b618e5f22237753372"
+      }
+    },
+    {
+      "derived_from": "copied from reviewed supplementary figure source",
+      "display_label": "Supplementary Figure S3",
+      "manifest_id": "supplementary_figure_3",
+      "output": {
+        "bytes": 832668,
+        "path": "manuscript/figures/supplement/supplementary_figure_s3_replicate_exemplars.png",
+        "sha256": "0fa5984b7faf35a71f4f715ad1df168b9e3c1d5f08394e1a9b396763f1cde94c"
+      },
+      "placement": "supplement",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 832668,
+          "exists": true,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s3_exact_support_exemplars.png",
+          "sha256": "0fa5984b7faf35a71f4f715ad1df168b9e3c1d5f08394e1a9b396763f1cde94c"
+        },
+        {
+          "bytes": 61222,
+          "exists": true,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s3_exact_support_exemplars.pdf",
+          "sha256": "3a615909dcb366f6a5f65c5574b858b67010ab09f4070938b56eb35fc395148b"
+        }
+      ],
+      "title": "Exact support-level exemplars",
+      "vector_output": {
+        "bytes": 61222,
+        "path": "manuscript/figures/supplement/supplementary_figure_s3_replicate_exemplars.pdf",
+        "sha256": "3a615909dcb366f6a5f65c5574b858b67010ab09f4070938b56eb35fc395148b"
+      }
+    },
+    {
+      "derived_from": "copied from reviewed supplementary figure source",
+      "display_label": "Supplementary Figure S4",
+      "manifest_id": "supplementary_figure_4",
+      "output": {
+        "bytes": 406956,
+        "path": "manuscript/figures/supplement/supplementary_figure_s4_net_distortion.png",
+        "sha256": "85e6e54c393ba2badea9cf2177ee4eab0f84cdce20de65945c0e736612b44a96"
+      },
+      "placement": "supplement",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 406956,
+          "exists": true,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s4_exact_truth_contrast.png",
+          "sha256": "85e6e54c393ba2badea9cf2177ee4eab0f84cdce20de65945c0e736612b44a96"
+        },
+        {
+          "bytes": 26405,
+          "exists": true,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s4_exact_truth_contrast.pdf",
+          "sha256": "cec78c9e18d856ab2d8b2d4168273fa9005f5d538aef02d51c4eec5e80778720"
+        }
+      ],
+      "title": "Exact truth-regime tier-change contrast",
+      "vector_output": {
+        "bytes": 26405,
+        "path": "manuscript/figures/supplement/supplementary_figure_s4_net_distortion.pdf",
+        "sha256": "cec78c9e18d856ab2d8b2d4168273fa9005f5d538aef02d51c4eec5e80778720"
+      }
+    },
+    {
+      "derived_from": "rendered from analytical inputs without internal review heading",
+      "display_label": "Supplementary Figure S5",
+      "manifest_id": "supplementary_figure_5",
+      "output": {
+        "bytes": 45450,
+        "path": "manuscript/figures/supplement/supplementary_figure_s5_leak_identity_residual.png",
+        "sha256": "25d674abe922b4fb833e3fd0bcb335ba4b6d6a94058cc72f1ad0bb3e7806e50b"
+      },
+      "placement": "supplement",
+      "schema_id": "manuscript_figure_package_record_v1",
+      "sources": [
+        {
+          "bytes": 1474,
+          "exists": true,
+          "path": "runs/contract-check/reporter/manifests/figureS01_leak_residual_validation.json",
+          "sha256": "5483e6aab6dab5c7d2c130dca1b346516a4e528c5e943e887e6e895284a6cabb"
+        },
+        {
+          "bytes": 16493625,
+          "exists": true,
+          "path": "runs/contract-check/inputs/sweep/sweep_grid.csv",
+          "sha256": "d086481e2157e64e75eb89567ff816b498ded935eeb2f1110f48920ecd7c50fd"
+        }
+      ],
+      "title": "Cutoff identity residual validation"
+    }
+  ],
+  "manifest": "manuscript/manuscript_manifest.yaml",
+  "schema_id": "manuscript_figure_package_v1",
+  "source_figure_root": "runs/contract-check/figures"
+}
