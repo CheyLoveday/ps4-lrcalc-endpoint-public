@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import hashlib
 
 import pytest
 
@@ -82,10 +83,16 @@ def test_stage9g_jce_highlights_meet_length_contract() -> None:
     assert all(len(item) <= 85 for item in bullets)
 
 
-def test_stage9g_jce_figure_legends_match_canonical_caption_source() -> None:
+def test_stage9g_caption_versions_preserve_reviewed_identities() -> None:
     canonical = (ROOT / "manuscript" / "figure_captions.md").read_text(encoding="utf-8")
     jce = (
         ROOT / "manuscript" / "versions" / "jce" / "figure_captions.md"
     ).read_text(encoding="utf-8")
 
-    assert canonical.replace("# Main Figure Captions", "# Figure Legends", 1) == jce
+    # The selected medRxiv captions were corrected at the frozen-paper baseline.
+    # JCE is a retained historical version, not the selected release candidate.
+    # Do not rewrite either frozen manuscript to satisfy obsolete cross-version equality.
+    from scripts.release.caption_versions import verify
+    verify(ROOT)
+    assert canonical != jce
+    assert "Changes involving positive tiers concern PS4 evidence assignment" in canonical

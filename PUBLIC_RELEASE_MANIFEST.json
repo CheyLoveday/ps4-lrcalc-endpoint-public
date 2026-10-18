@@ -24,9 +24,9 @@
       "sha256": "82e793a7f6915d864f1844548485650e82a67f8c35b4422686444b2d882fd89a"
     },
     {
-      "bytes": 380,
+      "bytes": 660,
       "path": "GNUmakefile",
-      "sha256": "22dee83008f912ff3a582f81f3c350697e5c4537f212f26213e9cecc6b0ea04e"
+      "sha256": "24a585ee6253ca73d9174b98f4f78eb937a3bd553149b17ff9effc2c234c28d1"
     },
     {
       "bytes": 1069,
@@ -54,9 +54,9 @@
       "sha256": "6d8f3e904d94f81a99fcc65fee6cfd6d6af5bd8ee16cbca1b8ddee3e47b139fe"
     },
     {
-      "bytes": 1798,
+      "bytes": 2201,
       "path": "PUBLIC_PACKAGE_STATUS.md",
-      "sha256": "69efddb10885cf0f781d15b11f03a2693a57a4cccf781d619e76395561bb4289"
+      "sha256": "bb7a5c12cb063ba5bf59674e1bc50a69b7e72247d3bef92bce0b14af846ec8f3"
     },
     {
       "bytes": 12248,
@@ -599,14 +599,24 @@
       "sha256": "d2aa76fc502a9f4d8016463dce847a015bd1f95e2ccefb2b767495eadaa00b40"
     },
     {
+      "bytes": 4688,
+      "path": "formal/public-assurance/endpoint-component-original.json",
+      "sha256": "2238a5ce7e1e560821900bbb94cdbaab7b5a6ad38316c98bc84bbaadc9ca7e4f"
+    },
+    {
       "bytes": 1539,
       "path": "formal/public-assurance/formal-assurance-closeout.json",
       "sha256": "79c5769afa4aa275eb065b51ca66963cad434fa0de1f3e5f98a9f89bf4b9fa36"
     },
     {
-      "bytes": 7536,
+      "bytes": 8924,
       "path": "formal/public-assurance/formal-report-review.json",
-      "sha256": "2552d69f076a87786fdaeb39df1ff022aa44aaaf2f9f7891023cd0a506220cfc"
+      "sha256": "c16837aab4827eb11f7e2630fe1d6d547e3e0fff5dc46c96da3e3ca62d9d078b"
+    },
+    {
+      "bytes": 2125,
+      "path": "formal/public-assurance/historical-provenance-applicability.json",
+      "sha256": "44b2f82a41eac0cec64d7720bb7a5405218e4cdeb4bfc9686d79906484bfde8e"
     },
     {
       "bytes": 675,
@@ -622,6 +632,11 @@
       "bytes": 7529,
       "path": "formal/public-assurance/paper-preservation.json",
       "sha256": "80792babd5f6d1980554906eeef01615b02f13ebfd415aba268e48dd29cfbada"
+    },
+    {
+      "bytes": 967,
+      "path": "formal/public-assurance/report-semantic-structure.json",
+      "sha256": "078ed305dc364c10f9c6301cd9bb460539327f2dd09dc08ed5ff1251c1b41e00"
     },
     {
       "bytes": 5033,
@@ -1279,9 +1294,9 @@
       "sha256": "7ad0de08b19399bde2d8983244d76b06ee27008f27b1b3084a3092f29d71b3cd"
     },
     {
-      "bytes": 155023,
+      "bytes": 260098,
       "path": "manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf",
-      "sha256": "6be5912591f2541384631b172345d1b70ab28fa105fa61fce1b219dfbbb07945"
+      "sha256": "4dd778291935f1d75b7a59557760fb3d0546282a2c8ec8d103a985dc40b90094"
     },
     {
       "bytes": 1519455,
@@ -2139,9 +2154,9 @@
       "sha256": "b2013d15c2d2c7a29461e496bf93c925ec3f09f1100f772af19419d23cec786e"
     },
     {
-      "bytes": 61099,
+      "bytes": 61143,
       "path": "scripts/pipeline/build_stage7_review.py",
-      "sha256": "9dbf2a50668e60715dcd637269d722025d57f5f7c81652f34f454c69373bae66"
+      "sha256": "d82d17cbb414020c286a3ae167aa47232cc162c08ef388731d089cacaa0a7413"
     },
     {
       "bytes": 6408,
@@ -2294,14 +2309,14 @@
       "sha256": "47284050fefeaf30be1650c5e3386c00f9909ed1611c5860dc35c89128d44cde"
     },
     {
-      "bytes": 92179,
+      "bytes": 92331,
       "path": "scripts/pipeline/stage9b_manuscript_checks.py",
-      "sha256": "5414f90c793924a66cd96955c82512b26dbcd2d67401f22c58f1dc99d4799286"
+      "sha256": "51a21da18d6e278147a28ddc69b968d132d8e84bd6463d67be764d534b2af20b"
     },
     {
-      "bytes": 27969,
+      "bytes": 28131,
       "path": "scripts/pipeline/stage9e_figure_style_check.py",
-      "sha256": "c516616d8f4170b801c44f0a2515a52e008b31ebe0e4edd362a868fe0401063c"
+      "sha256": "0938712e3fc935340a0afd58c5e13ffefab0d3747f2387547c5a72024cf7cf9d"
     },
     {
       "bytes": 3308,
@@ -2329,19 +2344,34 @@
       "sha256": "50ece302810fd190636e8b208ad12c0c76d3e9fe671e8edc2369f1f717eac191"
     },
     {
+      "bytes": 712,
+      "path": "scripts/release/caption_versions.py",
+      "sha256": "e79dc462c65c379e7060dd260236275ead94dd758190e9ae81c85e88b4238971"
+    },
+    {
       "bytes": 20690,
       "path": "scripts/release/export_public_repo.py",
       "sha256": "6eff7ed9dfc8437247dabdead6cc5df303dc30f7e81f3c5fd52d83e59462d837"
     },
     {
-      "bytes": 17404,
-      "path": "scripts/release/public_formal.py",
-      "sha256": "4a114e8d6d7fbbf4a4726d0340491ee58073f438a341cfe9c95363e67838fccb"
+      "bytes": 5905,
+      "path": "scripts/release/frozen_p2_a3.py",
+      "sha256": "cc63cbecd2c199e06b95217970a45ae764ceed02efa00aa68e58c5db1e091651"
     },
     {
-      "bytes": 3405,
+      "bytes": 18674,
+      "path": "scripts/release/public_formal.py",
+      "sha256": "78997dcf72e40a933abdf50ca7e3cc4a7ab0fea6837c6a113887dcfa776dadd5"
+    },
+    {
+      "bytes": 3429,
       "path": "scripts/release/public_package.py",
-      "sha256": "0c3a35f478aff12c53b0a755fd8d61d9add9a852e4c7317ffd0983f939e4e3ff"
+      "sha256": "01954844c748fde836d6e24c15b2bbb22cdfbbff8a9140765eab879bbfffca75"
+    },
+    {
+      "bytes": 7703,
+      "path": "scripts/release/publication_contract.py",
+      "sha256": "3193caf2b217a963711359a0c76ea11ac2ef0f44dad1b31b9479dec94037670d"
     },
     {
       "bytes": 143,
@@ -2674,6 +2704,11 @@
       "sha256": "2012ad02659b47e607cbcee14cc52a084d9c34b9ac5c708350ce63f1448cdde1"
     },
     {
+      "bytes": 2465,
+      "path": "tests/test_publication_a3.py",
+      "sha256": "3c59451cae8558d0a92de83430a86457be5129fe5e67c3b018cc02cabe4d45b6"
+    },
+    {
       "bytes": 3863,
       "path": "tests/test_quantity_provenance.py",
       "sha256": "e8d0db5b59f7d82cdbd6f773f551fc1bc242458eec859ff0567ddd74b329f2b1"
@@ -2789,9 +2824,9 @@
       "sha256": "b033ec2493d9622ed52e5ce50b3175c836028314430684db7d35fb741cf9984f"
     },
     {
-      "bytes": 3218,
+      "bytes": 3587,
       "path": "tests/test_stage9g_manuscript_versions.py",
-      "sha256": "c34a4b3d4618a347c8c7befca1b7f33a32e152a5714c3eaf458765e3c3a16347"
+      "sha256": "2b1ea06caa23f79e7cf537dbcf155d5d1fc4d70f8a448b93fd9172f4b7f41f30"
     },
     {
       "bytes": 4286,
@@ -2946,17 +2981,17 @@
       "sha256": "4126ecea46f1a3ded37dc7cda602d78cfcc87893db6dcd008136ed400eb59d5a"
     },
     {
-      "bytes": 388730,
+      "bytes": 393730,
       "path": "PUBLIC_SOURCE_MAP.json",
-      "sha256": "74fd585191b8c5eac427c6a2670366f614a83f6731eb2bae07b05b3d189583a2"
+      "sha256": "380cfd369299c084c9d27beefe93b1dc6d56fc096e802dcfe9de3ceff30b5aa5"
     }
   ],
   "repository_name": "ps4-lrcalc-endpoint-public",
   "schema_id": "ps4_lrcalc_public_export_manifest_v1",
-  "selection_policy": "standalone-final-paper-F6-P1-report-P2-integration-v1",
-  "source_bytes": 69019840,
-  "source_commit": "ed1b18cd5533923ea51ef3a341b2e884c50ebad3",
-  "source_file_count": 586,
-  "source_tree_digest": "102f4c24f109d6107c38c0354b0c15a6e4d4874a8475f9de6a1d49b0124fcb97",
+  "selection_policy": "standalone-frozen-paper-F6-A3-publication-v1",
+  "source_bytes": 69153572,
+  "source_commit": "f3dc6d24d602600f7f0dbc3f338ec49016189308",
+  "source_file_count": 593,
+  "source_tree_digest": "f4fabcfad6aab910b6e250b94c061526e2089a5c47e52ddd1d5a832046ba0d91",
   "visibility_at_creation": "private"
 }

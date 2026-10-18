@@ -1,0 +1,31 @@
+{
+  "artifact_text_operations": 88,
+  "derivative": {
+    "bytes": 260098,
+    "path": "runs/formal-assurance-p2-a3-20261018/document/ps4lr_formal_assurance_v1.pdf",
+    "sha256": "4dd778291935f1d75b7a59557760fb3d0546282a2c8ec8d103a985dc40b90094"
+  },
+  "extracted_text_sha256": "2ad99b1d81d42ecd71f6eff5ec28ee661779125d71a306eef0f1bb5bbf81a016",
+  "marked_text_operations": 894,
+  "mcids": 792,
+  "original_pdf": {
+    "bytes": 155023,
+    "path": "runs/formal-assurance-p1-20261018/document/ps4lr_formal_assurance_v1.pdf",
+    "sha256": "6be5912591f2541384631b172345d1b70ab28fa105fa61fce1b219dfbbb07945"
+  },
+  "original_text_byte_identical": true,
+  "pages": 22,
+  "pdf_ua_certification": "NOT_CLAIMED",
+  "private_derivative_source": "f3dc6d24d602600f7f0dbc3f338ec49016189308",
+  "roles": {
+    "/Document": 1,
+    "/H1": 23,
+    "/H2": 58,
+    "/P": 415,
+    "/TD": 284,
+    "/TH": 12,
+    "/TR": 74,
+    "/Table": 3
+  },
+  "status": "SEMANTIC_STRUCTURE_PASS"
+}

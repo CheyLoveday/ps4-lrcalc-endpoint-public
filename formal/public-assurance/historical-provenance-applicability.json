@@ -1,0 +1,48 @@
+{
+  "attested_endpoint_sha256": "73154cb83325e3571567327412c1ac9ea0752fb3cd4b227698a86bc458a5c67e",
+  "author_approval": false,
+  "current_local_inventory_probe": {
+    "LOCAL_DIFFERS": 22,
+    "LOCAL_MATCH": 16,
+    "MISSING": 2,
+    "RECOVERABLE_GIT_BLOB": 2
+  },
+  "fresh_private_replay": false,
+  "frozen_paper_source": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+  "frozen_projection_sha256": "ebbc15edf1d6d424b8e73244f1b6ac526dc0afca9ce7032477efe0e69544cb3a",
+  "historical_attestation": {
+    "bytes": 70331,
+    "path": "runs/stage8-panel32/audit/empirical_provenance_private.json",
+    "sha256": "64c4b02d08dee13313180f5eb5607280966c642c7517d4ceb529da121b6687d0"
+  },
+  "historical_execution_scope": "bounded cached derived refresh followed by provenance replay; no full Stage 8 rebuild",
+  "historical_source": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+  "historical_verified_input_count": 43,
+  "independent_human_review": false,
+  "original_projection_sha256": "2238a5ce7e1e560821900bbb94cdbaab7b5a6ad38316c98bc84bbaadc9ca7e4f",
+  "projection_producer_commit": "dbd4a94f447784180689696e8e53ba5f48968eb8",
+  "restricted_data_computation_rerun": false,
+  "schema_id": "ps4lr_A3_historical_applicability_v1",
+  "scope": "Historical attestation/source applicability plus semantic reconciliation; NOT a fresh verification of every restricted input.",
+  "status": "PASS_HISTORICAL_APPLICABILITY",
+  "unchanged_producer_inputs": [
+    {
+      "bytes": 33440,
+      "historical_and_frozen_source_identical": true,
+      "path": "scripts/heavy/stage8/score_stage8.py",
+      "sha256": "a3ea348d85596ec0ccce5d5917bc3fe25347ecdb69f915985ecde4fd00120949"
+    },
+    {
+      "bytes": 34368,
+      "historical_and_frozen_source_identical": true,
+      "path": "scripts/validators/empirical_provenance.py",
+      "sha256": "8d47a98a8e8d5420c01b955d5b3ca37dc5de7ea9aaca67a71111914a35880999"
+    },
+    {
+      "bytes": 1249,
+      "historical_and_frozen_source_identical": true,
+      "path": "config/stage8/scoring_policies.yaml",
+      "sha256": "64fce00fbf9d6bbb9503aaa4d3717b2ab5c77acabc2369fe9a68c7e8b631c998"
+    }
+  ]
+}

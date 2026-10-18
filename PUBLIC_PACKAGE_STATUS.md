@@ -1,29 +1,38 @@
-# Three-PDF publication candidate - not release approval
+# Frozen medRxiv package: A3 qualification route
 
-The P1 formal report is now included beside the byte-identical main manuscript
-and scientific supplement under `manuscript/versions/medrxiv/final/`.
-Its P1 page review is retained as a labelled projection in
-`formal/public-assurance/formal-report-review.json`. P0 narrative/status fields
-remain historical; the source map identifies the later report integration.
+This standalone candidate retains the reviewed main and supplement byte-for-byte.
+The formal report is an accessibility derivative: its extracted text and all 22
+rendered pages match P1; genuine semantic structure and embedded fonts were added.
+This is not independently certified PDF/UA, independent human review or author approval.
 
-Run `make verify-formal-assurance` for the original scoped mathematical/source
-integrity gate. Run `make verify-medrxiv-package` for the extended three-PDF
-identity and strict PDF checks. These are separate decisions: formal assurance
-can pass while document/release qualification fails. Existing release targets
-are preserved, not replaced by lightweight checks.
+Use a disposable clone and the pinned project environment:
 
-P2 qualification is pending and may be blocked. The strict PDF checker requires
-tagged PDFs and embedded fonts; P1's visual/text review alone does not establish
-those requirements. No diagnostic is waived or hidden. See the private PR #5
-P2 qualification record for command outcomes and the remaining release gates.
+```
+make qualify-frozen-p2-a3 FORMAL_ASSURANCE_PYTHON=python3 P2_A3_OUT=EXTERNAL_EVIDENCE_DIRECTORY
+```
 
-The legacy private release profile launches a full restricted-data/scientific
-rebuild; the medRxiv target has document-regeneration prerequisites. Those must
-not be invoked against a frozen paper or silently counted as passed. A future
-versioned, authorized qualification plan must resolve that conflict if present.
+The named A3 route runs the default frozen-input notebook baseline, all public
+regressions and exact unchanged skip policy, scratch manuscript/table checks,
+frozen figure/atlas provenance, historical private-attestation applicability and
+semantic aggregate reconciliation, integrity/hygiene and all three exact PDFs.
+The scheduler is native greedy on this Mac; dependency pins are unchanged.
 
-The source has standalone history derived only from the curated publication
-root, not private development history. No private phase runners, plans,
-operational logs, restricted rows or compiler products have been transferred.
-Repository visibility remains private; author approval, release locking,
-tagging, submission and posting remain P3/P4. No DOI or approval is asserted.
+`qualification.json` is the result for the exact checked commit. Source delivery
+alone is not a PASS. The legacy full-private and original medRxiv rebuild targets
+retain their meanings and are NOT_RUN under A3: no fresh restricted-data replay,
+scientific acquisition, sweep promotion or main/supplement PDF regeneration.
+
+One historical 6-row aggregate projection predates the frozen 12-row projection.
+The original attestation and original projection are preserved, not rehashed to
+hide the difference. All shared numeric/semantic fields agree; six additional
+rows regenerate from the same attested endpoint summary. Four descriptive labels
+use the frozen mixed-component convention. See `publication_contract.py`.
+
+Both JCE and medRxiv captions are frozen, separately hash-checked version sources;
+the historical JCE draft is not the selected medRxiv candidate. No paper edits or
+additional regression skips were used to obtain compatibility.
+
+F6 mathematical release-profile assurance is separate from this package route.
+The optional lean4lean outcome remains OPTIONAL_COMPATIBILITY_NOT_MET under A2;
+A12 independent mathematical review remains NOT_RUN. No merge, release tag,
+public visibility, author approval or submission is supplied by these tools.

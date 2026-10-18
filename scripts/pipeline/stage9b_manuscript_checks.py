@@ -654,8 +654,12 @@ def frozen_public_clinical_table() -> tuple[str, int, int]:
     """Read only hash-bound publication text when private previews are absent."""
     path = Path("runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.md")
     manifest = load_json(Path("PUBLIC_RELEASE_MANIFEST.json"))
-    if manifest.get("schema_id") != "ps4_lrcalc_public_export_manifest_v1" or manifest.get("visibility_at_creation") != "private" or manifest.get("selection_policy") != "scripts.release.export_public_repo.include_path/v1":
-        raise ValueError("frozen clinical publication text requires the exact export policy")
+    if manifest.get("selection_policy") == "scripts.release.export_public_repo.include_path/v1":
+        if manifest.get("schema_id") != "ps4_lrcalc_public_export_manifest_v1" or manifest.get("visibility_at_creation") != "private":
+            raise ValueError("frozen clinical publication text requires the exact export policy")
+    else:
+        from scripts.release.publication_contract import verify_frozen_export
+        verify_frozen_export(Path.cwd(), manifest)
     records = [r for r in manifest.get("files", []) if r.get("path") == path.as_posix()]
     if len(records) != 1 or not path.is_file() or path.stat().st_size != records[0].get("bytes") or sha256_file(path) != records[0].get("sha256"):
         raise ValueError("frozen clinical publication text is missing or differs from its hash")

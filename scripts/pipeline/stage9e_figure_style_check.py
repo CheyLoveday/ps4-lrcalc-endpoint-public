@@ -100,10 +100,12 @@ def load_public_release_files(
         if (
             not isinstance(manifest, dict)
             or manifest.get("schema_id") != "ps4_lrcalc_public_export_manifest_v1"
-            or manifest.get("selection_policy") != "scripts.release.export_public_repo.include_path/v1"
             or manifest.get("excluded_contract", {}).get("source_rows") != "not redistributed"
         ):
             raise ValueError("invalid export schema, selection policy, or source-row exclusion contract")
+        if manifest.get("selection_policy") != "scripts.release.export_public_repo.include_path/v1":
+            from scripts.release.publication_contract import verify_frozen_export
+            verify_frozen_export(root, manifest)
         entries = manifest["files"]
         if not isinstance(entries, list) or not entries:
             raise ValueError("export file inventory is empty or malformed")
@@ -229,7 +231,7 @@ def validate_caption_file(path: Path, *, root: Path) -> list[dict[str, Any]]:
     for phrase in (
         "fixed-cutoff",
         "implemented",
-        "PS4 evidence-assignment events",
+        "Changes involving positive tiers concern PS4 evidence assignment",
         "final ACMG/AMP classification requires all evidence criteria and clinical context",
     ):
         if phrase not in text:

@@ -27,6 +27,16 @@ SIGNED = re.compile(r'(?i)[?&](?:x-amz-(?:signature|credential|security-token)|s
 TEXT = {'.md', '.json', '.yaml', '.yml', '.py', '.sh', '.lean', '.txt', '.toml',
         '.cff', '.bib', '.csv', '.xml', '.rels', '.html', '.css', '.lua', '.svg', '.patch'}
 GENERATED = {'.gitattributes', 'PUBLIC_SOURCE_MAP.json'}
+A3_TOOLING = {'scripts/release/public_formal.py', 'scripts/release/public_package.py',
+    'scripts/release/publication_contract.py', 'scripts/release/caption_versions.py',
+    'scripts/release/frozen_p2_a3.py', 'scripts/pipeline/build_stage7_review.py',
+    'scripts/pipeline/stage9b_manuscript_checks.py', 'scripts/pipeline/stage9e_figure_style_check.py',
+    'tests/test_stage9g_manuscript_versions.py', 'tests/test_publication_a3.py',
+    'GNUmakefile', 'PUBLIC_PACKAGE_STATUS.md'}
+A3_EVIDENCE = {'manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf',
+    'formal/public-assurance/formal-report-review.json',
+    'formal/public-assurance/report-semantic-structure.json',
+    'formal/public-assurance/historical-provenance-applicability.json'}
 
 
 def require(condition, message):
@@ -265,6 +275,12 @@ def verify(root):
     for r in mapped:
         require(r['private_repository'] == PRIVATE_REPO and re.fullmatch('[0-9a-f]{40}', r['private_source_sha']) and
                 (r['private_source_sha'] in {BASELINE, FORMAL, source_map['publication_tooling_source']} or
+                 (r['private_source_sha'] == source_map.get('a3_tooling_source') and
+                  r['public_destination_path'] in A3_TOOLING) or
+                 (r['private_source_sha'] == source_map.get('a3_evidence_source') and
+                  r['public_destination_path'] in A3_EVIDENCE) or
+                 (r['private_source_sha'] == source_map.get('historical_projection_source') and
+                  r['public_destination_path'] == 'formal/public-assurance/endpoint-component-original.json') or
                  (r['private_source_sha'] == source_map.get('report_source_commit') and
                   r['public_destination_path'] in {'manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf',
                                                   'formal/public-assurance/formal-report-review.json'}) or

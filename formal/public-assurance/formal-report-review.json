@@ -1,176 +1,181 @@
 {
   "author_approval": false,
   "checks": [
-    "all 22 pages inspected",
-    "no missing glyphs, clipping, overlap or broken tables observed",
-    "source-signature extraction and margin checks separately passed"
+    "all 22 final pages directly inspected",
+    "all 22 original/derivative PNG bytes identical",
+    "unchanged extracted text/layout",
+    "strict PDF PASS",
+    "genuine semantic structure PASS"
   ],
   "independent_human_review": false,
-  "original_private_commit": "45b8af6d3a7f74ae05932b162653092197fc1097",
-  "original_private_path": "runs/formal-assurance-p1-20261018/audit/visual-review.json",
+  "original_pdf": {
+    "bytes": 155023,
+    "path": "runs/formal-assurance-p1-20261018/document/ps4lr_formal_assurance_v1.pdf",
+    "sha256": "6be5912591f2541384631b172345d1b70ab28fa105fa61fce1b219dfbbb07945"
+  },
   "pages": [
     {
-      "finding": "Scope, release-profile conclusion and approval ceiling readable.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Scope, release-profile conclusion and approval ceiling readable. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 1,
       "png_sha256": "02716d676e4608d0e7658a99e2b67e86469c50543b5f9d6e3e84d75f6af45e7f",
       "result": "PASS"
     },
     {
-      "finding": "Assumptions, historical outcomes and gate distinctions readable.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Assumptions, historical outcomes and gate distinctions readable. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 2,
       "png_sha256": "648ee2fee881b89e71d9f5797afaa6798aefd4aca4bac93b591e5d8f4f10ad63",
       "result": "PASS"
     },
     {
-      "finding": "Candidate enclosure proof and unrestricted candidate domain readable.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Candidate enclosure proof and unrestricted candidate domain readable. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 3,
       "png_sha256": "5cc85cd9f1215d8a500986cbef1dd922a3933bd6d8c063be88573df6b95ee342",
       "result": "PASS"
     },
     {
-      "finding": "Derivative/telescope argument and endpoint conventions readable.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Derivative/telescope argument and endpoint conventions readable. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 4,
       "png_sha256": "e83a8eb700e03588d176f3cd7089612304d45b9348d4f73ec952d9b46b99b5cb",
       "result": "PASS"
     },
     {
-      "finding": "FTC normalization, complement and n+1 shift readable.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "FTC normalization, complement and n+1 shift readable. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 5,
       "png_sha256": "68de4aa6c696d3755456e61808e588253ac748fa5ad08d5b621faf8edcab7dff",
       "result": "PASS"
     },
     {
-      "finding": "Individual checker outcomes and retained diagnostic readable; final runtime wording re-reviewed.",
-      "inspection": "direct final-page inspection",
+      "finding": "Individual checker outcomes and retained diagnostic readable; final runtime wording re-reviewed. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 6,
       "png_sha256": "29c4cb78acd073bfb466a2629600f190df78a20ae6e66be7b970b371d8f22873",
       "result": "PASS"
     },
     {
-      "finding": "Trust, isolation, axioms and non-independent review limits readable.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Trust, isolation, axioms and non-independent review limits readable. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 7,
       "png_sha256": "6138a71a07ead23c096c57cc8bb6ad84bd9fc037a8f70a299449ea77fa2be073",
       "result": "PASS"
     },
     {
-      "finding": "Implementation layers and numerical exclusions readable.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Implementation layers and numerical exclusions readable. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 8,
       "png_sha256": "891c83ffad17d62ae62d7e6686beae20ad76363ec204ddc7134b0491cb2f9b45",
       "result": "PASS"
     },
     {
-      "finding": "Principal signatures and math glyphs legible; no clipping.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Principal signatures and math glyphs legible; no clipping. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 9,
       "png_sha256": "9753e63d6b3bae9b271eb81ab29f23763fea1dcf073a04b02b1f0069963d6e47",
       "result": "PASS"
     },
     {
-      "finding": "Principal signatures and hypotheses legible; no clipping.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Principal signatures and hypotheses legible; no clipping. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 10,
       "png_sha256": "b4a2101e7307bb9fb726b819581f6f3f3368f0492c64851282f8a4bd849fca77",
       "result": "PASS"
     },
     {
-      "finding": "Principal signatures, open interval and certificate conclusions legible.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Principal signatures, open interval and certificate conclusions legible. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 11,
       "png_sha256": "96edc0d0bdcb810a5cbf9dae3fc5b735f17da74d5f20009de20c3765a50c9a3d",
       "result": "PASS"
     },
     {
-      "finding": "Other-root statement intact on a deliberately separate appendix page.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Other-root statement intact on a deliberately separate appendix page. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 12,
       "png_sha256": "93a0548508b60318a4dcaaa6d931af7d22a7d388932f9a1143ae30f0789dad07",
       "result": "PASS"
     },
     {
-      "finding": "All four frozen supporting statements legible; posterior conjunction intact.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "All four frozen supporting statements legible; posterior conjunction intact. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 13,
       "png_sha256": "d2fdd8202bf463a5964c2849df1edfd4e161c03a6e7ea1dbe7b6301d6df545ca",
       "result": "PASS"
     },
     {
-      "finding": "Integral, finite tails and polynomial definitions legible.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Integral, finite tails and polynomial definitions legible. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 14,
       "png_sha256": "879f87e8095b46c00a84fcbb152711b636e24450338ff3089dbfd755ab1f1e92",
       "result": "PASS"
     },
     {
-      "finding": "Rational/real definitions and candidate bound legible.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Rational/real definitions and candidate bound legible. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 15,
       "png_sha256": "725657743a129e71f3af8bf09712037a294c12587b26751573f4962b51c3b222",
       "result": "PASS"
     },
     {
-      "finding": "Bracket conditions, checker and Q definitions legible.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Bracket conditions, checker and Q definitions legible. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 16,
       "png_sha256": "a1b06de8c2fa32084df968e4f03e5be22c21ce8f89a773b8bd5073c2b018d849",
       "result": "PASS"
     },
     {
-      "finding": "Inventory rows and A/definition distinction legible.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Inventory rows and A/definition distinction legible. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 17,
       "png_sha256": "7291285e12e6807d8c899f94755a6aacad92d643eb560fde8e0183103e5e04b6",
       "result": "PASS"
     },
     {
-      "finding": "Inventory rows and long candidate theorem name legible.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Inventory rows and long candidate theorem name legible. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 18,
       "png_sha256": "be1e83f7e5bda19df3cb3e52ea405a21841604114ff4b2218805b4061706fd5c",
       "result": "PASS"
     },
     {
-      "finding": "Tail inventory and long complement/posterior names legible.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Tail inventory and long complement/posterior names legible. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 19,
       "png_sha256": "2aa69f9f41efa7bc3703ca984077aeebf1358aba41a848834d0ac1fe2ce2bf2c",
       "result": "PASS"
     },
     {
-      "finding": "Tool source/binary pins legible with retained optional failure.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Tool source/binary pins legible with retained optional failure. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 20,
       "png_sha256": "b723039076129e72606bbdf7e7d293cc3214bf1e6570bba2569122a055780e4b",
       "result": "PASS"
     },
     {
-      "finding": "Final exact SHA and input-manifest hashes re-reviewed; public-source caveat clear.",
-      "inspection": "direct final-page inspection",
+      "finding": "Final exact SHA and input-manifest hashes re-reviewed; public-source caveat clear. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 21,
       "png_sha256": "f3b17604609479a530052bed90bd2070bfff2556b273a690b593be036c519c98",
       "result": "PASS"
     },
     {
-      "finding": "Export/cache hashes, evidence navigation and P2 handoff readable.",
-      "inspection": "direct inspected raster; final raster byte-identical",
+      "finding": "Export/cache hashes, evidence navigation and P2 handoff readable. A3: no clipping, overlap or missing glyphs observed.",
+      "inspection": "A3 direct final-page inspection and byte-identical P1 raster",
       "page": 22,
       "png_sha256": "345afd8fa32bbeb1ca6dcd754823bb7eb55d766c0c91d3b0650c69a05e267bf5",
       "result": "PASS"
     }
   ],
   "pdf": {
-    "bytes": 155023,
+    "bytes": 260098,
     "path": "manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf",
-    "sha256": "6be5912591f2541384631b172345d1b70ab28fa105fa61fce1b219dfbbb07945"
+    "sha256": "4dd778291935f1d75b7a59557760fb3d0546282a2c8ec8d103a985dc40b90094"
   },
-  "provenance": "HISTORICAL P1 visual review; identity-checked public field projection, not strict PDF/release acceptance.",
+  "pdf_ua_certification": "NOT_CLAIMED",
   "renderer": "pdftoppm version 25.06.0",
   "reviewer": "Main Codex repository agent; not independent human or author review",
-  "schema_id": "ps4lr_p1_page_review_v1"
+  "schema_id": "ps4lr_A3_page_review_v1"
 }

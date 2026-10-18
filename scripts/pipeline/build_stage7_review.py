@@ -332,6 +332,7 @@ def scan_language(
                     "path": repo_relative(path),
                     "line": None,
                     "term": "__missing_file__",
+                    "rule": "missing_file",
                     "text": "language scan source is missing",
                 }
             )

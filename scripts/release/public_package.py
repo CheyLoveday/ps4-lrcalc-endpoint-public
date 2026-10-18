@@ -15,8 +15,8 @@ DOCUMENTS = {
         'sha256': '7ad0de08b19399bde2d8983244d76b06ee27008f27b1b3084a3092f29d71b3cd'},
     'supplementary_material.pdf': {'bytes': 2098992, 'pages': 34,
         'sha256': 'd61fd3c9d5ee4c2cf3019c2bee0cdea88f8a2653da51809442fd53ea7b4a9464'},
-    'ps4lr_formal_assurance_v1.pdf': {'bytes': 155023, 'pages': 22,
-        'sha256': '6be5912591f2541384631b172345d1b70ab28fa105fa61fce1b219dfbbb07945'},
+    'ps4lr_formal_assurance_v1.pdf': {'bytes': 260098, 'pages': 22,
+        'sha256': '4dd778291935f1d75b7a59557760fb3d0546282a2c8ec8d103a985dc40b90094'},
 }
 
 
@@ -32,7 +32,7 @@ def check_identities(root):
     gate.require([p['page'] for p in review['pages']] == list(range(1, 23)) and
                  all(p['result'] == 'PASS' for p in review['pages']), 'incomplete P1 page review')
     return {'status': 'EXACT_THREE_PDF_IDENTITIES_PASS', 'documents': DOCUMENTS,
-            'report_page_review': 'HISTORICAL_P1_IDENTITY_CHECKED', 'author_approval': False}
+            'report_page_review': 'A3_DERIVATIVE_ALL_PAGES_AND_P1_RASTER_IDENTITY_CHECKED', 'author_approval': False}
 
 
 def verify(root):
