@@ -264,7 +264,14 @@ def verify(root):
     records = {r['path']: r for r in files}
     for r in mapped:
         require(r['private_repository'] == PRIVATE_REPO and re.fullmatch('[0-9a-f]{40}', r['private_source_sha']) and
-                r['private_source_sha'] in {BASELINE, FORMAL, source_map['publication_tooling_source']} and
+                (r['private_source_sha'] in {BASELINE, FORMAL, source_map['publication_tooling_source']} or
+                 (r['private_source_sha'] == source_map.get('report_source_commit') and
+                  r['public_destination_path'] in {'manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf',
+                                                  'formal/public-assurance/formal-report-review.json'}) or
+                 (r['private_source_sha'] == source_map.get('package_tooling_source') and
+                  r['public_destination_path'] in {'scripts/release/public_formal.py',
+                    'scripts/release/public_package.py', 'GNUmakefile', 'PUBLIC_PACKAGE_STATUS.md',
+                    'tests/test_public_package.py'})) and
                 re.fullmatch('[0-9a-f]{64}', r['private_sha256']) and
                 r['licence_class'] in {'MIT', 'CC-BY-4.0', 'AZ-PHEWAS-RESEARCH-USE-ONLY', 'THIRD-PARTY-NOTICES'} and
                 r['release_eligibility'] == 'ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL',

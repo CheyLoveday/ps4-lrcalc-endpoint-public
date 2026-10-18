@@ -24,9 +24,9 @@
       "sha256": "82e793a7f6915d864f1844548485650e82a67f8c35b4422686444b2d882fd89a"
     },
     {
-      "bytes": 260,
+      "bytes": 380,
       "path": "GNUmakefile",
-      "sha256": "d01a8e1e606157bc9e367c0678023a40dfcd03f6b96ab89fafc8d9dff02c184b"
+      "sha256": "22dee83008f912ff3a582f81f3c350697e5c4537f212f26213e9cecc6b0ea04e"
     },
     {
       "bytes": 1069,
@@ -52,6 +52,11 @@
       "bytes": 4485,
       "path": "PUBLIC_FORMAL_ASSURANCE.md",
       "sha256": "6d8f3e904d94f81a99fcc65fee6cfd6d6af5bd8ee16cbca1b8ddee3e47b139fe"
+    },
+    {
+      "bytes": 1798,
+      "path": "PUBLIC_PACKAGE_STATUS.md",
+      "sha256": "69efddb10885cf0f781d15b11f03a2693a57a4cccf781d619e76395561bb4289"
     },
     {
       "bytes": 12248,
@@ -597,6 +602,11 @@
       "bytes": 1539,
       "path": "formal/public-assurance/formal-assurance-closeout.json",
       "sha256": "79c5769afa4aa275eb065b51ca66963cad434fa0de1f3e5f98a9f89bf4b9fa36"
+    },
+    {
+      "bytes": 7536,
+      "path": "formal/public-assurance/formal-report-review.json",
+      "sha256": "2552d69f076a87786fdaeb39df1ff022aa44aaaf2f9f7891023cd0a506220cfc"
     },
     {
       "bytes": 675,
@@ -1267,6 +1277,11 @@
       "bytes": 2155552,
       "path": "manuscript/versions/medrxiv/final/main_manuscript.pdf",
       "sha256": "7ad0de08b19399bde2d8983244d76b06ee27008f27b1b3084a3092f29d71b3cd"
+    },
+    {
+      "bytes": 155023,
+      "path": "manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf",
+      "sha256": "6be5912591f2541384631b172345d1b70ab28fa105fa61fce1b219dfbbb07945"
     },
     {
       "bytes": 1519455,
@@ -2319,9 +2334,14 @@
       "sha256": "6eff7ed9dfc8437247dabdead6cc5df303dc30f7e81f3c5fd52d83e59462d837"
     },
     {
-      "bytes": 16756,
+      "bytes": 17404,
       "path": "scripts/release/public_formal.py",
-      "sha256": "8d043217fab03436e8e5735af05e7628124c400a57d3daf9e7d63dc2ce800ee8"
+      "sha256": "4a114e8d6d7fbbf4a4726d0340491ee58073f438a341cfe9c95363e67838fccb"
+    },
+    {
+      "bytes": 3405,
+      "path": "scripts/release/public_package.py",
+      "sha256": "0c3a35f478aff12c53b0a755fd8d61d9add9a852e4c7317ffd0983f939e4e3ff"
     },
     {
       "bytes": 143,
@@ -2649,6 +2669,11 @@
       "sha256": "20c448662bc70846d6e2a58bf8c70392c93c4d2052b91ed1c3525f7687e8e852"
     },
     {
+      "bytes": 1874,
+      "path": "tests/test_public_package.py",
+      "sha256": "2012ad02659b47e607cbcee14cc52a084d9c34b9ac5c708350ce63f1448cdde1"
+    },
+    {
       "bytes": 3863,
       "path": "tests/test_quantity_provenance.py",
       "sha256": "e8d0db5b59f7d82cdbd6f773f551fc1bc242458eec859ff0567ddd74b329f2b1"
@@ -2921,17 +2946,17 @@
       "sha256": "4126ecea46f1a3ded37dc7cda602d78cfcc87893db6dcd008136ed400eb59d5a"
     },
     {
-      "bytes": 385147,
+      "bytes": 388730,
       "path": "PUBLIC_SOURCE_MAP.json",
-      "sha256": "23064902f79e1876a79e81597176bbe0a43c6bef58314d5d6e3261cb1354e8ac"
+      "sha256": "74fd585191b8c5eac427c6a2670366f614a83f6731eb2bae07b05b3d189583a2"
     }
   ],
   "repository_name": "ps4-lrcalc-endpoint-public",
   "schema_id": "ps4_lrcalc_public_export_manifest_v1",
-  "selection_policy": "standalone-final-paper-and-F6/P0-v1",
-  "source_bytes": 68849436,
-  "source_commit": "2d5a9258259478b9b1533ce643bd40506bda347a",
-  "source_file_count": 581,
-  "source_tree_digest": "c53d77edb8b66d955cb84d3206e465dacf27de1172abe310d28a2c9506ffcc66",
+  "selection_policy": "standalone-final-paper-F6-P1-report-P2-integration-v1",
+  "source_bytes": 69019840,
+  "source_commit": "ed1b18cd5533923ea51ef3a341b2e884c50ebad3",
+  "source_file_count": 586,
+  "source_tree_digest": "102f4c24f109d6107c38c0354b0c15a6e4d4874a8475f9de6a1d49b0124fcb97",
   "visibility_at_creation": "private"
 }
