@@ -1,0 +1,61 @@
+{
+  "coverage": "all visible Matplotlib Text artists after draw",
+  "image_sha256": "e5fb6befef004821fd035c0b34d248ad482eab8627bbe724ee704b5341a224c1",
+  "schema_id": "ps4lr_figure_text_v1",
+  "texts": [
+    {
+      "text": "OR = 1.0000"
+    },
+    {
+      "text": "Valid neutral-boundary check.\nIf the endpoint is fixed at \u03c0, the expected-table OR is 1."
+    },
+    {
+      "text": "0.0"
+    },
+    {
+      "text": "0.2"
+    },
+    {
+      "text": "0.4"
+    },
+    {
+      "text": "0.6"
+    },
+    {
+      "text": "0.8"
+    },
+    {
+      "text": "1.0"
+    },
+    {
+      "text": "Panel A \u2014 fully expected neutral-boundary table"
+    },
+    {
+      "text": "OR = 1.4750"
+    },
+    {
+      "text": "Published mixed-table check: neutral-boundary-expected\ncarriers are mixed with observed non-carriers."
+    },
+    {
+      "text": "0.0"
+    },
+    {
+      "text": "0.2"
+    },
+    {
+      "text": "0.4"
+    },
+    {
+      "text": "0.6"
+    },
+    {
+      "text": "0.8"
+    },
+    {
+      "text": "1.0"
+    },
+    {
+      "text": "Panel B \u2014 mixed expected/observed table"
+    }
+  ]
+}

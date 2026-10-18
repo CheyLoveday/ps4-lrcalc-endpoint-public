@@ -1,0 +1,147 @@
+{
+  "axiom_policy": "Separate mandatory transitive audit and Comparator used-axiom guard; raw hard-error config false is retained, not concealed.",
+  "checked_declarations": [
+    "CarfProofs.Projects.PS4LR.p_plug_xR_cast",
+    "CarfProofs.Projects.PS4LR.anchor_recovery",
+    "CarfProofs.Projects.PS4LR.anchor_uniqueness",
+    "CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity",
+    "CarfProofs.Projects.PS4LR.displacement_from_anchor",
+    "CarfProofs.Projects.PS4LR.anchor_iff",
+    "CarfProofs.Projects.PS4LR.betaBernstein_derivative",
+    "CarfProofs.Projects.PS4LR.beta_sum_difference",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_zero",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_one",
+    "CarfProofs.Projects.PS4LR.betaDerivativeScale_pos",
+    "CarfProofs.Projects.PS4LR.betaTail_hasDerivAt",
+    "CarfProofs.Projects.PS4LR.betaTail_integral",
+    "CarfProofs.Projects.PS4LR.betaTail_one",
+    "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos",
+    "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+    "CarfProofs.Projects.PS4LR.betaBinomial_tails_sum",
+    "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail",
+    "CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails",
+    "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint",
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound",
+    "CarfProofs.Projects.PS4LR.p_plug_x_difference_identity",
+    "CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone",
+    "CarfProofs.Projects.PS4LR.binomialMass_nonneg",
+    "CarfProofs.Projects.PS4LR.binomialMass_sum",
+    "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic",
+    "CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi",
+    "CarfProofs.Projects.PS4LR.OR_cast",
+    "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real",
+    "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+    "CarfProofs.Projects.PS4LR.root_cells_pos",
+    "CarfProofs.Projects.PS4LR.root_expected_table_or",
+    "CarfProofs.Projects.PS4LR.mixed_table_or_eq_x",
+    "CarfProofs.Projects.PS4LR.plug_minus_pi_identity",
+    "CarfProofs.Projects.PS4LR.expected_null_or_one",
+    "CarfProofs.Projects.PS4LR.QR_cast",
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_iff",
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_sound",
+    "CarfProofs.Projects.PS4LR.Q_at_zero",
+    "CarfProofs.Projects.PS4LR.Q_at_one",
+    "CarfProofs.Projects.PS4LR.Q_zero_pos",
+    "CarfProofs.Projects.PS4LR.Q_one_neg",
+    "CarfProofs.Projects.PS4LR.Q_continuous",
+    "CarfProofs.Projects.PS4LR.root_exists_in_unit_interval",
+    "CarfProofs.Projects.PS4LR.leading_coeff_pos",
+    "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval",
+    "CarfProofs.Projects.PS4LR.distinct_roots_product",
+    "CarfProofs.Projects.PS4LR.root_other_gt_one",
+    "CarfProofs.Projects.PS4LR.root_in_unit_is_smaller"
+  ],
+  "common_trust": "Same specification, exporter format and dependency sources; Rust checking implementation is distinct from native Lean.",
+  "diagnostics": {
+    "message": "Unable to print axioms",
+    "optional_pretty_printer_errors": 1,
+    "suppressed": false,
+    "typechecker_errors": 0
+  },
+  "execution_evidence": [
+    {
+      "commands": [
+        {
+          "exit_code": 0,
+          "id": "nanoda",
+          "log_binding": {
+            "bytes": 114,
+            "sha256": "81e7491e435c670765d93a74f20be8708f06fcd42465820fcb7fcc8b8fc8f9ec"
+          },
+          "timed_out": false
+        }
+      ]
+    },
+    {
+      "commands": [
+        {
+          "exit_code": 0,
+          "id": "nanoda",
+          "log_binding": {
+            "bytes": 114,
+            "sha256": "81e7491e435c670765d93a74f20be8708f06fcd42465820fcb7fcc8b8fc8f9ec"
+          },
+          "timed_out": false
+        }
+      ]
+    }
+  ],
+  "exported_declarations_checked": 37202,
+  "input": {
+    "bytes": 209844784,
+    "sha256": "1c5571ca0f095bb00fd1431c3eaf03da0fa1e8fc754e23567ac9cece830b1e6a"
+  },
+  "named_definitions": [
+    "CarfProofs.Projects.PS4LR.OR",
+    "CarfProofs.Projects.PS4LR.ORR",
+    "CarfProofs.Projects.PS4LR.Q",
+    "CarfProofs.Projects.PS4LR.QR",
+    "CarfProofs.Projects.PS4LR.betaBinomialLowerTail",
+    "CarfProofs.Projects.PS4LR.betaBinomialSize",
+    "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+    "CarfProofs.Projects.PS4LR.betaDerivativeScale",
+    "CarfProofs.Projects.PS4LR.betaKernel",
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial",
+    "CarfProofs.Projects.PS4LR.binomialMass",
+    "CarfProofs.Projects.PS4LR.candidateErrorBound",
+    "CarfProofs.Projects.PS4LR.incompleteBeta",
+    "CarfProofs.Projects.PS4LR.p_plug",
+    "CarfProofs.Projects.PS4LR.p_plug_x",
+    "CarfProofs.Projects.PS4LR.p_plug_xR",
+    "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta",
+    "CarfProofs.Projects.PS4LR.rootBracketCheck",
+    "CarfProofs.Projects.PS4LR.rootBracketCondition",
+    "CarfProofs.Projects.PS4LR.π"
+  ],
+  "omitted": "Private operational logs, host paths and internal source/evidence inventories; originals remain private and immutable.",
+  "original_private_path": "runs/formal-assurance-f6-20261018/small-retained-reports/nanoda-report.json",
+  "original_private_source_sha": "64ef51474451fd72dc166a978bee43c5c97dc2d0",
+  "provenance": "HISTORICAL private F6/F5 evidence; public field projection, not a new execution",
+  "schema_id": "ps4lr_public_evidence_projection_v1",
+  "status": "PASS",
+  "tool": {
+    "binary": "target/release/nanoda_bin",
+    "binary_binding": {
+      "bytes": 1226496,
+      "sha256": "0636fe4db70f6034b2328cca21caf9318d81f261f9fee0fcd0e33e5103991fed"
+    },
+    "build": [
+      "cargo",
+      "build",
+      "--release",
+      "--locked",
+      "-j",
+      "2"
+    ],
+    "dependencies": [],
+    "dependency_lock": {
+      "bytes": 6444,
+      "sha256": "b007b2dd1d04fc1cffbd494e0f409ed589d926b3e455a0ad2e605414da028248"
+    },
+    "name": "nanoda",
+    "revision": "f67473ba5f9397266f89c7852082c9c914b5d219",
+    "url": "https://github.com/ammkrn/nanoda_lib.git"
+  }
+}

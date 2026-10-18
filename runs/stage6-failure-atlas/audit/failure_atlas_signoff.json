@@ -1,0 +1,45 @@
+{
+  "hard_fail_count": 0,
+  "hard_failures": [],
+  "run_root": "runs/stage6-failure-atlas",
+  "schema_id": "failure_atlas_signoff_v1",
+  "stage5_non_regression_hashes": {
+    "runs/contract-check/audit/signoff.json": {
+      "bytes": 145,
+      "sha256": "4bff1d6f228a18a8d0f5dd612313fa5f918ec491095e9bdfc868dafd9b5f2a30"
+    },
+    "runs/contract-check/audit/stray_digits_report.json": {
+      "bytes": 11095,
+      "sha256": "45702d73419803d96ce15768a1397976621db0043ec0f6ed88be9a9563496194"
+    },
+    "runs/contract-check/audit/validation.json": {
+      "bytes": 37332,
+      "sha256": "ca85218d7ca182f531e3e91f9d487cd067009d9fc18a2a34d323a010397a0152"
+    },
+    "runs/contract-check/quantities/quantities.json": {
+      "bytes": 17006,
+      "sha256": "a8531462233525a72ea8cb1f7e06015d4a801034ff0f438fd1e3a304c8790a5f"
+    }
+  },
+  "status": "PASS",
+  "summary": {
+    "artifact_manifest_file_count": 37,
+    "clinical_tier_shift_count": 120,
+    "clinical_unique_row_ids_with_any_shift": 104,
+    "exact_rows": 200,
+    "exact_validation_status": "PASS",
+    "full_local_rows": 2100,
+    "full_max_tier_discordance": 0.2186651507148693,
+    "full_modal_rows": 2100,
+    "full_modal_soft_warning_count": 6,
+    "full_modal_validation_status": "PASS",
+    "full_nonzero_discordance_cells": 702,
+    "full_plan_cells": 2100,
+    "full_summary_status": "PASS",
+    "mc_reps": 5000,
+    "mc_rows": 200,
+    "overlay_status": "PASS_WITH_JOIN_REQUIRED",
+    "plan_cells": 200,
+    "projection_rows": 10836
+  }
+}

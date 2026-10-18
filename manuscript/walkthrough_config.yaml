@@ -1,0 +1,246 @@
+# Analytical review package configuration.
+# Controls: title, review-unit order, figure placement, and framing hierarchy.
+# Edit this file and rerun the pipeline to restructure the review package.
+
+title: >-
+  PS4-LRCalc uses an observed-data-dependent hypothesis endpoint:
+  Lean-checked algebra validation and simulation evidence of ACMG evidence-tier distortion
+
+authors:
+  - Chey Loveday
+
+subtitle: >-
+  Integrated analytical evidence review package with methods, results,
+  validation crosswalks, and deterministic reproducibility metadata.
+
+document_kind: analytical_evidence_review_package
+artifact_label: Analytical evidence review package
+section_label_prefix: AU
+figure_label_prefix: AF
+
+review_groups:
+  core_sequence:
+    label: Core analytical sequence
+    description: Methods, results, and discussion units required for content review.
+  extended_checks:
+    label: Extended analytical checks
+    description: Additional review units retained for inspection before manuscript placement decisions.
+
+# Thesis sentence repeated in intro close and discussion open.
+thesis: >-
+  The issue is not the binomial likelihood.
+  The issue is the endpoint construction.
+
+# Master claim. Everything else is subordinate to this.
+primary_claim: >-
+  The method uses an observed-data-dependent hypothesis endpoint
+  for the parameter of interest.
+
+# Hierarchy (for author reference, not rendered directly):
+# 1. Primary claim: observed-data-dependent hypothesis endpoint
+# 2. Mechanism: exact leak identity and directional shift
+# 3. Diagnostic symptom: mixed-table validation is self-confirming
+# 4. Consequence: evidence-tier distortion at Tavtigian cutpoints
+
+# Review-unit ordering. Each entry names a file in manuscript/sections/.
+# `review_group` controls the current review surface. `placement` is retained
+# as a compatibility field only; it is not a final main-text/supplement decision.
+# Figure names in `figures` are compatibility output stems only. Scientific
+# identity is resolved through config/result_registry.yaml and generated
+# stable_id/result_ids manifests, not through these path keys or display order.
+sections:
+  - id: intro
+    title: "The endpoint construction depends on observed data"
+    file: 01_intro.md
+    review_group: core_sequence
+    placement: unassigned
+    figures: []
+
+  - id: correct_null
+    title: "The correct neutral endpoint under the shared binomial"
+    file: 02_correct_null.md
+    review_group: core_sequence
+    placement: unassigned
+    figures: []
+
+  - id: self_confirming_validation
+    title: "The published validation is algebraically self-confirming"
+    file: 03_self_confirming_validation.md
+    review_group: core_sequence
+    placement: unassigned
+    figures:
+      - figure01_clare_check
+
+  - id: leak_identity
+    title: "Exact leak identity: endpoint shift as a function of observed signal"
+    file: 04_leak_identity.md
+    review_group: core_sequence
+    placement: unassigned
+    figures:
+      - figure02_boundary_leak
+
+  - id: directionality
+    title: "Directionality: the shift favours the alternative"
+    file: 05_directionality.md
+    review_group: core_sequence
+    placement: unassigned
+    figures: []
+
+  - id: fixed_boundary
+    title: "Constructive fix: a data-independent endpoint from the same likelihood"
+    file: 06_fixed_boundary.md
+    review_group: core_sequence
+    placement: unassigned
+    figures:
+      - figure03_fixed_boundary_replacement
+
+  - id: not_profile_likelihood
+    title: "This is not profile likelihood"
+    file: 07_not_profile_likelihood.md
+    review_group: core_sequence
+    placement: unassigned
+    figures: []
+
+  - id: tier_distortion
+    title: "ACMG evidence-tier distortion at Tavtigian cutpoints"
+    file: 08_tier_distortion.md
+    review_group: core_sequence
+    placement: unassigned
+    figures:
+      - figure05_upgrade_burden
+
+  - id: null_side
+    title: "Neutral-boundary-side tier inflation"
+    file: 09_null_side.md
+    review_group: core_sequence
+    placement: unassigned
+    figures:
+      - figure06_null_harm
+
+  - id: replicate_divergence
+    title: "Per-replicate divergence is not a Monte Carlo averaging artefact"
+    file: 10_replicate_divergence.md
+    review_group: core_sequence
+    placement: unassigned
+    figures:
+      - figure08_replicate_divergence
+
+  - id: clinical_overlap
+    title: "Overlap with clinical cohort-scale parameters"
+    file: 11_clinical_overlap.md
+    review_group: core_sequence
+    placement: unassigned
+    figures: []
+
+  - id: diagnosis
+    title: "Diagnosis: the issue is the endpoint construction"
+    file: 12_diagnosis.md
+    review_group: core_sequence
+    placement: unassigned
+    figures: []
+
+  - id: validation_stack
+    title: "Validation stack: Lean-checked algebra, simulation, and crosswalk"
+    file: 13_validation_stack.md
+    review_group: core_sequence
+    placement: unassigned
+    figures: []
+
+  # --- extended analytical checks ---
+
+  - id: lr_geometry
+    title: "LR inflation geometry across parameter space"
+    file: S01_lr_geometry.md
+    review_group: extended_checks
+    placement: unassigned
+    figures:
+      - figure04_distortion_geometry
+
+  - id: net_distortion
+    title: "Lambda-weighted net distortion"
+    file: S02_net_distortion.md
+    review_group: extended_checks
+    placement: unassigned
+    figures:
+      - figure07_net_distortion
+
+  - id: worst_regimes
+    title: "Worst-case parameter regimes"
+    file: S03_worst_regimes.md
+    review_group: extended_checks
+    placement: unassigned
+    figures: []
+
+  - id: leak_residual
+    title: "Leak residual numerical validation"
+    file: S04_leak_residual.md
+    review_group: extended_checks
+    placement: unassigned
+    figures:
+      - figureS01_leak_residual_validation
+
+# Visual abstract: argument flow rendered as an inline diagram at the top
+# of the walkthrough, after the TOC and before the first analytical unit.
+visual_abstract:
+  enabled: true
+  title: "Argument structure"
+  # Each node: id, label, type (claim/mechanism/diagnostic/consequence/fix/validation).
+  # Node text is authored in config/reporting_contract.yaml as
+  # `detail_template` and (for numeric-bearing labels) `label_template`,
+  # so every number resolves from quantities.json. Do not add `detail:` or
+  # numeric literals in `label:` here.
+  nodes:
+    - id: primary
+      label: "Observed-data-dependent hypothesis endpoint"
+      type: claim
+    - id: leak
+      label: "Leak identity"
+      type: mechanism
+    - id: direction
+      label: "Directional shift"
+      type: mechanism
+    - id: self_confirm
+      label: "Self-confirming validation"
+      type: diagnostic
+    - id: tier_distortion
+      label: "ACMG tier distortion"
+      type: consequence
+    - id: null_harm
+      label: "Both-direction tier change"
+      type: consequence
+    - id: load_bearing
+      label: "Load-bearing PS4 risk"
+      type: consequence
+    - id: fixed
+      label: "Fixed-margin endpoint replacement"
+      type: fix
+    - id: formal
+      label: "Lean-checked algebra validation"
+      type: validation
+    - id: simulation
+      label: "Historical Monte Carlo parity layer"
+      type: validation
+    - id: residual
+      label: "Machine-epsilon residual validation"
+      type: validation
+  # Edges define the logical flow
+  edges:
+    - [primary, leak]
+    - [primary, self_confirm]
+    - [leak, direction]
+    - [direction, tier_distortion]
+    - [direction, null_harm]
+    - [tier_distortion, load_bearing]
+    - [null_harm, load_bearing]
+    - [primary, fixed]
+    - [leak, formal]
+    - [self_confirm, formal]
+    - [load_bearing, simulation]
+    - [tier_distortion, simulation]
+    - [null_harm, simulation]
+    - [leak, residual]
+
+# Figure legends, numeric templates, theorem crosswalks, sweep manifests, and
+# proof summaries are generated by the Snakemake pipeline from
+# config/reporting_contract.yaml and run-root inputs. Keep this file as
+# structure only.

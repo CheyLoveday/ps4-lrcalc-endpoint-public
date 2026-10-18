@@ -1,0 +1,50 @@
+{
+  "cohort_refs": [],
+  "display_number": "1",
+  "figure_class": "clare_check_table",
+  "figure_id": "F1",
+  "heading": "AF01. Comparison of two neutral-boundary-validation contingency tables for PS4-LRCalc",
+  "legend": {
+    "abbreviations": "OR, odds ratio; N1, total cases; N2, total controls; N = N1 + N2; n, carrier pool size; x, target odds ratio; pi = N1/N.",
+    "description_template": "Two 2x2 contingency tables are shown side by side for one worked example configuration (N1 = {render.N1}, N2 = {render.N2}, n = {render.n}, x = {render.x}). Panel A uses a fully expected neutral-boundary table at p = pi = N1/N. Panel B mixes neutral-boundary-expected carrier counts with observed non-carrier counts. The odds ratio is displayed below each table.",
+    "stats_template": "No simulation. Values are computed analytically from the plug-in endpoint formula and the shared carrier-conditional binomial model.",
+    "worked_example_template": "The worked example uses observed counts a = {render.observed_case_carriers}, b = {render.observed_control_carriers}, c = {render.observed_case_non_carriers}, d = {render.observed_control_non_carriers}. The renderer computes both tables from the same variables used in the legend."
+  },
+  "quantity_refs": [
+    "supporting_cutpoint",
+    "moderate_cutpoint",
+    "strong_cutpoint",
+    "vstrong_cutpoint"
+  ],
+  "render": {
+    "N1": 30,
+    "N2": 300,
+    "n": 15,
+    "observed_case_carriers": 10,
+    "observed_case_non_carriers": 20,
+    "observed_control_carriers": 5,
+    "observed_control_non_carriers": 295,
+    "x": 1.5
+  },
+  "required_legend_fields": [
+    "description",
+    "stats",
+    "worked_example",
+    "abbreviations"
+  ],
+  "result_ids": [
+    "correct_neutral_endpoint",
+    "mixed_table_self_confirmation"
+  ],
+  "review_id": "AF01",
+  "source_analysis_ids": [
+    "analytic_reference"
+  ],
+  "stable_id": "mixed_table_validation_check",
+  "stem": "figure01_clare_check",
+  "theorem_refs": [
+    "expected_null_or_one",
+    "mixed_table_or_artifact"
+  ],
+  "title_text": "Comparison of two neutral-boundary-validation contingency tables for PS4-LRCalc"
+}

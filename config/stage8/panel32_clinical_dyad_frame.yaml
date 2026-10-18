@@ -1,0 +1,252 @@
+# Stage 8 panel32 clinical dyad decision frame.
+#
+# This is a presence-audit frame, not the scoring lock. It translates the
+# 2026-04-29 scope-lock dyads into conservative AZ phenotype code patterns so
+# we can check which labels actually exist before extending dyads.yaml and
+# phenotype_lock.yaml.
+
+BRCA1:
+  HBOC_breast:
+    icd_patterns: [C50, D05, Z853, "Block C50-C50"]
+    self_report_codes: ["20001#1002"]
+  HBOC_ovarian:
+    icd_patterns: [C56, C57, "Block C56-C56"]
+    self_report_codes: ["20001#1039"]
+
+BRCA2:
+  HBOC_breast:
+    icd_patterns: [C50, D05, Z853, "Block C50-C50"]
+    self_report_codes: ["20001#1002"]
+  HBOC_ovarian:
+    icd_patterns: [C56, C57, "Block C56-C56"]
+    self_report_codes: ["20001#1039"]
+  pancreatic:
+    icd_patterns: [C25]
+    self_report_codes: ["20001#1026"]
+  prostate:
+    icd_patterns: [C61, D075]
+    self_report_codes: ["20001#1044"]
+
+PALB2:
+  HBOC_breast:
+    icd_patterns: [C50, D05, Z853, "Block C50-C50"]
+    self_report_codes: ["20001#1002"]
+  pancreatic:
+    icd_patterns: [C25]
+    self_report_codes: ["20001#1026"]
+
+ATM:
+  HBOC_breast:
+    icd_patterns: [C50, D05, Z853, "Block C50-C50"]
+    self_report_codes: ["20001#1002"]
+  pancreatic:
+    icd_patterns: [C25]
+    self_report_codes: ["20001#1026"]
+
+CHEK2:
+  HBOC_breast:
+    icd_patterns: [C50, D05, Z853, "Block C50-C50"]
+    self_report_codes: ["20001#1002"]
+  prostate:
+    icd_patterns: [C61, D075]
+    self_report_codes: ["20001#1044"]
+  colorectal:
+    icd_patterns: [C18, C19, C20]
+    self_report_codes: ["20001#1020", "20001#1022"]
+
+CDH1:
+  gastric:
+    icd_patterns: [C16, D00]
+    self_report_codes: ["20001#1018"]
+  lobular_breast:
+    icd_patterns: [C501, C504]
+    self_report_codes: []
+    caveat: "AZ codes breast subsite, not lobular histology; C501/C504 are scope-lock approximants."
+
+PTEN:
+  breast:
+    icd_patterns: [C50, D05, Z853, "Block C50-C50"]
+    self_report_codes: ["20001#1002"]
+  thyroid:
+    icd_patterns: [C73]
+    self_report_codes: ["20001#1065"]
+  endometrial:
+    icd_patterns: [C54, C55]
+    self_report_codes: ["20001#1040"]
+
+STK11:
+  gastric:
+    icd_patterns: [C16, D00]
+    self_report_codes: ["20001#1018"]
+  colon:
+    icd_patterns: [C18, C19, C20]
+    self_report_codes: ["20001#1020", "20001#1022"]
+  pancreatic:
+    icd_patterns: [C25]
+    self_report_codes: ["20001#1026"]
+  breast:
+    icd_patterns: [C50, D05, Z853, "Block C50-C50"]
+    self_report_codes: ["20001#1002"]
+  ovarian:
+    icd_patterns: [C56, C57, "Block C56-C56"]
+    self_report_codes: ["20001#1039"]
+
+RET:
+  medullary_thyroid:
+    icd_patterns: [C73]
+    self_report_codes: ["20001#1065"]
+    caveat: "AZ does not distinguish medullary thyroid carcinoma from all thyroid cancer in the generic ICD code."
+  pheochromocytoma:
+    icd_patterns: [D350, D35, C74, E27]
+    self_report_codes: ["20002#1232", "20002#1233"]
+    caveat: "Pheochromocytoma-specific labels are sparse; adrenal neoplasm/disorder codes are broader."
+
+NF1:
+  neurofibroma:
+    icd_patterns: [Q850, Q85]
+    self_report_codes: []
+  female_breast:
+    icd_patterns: [C50, D05, Z853, "Block C50-C50"]
+    self_report_codes: ["20001#1002"]
+  cns_tumour:
+    icd_patterns: [C70, C71, C72, D32, D33]
+    self_report_codes: []
+
+LDLR:
+  hyperlipidaemia:
+    icd_patterns: [E780, E78]
+    self_report_codes: ["20002#1473"]
+  myocardial_infarction:
+    icd_patterns: [I21, I22, I23, I252]
+    self_report_codes: ["20002#1075", "6150#1"]
+  coronary_artery_disease:
+    icd_patterns: [I20, I24, I25]
+    exclude_icd_patterns: [I252]
+    self_report_codes: ["20002#1074", "6150#2"]
+
+MYBPC3:
+  HCM:
+    icd_patterns: [I421, I422, I42, "Block I30-I52"]
+    self_report_codes: ["20002#1588", "20002#1079"]
+
+MYH7:
+  HCM:
+    icd_patterns: [I421, I422, I42, "Block I30-I52"]
+    self_report_codes: ["20002#1588", "20002#1079"]
+
+HNF1A:
+  MODY_T2DM:
+    icd_patterns: [E11, E13, "Block E10-E14"]
+    self_report_codes: ["20002#1220", "20002#1223", "120007#120007", "2443#2443"]
+    caveat: "AZ diabetes codes do not isolate MODY3; E11/E13/T2DM labels are broader anchors."
+
+ACTC1:
+  HCM:
+    icd_patterns: [I421, I422, I42, "Block I30-I52"]
+    self_report_codes: ["20002#1588", "20002#1079"]
+
+MYL2:
+  HCM:
+    icd_patterns: [I421, I422, I42, "Block I30-I52"]
+    self_report_codes: ["20002#1588", "20002#1079"]
+
+MYL3:
+  HCM:
+    icd_patterns: [I421, I422, I42, "Block I30-I52"]
+    self_report_codes: ["20002#1588", "20002#1079"]
+
+FLNC:
+  HCM:
+    icd_patterns: [I421, I422]
+    self_report_codes: ["20002#1588"]
+  DCM:
+    icd_patterns: [I420, I429]
+    self_report_codes: []
+
+LMNA:
+  DCM:
+    icd_patterns: [I420, I42, I429, "Block I30-I52"]
+    self_report_codes: ["20002#1079"]
+  conduction:
+    icd_patterns: [I44, I45, I47]
+    self_report_codes: []
+
+RBM20:
+  DCM:
+    icd_patterns: [I420, I42, I429, "Block I30-I52"]
+    self_report_codes: ["20002#1079"]
+
+DSP:
+  ACM_ARVC:
+    icd_patterns: [I428, I42, I429, I472, I46, I49, "Block I30-I52"]
+    self_report_codes: ["20002#1079"]
+    caveat: "ARVC has no dedicated ICD-10 code; I428/I472 and broad cardiomyopathy labels are approximants."
+
+PKP2:
+  ACM_ARVC:
+    icd_patterns: [I428, I42, I429, I472, I46, I49, "Block I30-I52"]
+    self_report_codes: ["20002#1079"]
+    caveat: "ARVC has no dedicated ICD-10 code; expected UKB scope-leakage demonstrator."
+
+DSC2:
+  ACM_ARVC:
+    icd_patterns: [I428, I42, I429, I472, I46, I49, "Block I30-I52"]
+    self_report_codes: ["20002#1079"]
+
+DSG2:
+  ACM_ARVC:
+    icd_patterns: [I428, I42, I429, I472, I46, I49, "Block I30-I52"]
+    self_report_codes: ["20002#1079"]
+
+JUP:
+  ACM_ARVC:
+    icd_patterns: [I428, I42, I429, I472, I46, I49, "Block I30-I52"]
+    self_report_codes: ["20002#1079"]
+    caveat: "AD ARVC only; AR Naxos scope excluded."
+
+FBN1:
+  thoracic_aortic_aneurysm:
+    icd_patterns: [I711, I712, I71]
+    self_report_codes: ["20002#1492"]
+  marfan:
+    icd_patterns: [Q874]
+    self_report_codes: []
+
+ACTA2:
+  thoracic_aortic_aneurysm:
+    icd_patterns: [I711, I712, I71]
+    self_report_codes: ["20002#1492"]
+
+SMAD3:
+  thoracic_aortic_aneurysm:
+    icd_patterns: [I711, I712, I71]
+    self_report_codes: ["20002#1492"]
+
+TGFBR1:
+  thoracic_aortic_aneurysm:
+    icd_patterns: [I711, I712, I71]
+    self_report_codes: ["20002#1492"]
+
+TGFBR2:
+  thoracic_aortic_aneurysm:
+    icd_patterns: [I711, I712, I71]
+    self_report_codes: ["20002#1492"]
+
+PKD1:
+  ADPKD:
+    icd_patterns: [Q612, Q613, Q61]
+    self_report_codes: ["20002#1427"]
+  CKD:
+    icd_patterns: [N18, N19]
+    self_report_codes: []
+
+GLA:
+  fabry:
+    icd_patterns: [E752, E75]
+    self_report_codes: []
+  fabry_cardiac:
+    icd_patterns: [I42, I420, I421, I422, I429, "Block I30-I52"]
+    self_report_codes: ["20002#1079", "20002#1588"]
+  fabry_renal:
+    icd_patterns: [N18, N19]
+    self_report_codes: []

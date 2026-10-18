@@ -1,0 +1,199 @@
+{
+  "coverage": "all visible Matplotlib Text artists after draw",
+  "image_sha256": "f52385e0ce6efe6f511c249b37bb63811d3fda86af3eb5cb16268530dc869263",
+  "schema_id": "ps4lr_figure_text_v1",
+  "texts": [
+    {
+      "text": "A"
+    },
+    {
+      "text": "Generated carrier-count\noutcomes"
+    },
+    {
+      "text": "Centered case-carrier signal\n$-(a-n\\pi)$"
+    },
+    {
+      "text": "\u22121000"
+    },
+    {
+      "text": "\u2212500"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "500"
+    },
+    {
+      "text": "1000"
+    },
+    {
+      "text": "Scaled comparator displacement\n$(N-n)\\{p_{\\rm impl}(1)-\\pi\\}$"
+    },
+    {
+      "text": "\u22121000"
+    },
+    {
+      "text": "\u2212750"
+    },
+    {
+      "text": "\u2212500"
+    },
+    {
+      "text": "\u2212250"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "250"
+    },
+    {
+      "text": "500"
+    },
+    {
+      "text": "750"
+    },
+    {
+      "text": "1000"
+    },
+    {
+      "text": "Grid A"
+    },
+    {
+      "text": "Grid B"
+    },
+    {
+      "text": "identity y = x"
+    },
+    {
+      "text": "B"
+    },
+    {
+      "text": "Empirical rows:\nsame identity"
+    },
+    {
+      "text": "tier disagreement"
+    },
+    {
+      "text": "pale = concordant"
+    },
+    {
+      "text": "Centered case-carrier signal\n$-(a-n\\pi)$"
+    },
+    {
+      "text": "\u2212600"
+    },
+    {
+      "text": "\u2212400"
+    },
+    {
+      "text": "\u2212200"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "200"
+    },
+    {
+      "text": "400"
+    },
+    {
+      "text": "600"
+    },
+    {
+      "text": "Scaled comparator displacement\n$(N-n)\\{p_{\\rm impl}(1)-\\pi\\}$"
+    },
+    {
+      "text": "\u2212600"
+    },
+    {
+      "text": "\u2212400"
+    },
+    {
+      "text": "\u2212200"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "200"
+    },
+    {
+      "text": "400"
+    },
+    {
+      "text": "600"
+    },
+    {
+      "text": "C"
+    },
+    {
+      "text": "Pathogenic-enrichment-cutoff shift"
+    },
+    {
+      "text": "98.5% absolute-displacement display limit"
+    },
+    {
+      "text": "Target gap: target OR relative to observed OR\n$D_{\\rm obs}=\\log_2(x/\\widehat{OR}_{\\rm row})$"
+    },
+    {
+      "text": "\u22126"
+    },
+    {
+      "text": "\u22124"
+    },
+    {
+      "text": "\u22122"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "2"
+    },
+    {
+      "text": "4"
+    },
+    {
+      "text": "6"
+    },
+    {
+      "text": "Pathogenic-enrichment-cutoff shift\n$p_{\\rm impl}(x)-p_{\\rm fixed}(x)$"
+    },
+    {
+      "text": "\u22120.06"
+    },
+    {
+      "text": "\u22120.04"
+    },
+    {
+      "text": "\u22120.02"
+    },
+    {
+      "text": "0.00"
+    },
+    {
+      "text": "0.02"
+    },
+    {
+      "text": "0.04"
+    },
+    {
+      "text": "0.06"
+    },
+    {
+      "text": "observed-row targets"
+    },
+    {
+      "text": "dataset-derived anchors"
+    },
+    {
+      "text": "class-burden targets"
+    },
+    {
+      "text": "tier disagreement"
+    }
+  ]
+}

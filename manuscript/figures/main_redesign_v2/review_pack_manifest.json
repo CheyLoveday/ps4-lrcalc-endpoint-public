@@ -1,0 +1,103 @@
+{
+  "contact_sheet": {
+    "bytes": 1659319,
+    "path": "manuscript/figures/main_redesign_v2/main_figure_redesign_v2_contact_sheet.png",
+    "sha256": "e2356e235535bd77c8c62284318672765dfbb07afc2a30f5fb4407db7bbc0cd0"
+  },
+  "description": "Promoted data-driven main figure set for the fixed-cutoff manuscript.",
+  "figures": [
+    {
+      "bytes": 523740,
+      "figure": 1,
+      "png": "manuscript/figures/main_redesign_v2/figure1_endpoint_identity_displacement.png",
+      "png_sha256": "636536e5c4ad14105777aff8d8d8175b11840defdcfd28ff1f0d08a4c09165ef",
+      "render_json": "manuscript/figures/main_redesign_v2/figure1_endpoint_identity_displacement.render.json",
+      "render_json_sha256": "9dbcb43fd10389cac494344a014acfb1f7e73ba051311a800411e5db82cec998",
+      "svg": "manuscript/figures/main_redesign_v2/figure1_endpoint_identity_displacement.svg",
+      "svg_sha256": "05f04003e78c8f80fa4066f4d58af9bbb554b350d24fe48663267ae317cd9dfb"
+    },
+    {
+      "bytes": 433394,
+      "figure": 2,
+      "png": "manuscript/figures/main_redesign_v2/figure2_simulation_failure_space_geometry.png",
+      "png_sha256": "e210f2b065e3fdabe71be842e20d9724a7edda3f33623cdcdcbbadbb8bce590e",
+      "render_json": "manuscript/figures/main_redesign_v2/figure2_simulation_failure_space_geometry.render.json",
+      "render_json_sha256": "3f9e7ee94fa1ce8fcb0df17da773a41394f3d1bfba63265e1cdd09305f0770ca",
+      "svg": "manuscript/figures/main_redesign_v2/figure2_simulation_failure_space_geometry.svg",
+      "svg_sha256": "a0b5220c359f4d5de58513c3430f69efa0088e9aa3b5b6313053746a9789ca77"
+    },
+    {
+      "bytes": 962905,
+      "figure": 3,
+      "png": "manuscript/figures/main_redesign_v2/figure3_empirical_vulnerability_landscape.png",
+      "png_sha256": "327399a6f282c447ce0a16674d36fdb7ea007c1a18e80b7e2edbeea1ec418e74",
+      "render_json": "manuscript/figures/main_redesign_v2/figure3_empirical_vulnerability_landscape.render.json",
+      "render_json_sha256": "cb2bee8ceda4e9fe70da5025ffe74c03c5cf36d4c9476dd8583fbd265c8ab968",
+      "svg": "manuscript/figures/main_redesign_v2/figure3_empirical_vulnerability_landscape.svg",
+      "svg_sha256": "d5e1775f361a7212f956f77470051fb0536714be3fe8a9bf5f33e573e1d0b827"
+    },
+    {
+      "bytes": 464330,
+      "figure": 4,
+      "png": "manuscript/figures/main_redesign_v2/figure4_endpoint_decomposition_phase_plane.png",
+      "png_sha256": "689d76b2b11ecc77ae5a65cc58359f549abcd5787053b460bd8dc3ecea1c600b",
+      "render_json": "manuscript/figures/main_redesign_v2/figure4_endpoint_decomposition_phase_plane.render.json",
+      "render_json_sha256": "a92a31cd4b405c1f121193f72488eee1e777c753228614b4ee7e37fde1408db0",
+      "svg": "manuscript/figures/main_redesign_v2/figure4_endpoint_decomposition_phase_plane.svg",
+      "svg_sha256": "23671a2c0321941f505f6b91fead0be607cf0a9e2581d7df09df445fd5d343ec"
+    },
+    {
+      "bytes": 418636,
+      "figure": 5,
+      "png": "manuscript/figures/main_redesign_v2/figure5_lr_axis_clinical_endpoint_grid.png",
+      "png_sha256": "c788629b91b393ca1f8a44da5a24689a9d2dec170db3dede2ae9963ddd30b619",
+      "render_json": "manuscript/figures/main_redesign_v2/figure5_lr_axis_clinical_endpoint_grid.render.json",
+      "render_json_sha256": "2ed548e674cdee0257d7856c616230df6fc9e3961add158a969f7f4ea7b238ba",
+      "svg": "manuscript/figures/main_redesign_v2/figure5_lr_axis_clinical_endpoint_grid.svg",
+      "svg_sha256": "a0663808e24eee9135d63edf6b0d5b343a399077438ec58e2d7ecc5a3fa5df57"
+    }
+  ],
+  "plot_rules": {
+    "allowed_forms": [
+      "identity plot",
+      "scatter",
+      "heatmap",
+      "contour",
+      "phase plane",
+      "matrix/tile",
+      "LR-axis trajectory"
+    ],
+    "forbidden_chart_types": [
+      "bar",
+      "horizontal_bar",
+      "histogram",
+      "pie"
+    ],
+    "metadata_required": true,
+    "no_diagram_only_main_figures": true,
+    "no_internal_figure_titles": true
+  },
+  "schema_id": "main_figure_redesign_review_pack_v2",
+  "sources": {
+    "caption_file": "manuscript/figure_captions.md",
+    "clinical_endpoint_grid": "runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.json",
+    "decomposition_rows": "runs/stage8-panel32/audit/endpoint_decomposition_rows.csv",
+    "decomposition_table": "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json",
+    "figure_style_guide": "manuscript/figure_style_guide.md",
+    "quantities": "runs/contract-check/quantities/quantities.json",
+    "sweep_decision_table": "runs/contract-check/analysis/decision_table.csv",
+    "target_rule_table": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json"
+  },
+  "visibility_artifacts": {
+    "contact_sheet_50pct": {
+      "bytes": 659152,
+      "path": "manuscript/figures/main_redesign_v2/main_figure_redesign_v2_contact_sheet_50pct.png",
+      "sha256": "9b4f6f45593495165a809090b42cbce691b67799b3edc95d3c327978e0c50eca"
+    },
+    "contact_sheet_grayscale": {
+      "bytes": 1407553,
+      "path": "manuscript/figures/main_redesign_v2/main_figure_redesign_v2_contact_sheet_grayscale.png",
+      "sha256": "397b4f7e291190c505258710f32747e86e8d017c990598e2094fecb3239fdb44"
+    }
+  }
+}

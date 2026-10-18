@@ -1,0 +1,664 @@
+{
+  "by_run": {
+    "full_panel_stage8": {
+      "class_burden": {
+        "by_policy": {
+          "MLE": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_MLE",
+            "target_nonmissing_count": 3793,
+            "target_positive_count": 3793
+          },
+          "MLE_CI_lower": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_CI_lower.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_MLE_CI_lower",
+            "target_nonmissing_count": 3793,
+            "target_positive_count": 3793
+          },
+          "MLE_CI_upper": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_CI_upper.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_MLE_CI_upper",
+            "target_nonmissing_count": 3793,
+            "target_positive_count": 3793
+          },
+          "MLE_x0.5": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_x0.5.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_MLE_x0.5",
+            "target_nonmissing_count": 3793,
+            "target_positive_count": 3793
+          },
+          "MLE_x2": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_x2.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_MLE_x2",
+            "target_nonmissing_count": 3793,
+            "target_positive_count": 3793
+          },
+          "anchor_canonical_only": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_canonical_only.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_anchor_canonical_only",
+            "target_nonmissing_count": 2629,
+            "target_positive_count": 2629
+          },
+          "anchor_chained": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_chained.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_anchor_chained",
+            "target_nonmissing_count": 2629,
+            "target_positive_count": 2629
+          },
+          "anchor_clinvar_only": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_clinvar_only.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_anchor_clinvar_only",
+            "target_nonmissing_count": 0,
+            "target_positive_count": 0
+          },
+          "anchor_gene_pooled": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_gene_pooled.",
+            "mismatch_total": 0,
+            "replayed_cells": 3793,
+            "row_count": 3793,
+            "target_column": "target_or_anchor_gene_pooled",
+            "target_nonmissing_count": 2629,
+            "target_positive_count": 2629
+          }
+        },
+        "granularity": "class_burden",
+        "hard_failures": [],
+        "method_specific_target_columns": [],
+        "mismatch_total": 0,
+        "missing_count_columns": [],
+        "policies": [
+          "MLE",
+          "MLE_CI_lower",
+          "MLE_CI_upper",
+          "MLE_x0.5",
+          "MLE_x2",
+          "anchor_canonical_only",
+          "anchor_chained",
+          "anchor_clinvar_only",
+          "anchor_gene_pooled"
+        ],
+        "replayed_policy_cells": 34137,
+        "row_count": 3793,
+        "run": "full_panel_stage8",
+        "sample_mismatches": [],
+        "status": "PASS"
+      },
+      "variant_level": {
+        "by_policy": {
+          "MLE": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_MLE",
+            "target_nonmissing_count": 1273,
+            "target_positive_count": 1272
+          },
+          "MLE_CI_lower": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_CI_lower.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_MLE_CI_lower",
+            "target_nonmissing_count": 1273,
+            "target_positive_count": 1272
+          },
+          "MLE_CI_upper": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_CI_upper.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_MLE_CI_upper",
+            "target_nonmissing_count": 1273,
+            "target_positive_count": 1273
+          },
+          "MLE_x0.5": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_x0.5.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_MLE_x0.5",
+            "target_nonmissing_count": 1273,
+            "target_positive_count": 1272
+          },
+          "MLE_x2": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_x2.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_MLE_x2",
+            "target_nonmissing_count": 1273,
+            "target_positive_count": 1272
+          },
+          "anchor_canonical_only": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_canonical_only.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_anchor_canonical_only",
+            "target_nonmissing_count": 899,
+            "target_positive_count": 899
+          },
+          "anchor_chained": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_chained.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_anchor_chained",
+            "target_nonmissing_count": 899,
+            "target_positive_count": 899
+          },
+          "anchor_clinvar_only": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_clinvar_only.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_anchor_clinvar_only",
+            "target_nonmissing_count": 0,
+            "target_positive_count": 0
+          },
+          "anchor_gene_pooled": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_gene_pooled.",
+            "mismatch_total": 0,
+            "replayed_cells": 1273,
+            "row_count": 1273,
+            "target_column": "target_or_anchor_gene_pooled",
+            "target_nonmissing_count": 899,
+            "target_positive_count": 899
+          }
+        },
+        "granularity": "variant_level",
+        "hard_failures": [],
+        "method_specific_target_columns": [],
+        "mismatch_total": 0,
+        "missing_count_columns": [],
+        "policies": [
+          "MLE",
+          "MLE_CI_lower",
+          "MLE_CI_upper",
+          "MLE_x0.5",
+          "MLE_x2",
+          "anchor_canonical_only",
+          "anchor_chained",
+          "anchor_clinvar_only",
+          "anchor_gene_pooled"
+        ],
+        "replayed_policy_cells": 11457,
+        "row_count": 1273,
+        "run": "full_panel_stage8",
+        "sample_mismatches": [],
+        "status": "PASS"
+      }
+    },
+    "locked_dyad_stage8": {
+      "class_burden": {
+        "by_policy": {
+          "MLE": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_MLE",
+            "target_nonmissing_count": 346,
+            "target_positive_count": 346
+          },
+          "MLE_CI_lower": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_CI_lower.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_MLE_CI_lower",
+            "target_nonmissing_count": 346,
+            "target_positive_count": 346
+          },
+          "MLE_CI_upper": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_CI_upper.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_MLE_CI_upper",
+            "target_nonmissing_count": 346,
+            "target_positive_count": 346
+          },
+          "MLE_x0.5": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_x0.5.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_MLE_x0.5",
+            "target_nonmissing_count": 346,
+            "target_positive_count": 346
+          },
+          "MLE_x2": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_x2.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_MLE_x2",
+            "target_nonmissing_count": 346,
+            "target_positive_count": 346
+          },
+          "anchor_canonical_only": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_canonical_only.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_anchor_canonical_only",
+            "target_nonmissing_count": 313,
+            "target_positive_count": 313
+          },
+          "anchor_chained": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_chained.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_anchor_chained",
+            "target_nonmissing_count": 315,
+            "target_positive_count": 315
+          },
+          "anchor_clinvar_only": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_clinvar_only.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_anchor_clinvar_only",
+            "target_nonmissing_count": 0,
+            "target_positive_count": 0
+          },
+          "anchor_gene_pooled": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_gene_pooled.",
+            "mismatch_total": 0,
+            "replayed_cells": 346,
+            "row_count": 346,
+            "target_column": "target_or_anchor_gene_pooled",
+            "target_nonmissing_count": 315,
+            "target_positive_count": 315
+          }
+        },
+        "granularity": "class_burden",
+        "hard_failures": [],
+        "method_specific_target_columns": [],
+        "mismatch_total": 0,
+        "missing_count_columns": [],
+        "policies": [
+          "MLE",
+          "MLE_CI_lower",
+          "MLE_CI_upper",
+          "MLE_x0.5",
+          "MLE_x2",
+          "anchor_canonical_only",
+          "anchor_chained",
+          "anchor_clinvar_only",
+          "anchor_gene_pooled"
+        ],
+        "replayed_policy_cells": 3114,
+        "row_count": 346,
+        "run": "locked_dyad_stage8",
+        "sample_mismatches": [],
+        "status": "PASS"
+      },
+      "variant_level": {
+        "by_policy": {
+          "MLE": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_MLE",
+            "target_nonmissing_count": 35,
+            "target_positive_count": 34
+          },
+          "MLE_CI_lower": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_CI_lower.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_MLE_CI_lower",
+            "target_nonmissing_count": 35,
+            "target_positive_count": 34
+          },
+          "MLE_CI_upper": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_CI_upper.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_MLE_CI_upper",
+            "target_nonmissing_count": 35,
+            "target_positive_count": 35
+          },
+          "MLE_x0.5": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_x0.5.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_MLE_x0.5",
+            "target_nonmissing_count": 35,
+            "target_positive_count": 34
+          },
+          "MLE_x2": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_MLE_x2.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_MLE_x2",
+            "target_nonmissing_count": 35,
+            "target_positive_count": 34
+          },
+          "anchor_canonical_only": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_canonical_only.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_anchor_canonical_only",
+            "target_nonmissing_count": 24,
+            "target_positive_count": 24
+          },
+          "anchor_chained": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_chained.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_anchor_chained",
+            "target_nonmissing_count": 24,
+            "target_positive_count": 24
+          },
+          "anchor_clinvar_only": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_clinvar_only.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_anchor_clinvar_only",
+            "target_nonmissing_count": 0,
+            "target_positive_count": 0
+          },
+          "anchor_gene_pooled": {
+            "field_mismatch_counts": {
+              "EP_f": 0,
+              "EP_p": 0,
+              "log10_LR_f": 0,
+              "log10_LR_p": 0
+            },
+            "invariant": "EP_p, EP_f, log10_LR_p, and log10_LR_f replay from the same scalar target_or_anchor_gene_pooled.",
+            "mismatch_total": 0,
+            "replayed_cells": 35,
+            "row_count": 35,
+            "target_column": "target_or_anchor_gene_pooled",
+            "target_nonmissing_count": 24,
+            "target_positive_count": 24
+          }
+        },
+        "granularity": "variant_level",
+        "hard_failures": [],
+        "method_specific_target_columns": [],
+        "mismatch_total": 0,
+        "missing_count_columns": [],
+        "policies": [
+          "MLE",
+          "MLE_CI_lower",
+          "MLE_CI_upper",
+          "MLE_x0.5",
+          "MLE_x2",
+          "anchor_canonical_only",
+          "anchor_chained",
+          "anchor_clinvar_only",
+          "anchor_gene_pooled"
+        ],
+        "replayed_policy_cells": 315,
+        "row_count": 35,
+        "run": "locked_dyad_stage8",
+        "sample_mismatches": [],
+        "status": "PASS"
+      }
+    }
+  },
+  "hard_fail_count": 0,
+  "hard_failures": [],
+  "invariant": "For every discovered target-OR policy, stored plug-in and fixed-margin method outputs must replay from the same target_or_{policy} scalar; method-specific target columns are forbidden.",
+  "runs": [
+    "locked_dyad_stage8",
+    "full_panel_stage8"
+  ],
+  "schema_id": "stage8_target_policy_invariant_v1",
+  "stage8_root": "runs/stage8-panel32",
+  "status": "PASS",
+  "summary": {
+    "method_specific_target_column_count": 0,
+    "mismatch_total": 0,
+    "replayed_policy_cells": 49023,
+    "scanned_tables": 4
+  }
+}

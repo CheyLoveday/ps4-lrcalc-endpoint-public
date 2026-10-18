@@ -1,0 +1,27 @@
+{
+  "derived_from": "rendered from analytical inputs without internal review heading",
+  "display_label": "Supplementary Figure S5",
+  "manifest_id": "supplementary_figure_5",
+  "output": {
+    "bytes": 45450,
+    "path": "manuscript/figures/supplement/supplementary_figure_s5_leak_identity_residual.png",
+    "sha256": "25d674abe922b4fb833e3fd0bcb335ba4b6d6a94058cc72f1ad0bb3e7806e50b"
+  },
+  "placement": "supplement",
+  "schema_id": "manuscript_figure_package_record_v1",
+  "sources": [
+    {
+      "bytes": 1474,
+      "exists": true,
+      "path": "runs/contract-check/reporter/manifests/figureS01_leak_residual_validation.json",
+      "sha256": "5483e6aab6dab5c7d2c130dca1b346516a4e528c5e943e887e6e895284a6cabb"
+    },
+    {
+      "bytes": 16493625,
+      "exists": true,
+      "path": "runs/contract-check/inputs/sweep/sweep_grid.csv",
+      "sha256": "d086481e2157e64e75eb89567ff816b498ded935eeb2f1110f48920ecd7c50fd"
+    }
+  ],
+  "title": "Cutoff identity residual validation"
+}

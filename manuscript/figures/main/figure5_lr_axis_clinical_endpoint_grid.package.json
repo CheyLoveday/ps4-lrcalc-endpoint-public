@@ -1,0 +1,21 @@
+{
+  "derived_from": "copied from reviewed main figure redesign pack",
+  "display_label": "Figure 5",
+  "manifest_id": "main_figure_5",
+  "output": {
+    "bytes": 455200,
+    "path": "manuscript/figures/main/figure5_lr_axis_clinical_endpoint_grid.png",
+    "sha256": "4de0b59bebef4841b6b0665e279f6ee541ca5f5d564bf6f22a35f393e5a37bc5"
+  },
+  "placement": "main",
+  "schema_id": "manuscript_figure_package_record_v1",
+  "sources": [
+    {
+      "bytes": 455200,
+      "exists": true,
+      "path": "manuscript/figures/main_redesign_v2/figure5_lr_axis_clinical_endpoint_grid.png",
+      "sha256": "4de0b59bebef4841b6b0665e279f6ee541ca5f5d564bf6f22a35f393e5a37bc5"
+    }
+  ],
+  "title": "Clinical PS4 evidence-cutoff shift grid on a shared LR scale"
+}

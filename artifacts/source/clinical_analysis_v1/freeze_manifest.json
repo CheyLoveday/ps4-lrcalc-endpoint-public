@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "anchor_table": {
+      "acceptance_criteria": [
+        "AC3_stage2_artifacts_named",
+        "AC4_schemas_locked",
+        "AC5_no_row_self_anchor"
+      ],
+      "bytes": 5374,
+      "expected_name": "anchor_table_frozen.csv",
+      "manifest_bytes": 1297,
+      "manifest_name": "anchor_table_frozen.manifest.json",
+      "manifest_path": "artifacts/source/clinical_analysis_v1/anchor_table_frozen.manifest.json",
+      "manifest_sha256": "d133b1e1ee9c747c5ad804f5b1633818272c93e7875652aedbc202f7ea8f4f95",
+      "notes": "x_g must be independent of the row being scored; Stage 2 consumers must not derive x_g from the same AZ row universe.",
+      "path": "artifacts/source/clinical_analysis_v1/anchor_table_frozen.csv",
+      "required_join_keys": [
+        "gene",
+        "mechanism_class",
+        "scored_variant_class"
+      ],
+      "schema_id": "anchor_table_frozen_v1",
+      "schema_source": "artifacts/source/clinical_analysis_v1/selection_config.yaml#schemas.anchor_table_frozen_v1",
+      "sha256": "81bb479f107634333075f4e4fee2f9b55223e1029750fa00ec4e09827d906fa1",
+      "stage": "stage2_anchor_table",
+      "status": "frozen",
+      "distribution": "not_redistributed",
+      "distribution_reason": "External anchor inputs are retained in the private provenance store; redistribution rights are not asserted by the public release."
+    },
+    "az_row_universe": {
+      "acceptance_criteria": [
+        "AC1_notation_locked",
+        "AC2_stage1_artifacts_named",
+        "AC4_schemas_locked"
+      ],
+      "bytes": 21656717,
+      "expected_name": "az_row_universe_frozen.csv",
+      "freeze_source_snapshot": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/snapshot_freeze_manifest.json",
+      "manifest_bytes": 1687,
+      "manifest_name": "az_row_universe_frozen.manifest.json",
+      "manifest_path": "artifacts/source/clinical_analysis_v1/az_row_universe_frozen.manifest.json",
+      "manifest_sha256": "361d60f48e23c6de4c228d2770d9601edc2d6431d86082fe77cb639dd90b1ac4",
+      "notes": "Stage 1 freeze: broad export normalized and locked for the rebuild.",
+      "path": "artifacts/source/clinical_analysis_v1/az_row_universe_frozen.csv",
+      "schema_id": "az_row_universe_frozen_v1",
+      "schema_source": "artifacts/source/clinical_analysis_v1/selection_config.yaml#schemas.az_row_universe_frozen_v1",
+      "sha256": "700954fa92155dd020af2529e907b6a6ad30efa6f81e96c42c4c3e185f69dc42",
+      "stage": "stage1_row_universe",
+      "status": "frozen",
+      "distribution": "not_redistributed",
+      "distribution_reason": "Source AZ PheWAS rows are excluded from the public repository and remain subject to the provider agreement.",
+      "access_url": "https://public.cgr.astrazeneca.com/BULK-DOWNLOAD/V01/LICENSE.html"
+    },
+    "azphewas_analysis_subset_snapshot": {
+      "manifest_path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/snapshot_freeze_manifest.json",
+      "manifest_sha256": "b1043634cdd3213cb6c4614931d297aa1557f1c66613e3597134c01635a10d28",
+      "path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/snapshot_normalized.csv",
+      "schema_id": "azphewas_snapshot_normalized_v2",
+      "sha256": "12b9a696ef5818ae2a20027f4ff7feced3d55bd1d86963ed188d09f4265151b3",
+      "status": "frozen",
+      "distribution": "not_redistributed",
+      "distribution_reason": "The normalized AZ PheWAS snapshot is excluded from the public repository and remains subject to the provider agreement.",
+      "access_url": "https://public.cgr.astrazeneca.com/BULK-DOWNLOAD/V01/LICENSE.html"
+    },
+    "selection_config": {
+      "acceptance_criteria": [
+        "AC1_notation_locked",
+        "AC2_stage1_artifacts_named",
+        "AC3_stage2_artifacts_named",
+        "AC4_schemas_locked",
+        "AC5_no_row_self_anchor"
+      ],
+      "path": "artifacts/source/clinical_analysis_v1/selection_config.yaml",
+      "schema_id": "selection_config_contract_v1",
+      "sha256": "1c0333e9fb96b844f2aea8397dce6bb725755d1cb778be9eb072e8450858a4ec",
+      "status": "locked",
+      "distribution": "repository"
+    }
+  },
+  "contract_version": "clinical_analysis_v1_stage1_stage2_contract",
+  "created": "2026-04-27",
+  "freeze_contract_id": "clinical_analysis_v1_freeze_contract",
+  "notation": {
+    "N1": "a + c",
+    "N2": "b + d",
+    "a": "case_carriers",
+    "b": "control_carriers",
+    "c": "case_noncarriers",
+    "d": "control_noncarriers"
+  },
+  "status": "locked_freeze",
+  "updated": "2026-04-27"
+}

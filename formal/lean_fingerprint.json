@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-10-18T19:38:14Z",
+  "lakefile_hash": "b27efa415f2dbf1975854daac1c2592454b5b7d7b6521c9c3b8ef69ee11172ac",
+  "lean_files": {
+    "AxiomAudit.lean": {
+      "bytes": 3187,
+      "sha256": "79b39199e406ecb77ad4c201e8d6b2f61065c7270242b3645c4832164b212e3a"
+    },
+    "CarfProofs.lean": {
+      "bytes": 33,
+      "sha256": "e1e41382d6d0466c80e17f1bcd65922766391c539d0042edd05201a71aca07ab"
+    },
+    "CarfProofs/Projects/PS4LR.lean": {
+      "bytes": 627,
+      "sha256": "2dccd9efd8fa7ba294fffe93555f742a134c466c5a9e0f20a654d797a2ce33ce"
+    },
+    "CarfProofs/Projects/PS4LR/AnchorRecovery.lean": {
+      "bytes": 6350,
+      "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+    },
+    "CarfProofs/Projects/PS4LR/BetaBinomial.lean": {
+      "bytes": 9504,
+      "sha256": "afa399be9d19ab7aed074dcbc1c402b03d2b0f45f8e6939f3aff54a1d4e254e9"
+    },
+    "CarfProofs/Projects/PS4LR/CandidateError.lean": {
+      "bytes": 2079,
+      "sha256": "7c989ddd84a67d50573ff7f8be93a829498b465cd7beb22d550ca8f00e556e60"
+    },
+    "CarfProofs/Projects/PS4LR/Definitions.lean": {
+      "bytes": 480,
+      "sha256": "59b56bcaf23b7947b9389afb3325179e42d2837979854aa36b95b42706f97f4a"
+    },
+    "CarfProofs/Projects/PS4LR/DirectionalBias.lean": {
+      "bytes": 1671,
+      "sha256": "432ac41e715f6f910117922ca1ad3b360ffad67e08ed37948c878a9e5b20d1ea"
+    },
+    "CarfProofs/Projects/PS4LR/FiniteBinomial.lean": {
+      "bytes": 775,
+      "sha256": "4c7f4956946e0296a6dabf28db3d7a1045e3ae3324edb58f05dda4f6eaa23596"
+    },
+    "CarfProofs/Projects/PS4LR/FixedBoundary.lean": {
+      "bytes": 1177,
+      "sha256": "cd7154cb4f26257eae47a4d7fdf04b47f7a18a2198dfa77fcf90c82bcc942df2"
+    },
+    "CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean": {
+      "bytes": 5058,
+      "sha256": "c9fcf75497e66568db2fd7fe3a43a2a9170ea153fa0108b1c47754e757f7a8db"
+    },
+    "CarfProofs/Projects/PS4LR/MixedValidation.lean": {
+      "bytes": 458,
+      "sha256": "852d19a01a97d584526f68d9884e39a53356e508ca599ffc4f6c9b57582c7877"
+    },
+    "CarfProofs/Projects/PS4LR/NullBoundary.lean": {
+      "bytes": 821,
+      "sha256": "819d6ed863717b71442b1d975240faf1f6d59d5b0d1350cefb63b28a2d06bf4e"
+    },
+    "CarfProofs/Projects/PS4LR/RootCertificate.lean": {
+      "bytes": 3790,
+      "sha256": "9bd00f167b28219ca36a8019029fe687648742b8b6f197443d101e828b0ed4ee"
+    },
+    "CarfProofs/Projects/PS4LR/RootProperties.lean": {
+      "bytes": 11815,
+      "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+    },
+    "CarfProofs/Projects/PS4LR/RootPropertiesCheck.lean": {
+      "bytes": 1813,
+      "sha256": "b0f08c3661e8f5de68da93a50c7a38a4a23431973842f29ed31c0042357aed2e"
+    },
+    "CertificateFixtures.lean": {
+      "bytes": 3821,
+      "sha256": "2775bc9204e6aa882ca03971b646bb7d11ff1310bf09fa0acc972946df4c7435"
+    },
+    "ExternalAudit.lean": {
+      "bytes": 2902,
+      "sha256": "94fa31c457ca2048339c3bca808e3a4f09e60a8ae5559e40c81c64b066ef691e"
+    },
+    "F1Audit.lean": {
+      "bytes": 1277,
+      "sha256": "1cbf9baf008a3c34d595eb01f996e29e124307989cd24f37763b06cf612d7d75"
+    },
+    "F1Fixtures.lean": {
+      "bytes": 2313,
+      "sha256": "504bb5c04e5ed0dd7bbbe3000e861346f51153075a2350b3e8d69fe1fdf75171"
+    },
+    "F2Audit.lean": {
+      "bytes": 3060,
+      "sha256": "fc148dd9f92c3a71620aa84c300c22e0cb6ea48cfb2b1ac2cab8d39eff060a87"
+    },
+    "F2Fixtures.lean": {
+      "bytes": 2918,
+      "sha256": "511f2c8bd7b12c6a613c5cf009b3cd16588743862877bb5eb764df788222d249"
+    }
+  },
+  "lean_toolchain": "leanprover/lean4:v4.29.0"
+}

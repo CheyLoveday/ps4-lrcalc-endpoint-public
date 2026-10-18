@@ -1,0 +1,32 @@
+{
+  "derived_from": "copied from reviewed supplementary figure source",
+  "display_label": "Supplementary Figure S3",
+  "manifest_id": "supplementary_figure_3",
+  "output": {
+    "bytes": 832668,
+    "path": "manuscript/figures/supplement/supplementary_figure_s3_replicate_exemplars.png",
+    "sha256": "0fa5984b7faf35a71f4f715ad1df168b9e3c1d5f08394e1a9b396763f1cde94c"
+  },
+  "placement": "supplement",
+  "schema_id": "manuscript_figure_package_record_v1",
+  "sources": [
+    {
+      "bytes": 832668,
+      "exists": true,
+      "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s3_exact_support_exemplars.png",
+      "sha256": "0fa5984b7faf35a71f4f715ad1df168b9e3c1d5f08394e1a9b396763f1cde94c"
+    },
+    {
+      "bytes": 61222,
+      "exists": true,
+      "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s3_exact_support_exemplars.pdf",
+      "sha256": "3a615909dcb366f6a5f65c5574b858b67010ab09f4070938b56eb35fc395148b"
+    }
+  ],
+  "title": "Exact support-level exemplars",
+  "vector_output": {
+    "bytes": 61222,
+    "path": "manuscript/figures/supplement/supplementary_figure_s3_replicate_exemplars.pdf",
+    "sha256": "3a615909dcb366f6a5f65c5574b858b67010ab09f4070938b56eb35fc395148b"
+  }
+}

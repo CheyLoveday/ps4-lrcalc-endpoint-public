@@ -1,0 +1,37 @@
+{
+  "method": "exact_finite_sum_carrier_conditional_binomial",
+  "ok_rows": 1000,
+  "out_csv": "runs/stage6-failure-atlas/exact/medium_exact_local_1000.csv",
+  "plan_csv": "runs/stage6-failure-atlas/plan/full_cells.csv",
+  "plan_sha256": "cbc7ea0a7c1db94db351d83969e8e99cde987ac17b593e538222b42f279ee516",
+  "rows": 1000,
+  "schema_id": "failure_atlas_exact_v1",
+  "thresholds": [
+    {
+      "label": "2_08",
+      "name": "supporting",
+      "value": 2.08
+    },
+    {
+      "label": "4_3",
+      "name": "moderate",
+      "value": 4.3
+    },
+    {
+      "label": "18_7",
+      "name": "strong",
+      "value": 18.7
+    },
+    {
+      "label": "350",
+      "name": "very_strong",
+      "value": 350.0
+    }
+  ],
+  "tier_cutpoint_convention": "LR >= threshold; np.digitize(..., right=False)",
+  "truth_labels": [
+    "alt_fixed",
+    "null_pi"
+  ],
+  "unsupported_rows": 0
+}

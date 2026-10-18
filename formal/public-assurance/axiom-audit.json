@@ -1,0 +1,272 @@
+{
+  "actual_per_theorem": {
+    "CarfProofs.Projects.PS4LR.OR_cast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.QR_cast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.Q_at_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.Q_at_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.Q_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.Q_eq_cell_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.Q_one_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.Q_zero_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.anchor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.anchor_recovery": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.anchor_uniqueness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaBernstein_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaBinomial_tails_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaDerivativeScale_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaTailPolynomial_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaTail_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaTail_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.betaTail_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.beta_sum_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.binomialMass_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.binomialMass_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.displacement_from_anchor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.distinct_roots_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.expected_null_or_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.leading_coeff_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.mixed_table_or_eq_x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.p_plug_xR_cast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.p_plug_x_difference_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.plug_minus_pi_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.rootBracketCheck_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.root_cells_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.root_exists_in_unit_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.root_expected_table_or": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.root_in_unit_is_smaller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.root_other_gt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "omitted": "Private operational logs, host paths and internal source/evidence inventories; originals remain private and immutable.",
+  "original_private_path": "runs/formal-assurance-f6-20261018/small-retained-reports/axiom-audit.json",
+  "original_private_source_sha": "64ef51474451fd72dc166a978bee43c5c97dc2d0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "provenance": "HISTORICAL private F6/F5 evidence; public field projection, not a new execution",
+  "rationale": "Standard classical Lean policy; no project, sorry or native-evaluation axioms.",
+  "schema_id": "ps4lr_public_evidence_projection_v1",
+  "status": "PASS",
+  "unexpected_axioms": []
+}

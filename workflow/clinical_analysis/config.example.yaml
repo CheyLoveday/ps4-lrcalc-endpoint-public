@@ -1,0 +1,80 @@
+analysis_id: ps4lr_shamir_mae_v1
+run_id: clinical-analysis-v1-dev
+runs_dir: runs
+
+source_root: artifacts/source/clinical_analysis_v1
+
+required_sources:
+  acmg_official_reference: artifacts/source/clinical_analysis_v1/acmg_sf_v32_official_reference.csv
+  acmg_eligibility_review: artifacts/source/clinical_analysis_v1/acmg_sf_v32_ad_eligibility_review.csv
+  acmg_accounting: artifacts/source/clinical_analysis_v1/acmg_sf_v32_inclusion_exclusion_accounting.csv
+  panel_dyads: artifacts/source/clinical_analysis_v1/panel_gene_disease_dyads.csv
+  phenotype_registry: artifacts/source/clinical_analysis_v1/azphewas_phenotype_registry.csv
+  phenotype_codebook: artifacts/source/clinical_analysis_v1/azphewas_phenotype_codebook.csv
+  phenotype_anchor_terms: artifacts/source/clinical_analysis_v1/azphewas_phenotype_anchor_terms.csv
+  freeze_manifest: artifacts/source/clinical_analysis_v1/freeze_manifest.json
+  az_row_universe: artifacts/source/clinical_analysis_v1/az_row_universe_frozen.csv
+  az_row_universe_manifest: artifacts/source/clinical_analysis_v1/az_row_universe_frozen.manifest.json
+  anchor_table: artifacts/source/clinical_analysis_v1/anchor_table_frozen.csv
+  anchor_table_manifest: artifacts/source/clinical_analysis_v1/anchor_table_frozen.manifest.json
+  selection_config: artifacts/source/clinical_analysis_v1/selection_config.yaml
+
+selection_criteria:
+  criteria_id: no_caution_late_onset_reproduction_neutral_ad_v1
+  headline_decision_class: PRIMARY_LATE_ONSET_AD
+  include_caution_in_headline: false
+
+azphewas:
+  snapshot_id: clinical_analysis_v1_analysis_subset_probe
+  traits_type: binary
+  base_url: https://azphewas.com
+  snapshot_root: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}
+  raw_root: artifacts/raw/azphewas/{snapshot_id}
+  require_fresh_primary_snapshot: true
+  timeout_seconds: 90
+  sleep_seconds: 0
+
+acquisition:
+  root: artifacts/source/clinical_analysis_v1/acquisition/{run_id}
+  snapshot_root: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}
+  raw_snapshot_root: artifacts/raw/azphewas/{snapshot_id}
+  dry_run: true
+  live_api_enabled: false
+  synthetic:
+    enabled: false
+  official_seed_csv: workflow/clinical_analysis/seeds/acmg_sf_v32_official_gene_list_seed.csv
+  selection_criteria: workflow/clinical_analysis/seeds/selection_criteria_no_caution_late_onset_ad_v1.yaml
+  fetch_plan_csv: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}/fetch_plan.csv
+  fetch_plan_manifest: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}/fetch_plan.manifest.json
+  gene_level_csv: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}/gene_level.csv
+  gene_level_manifest: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}/gene_level/fetch_manifest.json
+  variant_level_csv: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}/variant_level.csv
+  variant_level_manifest: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}/variant_level/fetch_manifest.json
+  gene_level_raw_root: artifacts/raw/azphewas/{snapshot_id}/gene_level
+  variant_level_raw_root: artifacts/raw/azphewas/{snapshot_id}/variant_level
+  snapshot_normalized_csv: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}/snapshot_normalized.csv
+  snapshot_normalized_manifest: artifacts/source/clinical_analysis_v1/azphewas/{snapshot_id}/snapshot_manifest.json
+  frozen_row_universe: artifacts/source/clinical_analysis_v1/az_row_universe_frozen.csv
+  frozen_row_universe_manifest: artifacts/source/clinical_analysis_v1/az_row_universe_frozen.manifest.json
+  frozen_anchor_table: artifacts/source/clinical_analysis_v1/anchor_table_frozen.csv
+  frozen_anchor_table_manifest: artifacts/source/clinical_analysis_v1/anchor_table_frozen.manifest.json
+  analysis_frame:
+    enabled: false
+    official_reference: artifacts/source/clinical_analysis_v1/acmg_sf_v32_official_reference.csv
+    eligibility_review: artifacts/source/clinical_analysis_v1/acmg_sf_v32_ad_eligibility_review.csv
+    selection_criteria: workflow/clinical_analysis/seeds/selection_criteria_no_caution_late_onset_ad_v1.yaml
+  row_universe:
+    source_csvs: []
+    source_globs:
+      - artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/snapshot_normalized.csv
+    primary_ancestry: European
+    row_source_type: registry_dyad
+    row_mode: all-rows
+    source_version: azphewas_wgs_500k_clinical_analysis_v1_analysis_subset_probe
+    extraction_date: "2026-04-27"
+  anchor_table:
+    source_anchor_json: artifacts/source/clinical_analysis_v1/clingen_vcep_anchor_panel.json
+    source_anchor_csv: ""
+    freeze_date: "2026-04-27"
+    require_moi: AD
+    one_anchor_per_join_key: true

@@ -1,0 +1,76 @@
+{
+  "coverage": "all visible Matplotlib Text artists after draw",
+  "image_sha256": "25d674abe922b4fb833e3fd0bcb335ba4b6d6a94058cc72f1ad0bb3e7806e50b",
+  "schema_id": "ps4lr_figure_text_v1",
+  "texts": [
+    {
+      "text": "max |residual| = 1.22e-16"
+    },
+    {
+      "text": "mean_leak_sim - mean_leak_pred"
+    },
+    {
+      "text": "1e\u221216"
+    },
+    {
+      "text": "\u22120.4"
+    },
+    {
+      "text": "\u22120.2"
+    },
+    {
+      "text": "0.0"
+    },
+    {
+      "text": "0.2"
+    },
+    {
+      "text": "0.4"
+    },
+    {
+      "text": "0.6"
+    },
+    {
+      "text": "0.8"
+    },
+    {
+      "text": "1.0"
+    },
+    {
+      "text": "1.2"
+    },
+    {
+      "text": "1.4"
+    },
+    {
+      "text": "cell count"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "1000"
+    },
+    {
+      "text": "2000"
+    },
+    {
+      "text": "3000"
+    },
+    {
+      "text": "4000"
+    },
+    {
+      "text": "5000"
+    },
+    {
+      "text": "6000"
+    },
+    {
+      "text": "Grid A"
+    },
+    {
+      "text": "Grid B"
+    }
+  ]
+}

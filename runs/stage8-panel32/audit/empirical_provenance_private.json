@@ -1,0 +1,1166 @@
+{
+  "bounded_cached_refresh": {
+    "anchor_inputs_unchanged": true,
+    "authority": "final closeout handover 2026-09-29 section 7B: regenerate only affected evidence after a reproducible discrepancy",
+    "dependent_gates": [
+      {
+        "index": 0,
+        "status": "PASS"
+      },
+      {
+        "index": 1,
+        "status": "PASS"
+      },
+      {
+        "index": 2,
+        "status": "PASS"
+      },
+      {
+        "index": 3,
+        "status": "PASS"
+      },
+      {
+        "index": 4,
+        "status": "PASS"
+      },
+      {
+        "index": 5,
+        "status": "PASS"
+      }
+    ],
+    "policy_numeric_projection_sha256": "d7b8a282c29312f2dcb6df2852f08d18cd9c2debfc0a889a6d0a03ad7b44ad6d",
+    "policy_sha256": "64fce00fbf9d6bbb9503aaa4d3717b2ab5c77acabc2369fe9a68c7e8b631c998",
+    "raw_inputs_unchanged": true,
+    "schema_id": "ps4lr_bounded_cached_refresh_v1",
+    "scope": "four cached Stage 8 tables, dependent summaries and audits; no acquisition or full Stage 8 rebuild",
+    "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+    "status": "PASS",
+    "tables": {
+      "full_panel_stage8/class_burden": {
+        "added_derived_fields": [
+          "OR_hat_CP_endpoint_label",
+          "OR_hat_CP_endpoint_lower",
+          "OR_hat_CP_endpoint_upper"
+        ],
+        "after_sha256": "666dcdee36f2882656777fe4ac563f4874f834c66724111d39596571f07db9ca",
+        "before_sha256": "76e1369f55c5568103589c2fe26d225cd17d0f7fa6f669e7e24fda14bde7affd",
+        "field_change_counts": {
+          "EP_f_MLE_CI_upper": 1,
+          "EP_f_anchor_canonical_only": 19,
+          "EP_f_anchor_chained": 19,
+          "EP_f_anchor_gene_pooled": 19,
+          "EP_f_clipped_MLE_CI_upper": 1,
+          "EP_p_anchor_canonical_only": 23,
+          "EP_p_anchor_chained": 23,
+          "EP_p_anchor_gene_pooled": 23,
+          "OR_hat_interval_label": 3793,
+          "abs_log10_LR_fold_MLE_CI_lower": 1,
+          "abs_log10_LR_fold_MLE_CI_upper": 1,
+          "abs_log10_LR_fold_MLE_x0.5": 1,
+          "abs_log10_LR_fold_MLE_x2": 1,
+          "abs_log10_LR_fold_anchor_canonical_only": 23,
+          "abs_log10_LR_fold_anchor_chained": 23,
+          "abs_log10_LR_fold_anchor_gene_pooled": 23,
+          "delta_EP_MLE_CI_lower": 4,
+          "delta_EP_MLE_CI_upper": 4,
+          "delta_EP_MLE_x0.5": 2,
+          "delta_EP_MLE_x2": 3,
+          "delta_EP_anchor_canonical_only": 23,
+          "delta_EP_anchor_chained": 23,
+          "delta_EP_anchor_gene_pooled": 23,
+          "delta_EP_clipped_MLE_CI_lower": 3,
+          "delta_EP_clipped_MLE_CI_upper": 4,
+          "delta_EP_clipped_MLE_x0.5": 2,
+          "delta_EP_clipped_MLE_x2": 3,
+          "log10_LR_CI_width_OR_hat_method": 3793,
+          "log10_LR_f_MLE_CI_upper": 1,
+          "log10_LR_f_anchor_canonical_only": 19,
+          "log10_LR_f_anchor_chained": 19,
+          "log10_LR_f_anchor_gene_pooled": 19,
+          "log10_LR_fold_MLE_CI_lower": 1,
+          "log10_LR_fold_MLE_CI_upper": 1,
+          "log10_LR_fold_MLE_x0.5": 1,
+          "log10_LR_fold_MLE_x2": 1,
+          "log10_LR_fold_anchor_canonical_only": 23,
+          "log10_LR_fold_anchor_chained": 23,
+          "log10_LR_fold_anchor_gene_pooled": 23,
+          "log10_LR_p_anchor_canonical_only": 23,
+          "log10_LR_p_anchor_chained": 23,
+          "log10_LR_p_anchor_gene_pooled": 23,
+          "mask_raw_disagree_anchor_canonical_only": 15,
+          "mask_raw_disagree_anchor_chained": 15,
+          "mask_raw_disagree_anchor_gene_pooled": 15,
+          "saturated_f_anchor_canonical_only": 19,
+          "saturated_f_anchor_chained": 19,
+          "saturated_f_anchor_gene_pooled": 19,
+          "saturated_p_anchor_canonical_only": 23,
+          "saturated_p_anchor_chained": 23,
+          "saturated_p_anchor_gene_pooled": 23,
+          "sign_raw_anchor_canonical_only": 19,
+          "sign_raw_anchor_chained": 19,
+          "sign_raw_anchor_gene_pooled": 19
+        },
+        "policy_cells": 34137,
+        "protected_selection_and_counts_unchanged": true,
+        "rows": 3793
+      },
+      "full_panel_stage8/variant_level": {
+        "added_derived_fields": [
+          "OR_hat_CP_endpoint_label",
+          "OR_hat_CP_endpoint_lower",
+          "OR_hat_CP_endpoint_upper"
+        ],
+        "after_sha256": "82a1a1c828572be1a4c74fb465d4342761cfca0e572ac0acd790897f55076315",
+        "before_sha256": "46f897e250aa74723baac49014c30165aeddc654cd59d11df69220b9c99efe62",
+        "field_change_counts": {
+          "EP_f_MLE_CI_lower": 1,
+          "EP_f_MLE_CI_upper": 1,
+          "EP_f_MLE_x2": 54,
+          "EP_f_anchor_canonical_only": 134,
+          "EP_f_anchor_chained": 134,
+          "EP_f_anchor_gene_pooled": 134,
+          "EP_f_clipped_MLE_CI_lower": 2,
+          "EP_f_clipped_MLE_CI_upper": 1,
+          "EP_p_MLE_CI_lower": 1,
+          "EP_p_MLE_x2": 125,
+          "EP_p_anchor_canonical_only": 187,
+          "EP_p_anchor_chained": 187,
+          "EP_p_anchor_gene_pooled": 187,
+          "EP_p_clipped_MLE_CI_lower": 1,
+          "OR_hat_interval_label": 1273,
+          "abs_log10_LR_fold_MLE_CI_lower": 2,
+          "abs_log10_LR_fold_MLE_CI_upper": 3,
+          "abs_log10_LR_fold_MLE_x2": 127,
+          "abs_log10_LR_fold_anchor_canonical_only": 187,
+          "abs_log10_LR_fold_anchor_chained": 187,
+          "abs_log10_LR_fold_anchor_gene_pooled": 187,
+          "delta_EP_MLE_CI_lower": 2,
+          "delta_EP_MLE_CI_upper": 11,
+          "delta_EP_MLE_x2": 129,
+          "delta_EP_anchor_canonical_only": 187,
+          "delta_EP_anchor_chained": 187,
+          "delta_EP_anchor_gene_pooled": 187,
+          "delta_EP_clipped_MLE_CI_lower": 2,
+          "delta_EP_clipped_MLE_CI_upper": 6,
+          "delta_tier_MLE_CI_lower": 1,
+          "log10_LR_CI_width_OR_hat_method": 1273,
+          "log10_LR_f_MLE_CI_lower": 1,
+          "log10_LR_f_MLE_CI_upper": 1,
+          "log10_LR_f_MLE_x2": 54,
+          "log10_LR_f_anchor_canonical_only": 134,
+          "log10_LR_f_anchor_chained": 134,
+          "log10_LR_f_anchor_gene_pooled": 134,
+          "log10_LR_fold_MLE_CI_lower": 2,
+          "log10_LR_fold_MLE_CI_upper": 3,
+          "log10_LR_fold_MLE_x2": 127,
+          "log10_LR_fold_anchor_canonical_only": 187,
+          "log10_LR_fold_anchor_chained": 187,
+          "log10_LR_fold_anchor_gene_pooled": 187,
+          "log10_LR_p_MLE_CI_lower": 1,
+          "log10_LR_p_MLE_x2": 125,
+          "log10_LR_p_anchor_canonical_only": 187,
+          "log10_LR_p_anchor_chained": 187,
+          "log10_LR_p_anchor_gene_pooled": 187,
+          "mask_clipped_disagree_MLE_CI_lower": 1,
+          "mask_raw_disagree_MLE_CI_lower": 1,
+          "mask_raw_disagree_MLE_x2": 28,
+          "mask_raw_disagree_anchor_canonical_only": 84,
+          "mask_raw_disagree_anchor_chained": 84,
+          "mask_raw_disagree_anchor_gene_pooled": 84,
+          "mask_tier_flip_MLE_CI_lower": 1,
+          "saturated_f_MLE_x2": 52,
+          "saturated_f_anchor_canonical_only": 134,
+          "saturated_f_anchor_chained": 134,
+          "saturated_f_anchor_gene_pooled": 134,
+          "saturated_p_MLE": 1,
+          "saturated_p_MLE_CI_lower": 1,
+          "saturated_p_MLE_CI_upper": 1,
+          "saturated_p_MLE_x0.5": 1,
+          "saturated_p_MLE_x2": 126,
+          "saturated_p_anchor_canonical_only": 184,
+          "saturated_p_anchor_chained": 184,
+          "saturated_p_anchor_gene_pooled": 184,
+          "sign_clipped_MLE": 4,
+          "sign_clipped_MLE_CI_lower": 1,
+          "sign_raw_MLE": 4,
+          "sign_raw_MLE_CI_lower": 1,
+          "sign_raw_MLE_x2": 28,
+          "sign_raw_anchor_canonical_only": 68,
+          "sign_raw_anchor_chained": 68,
+          "sign_raw_anchor_gene_pooled": 68,
+          "tier_upgrade_MLE_CI_lower": 1
+        },
+        "policy_cells": 11457,
+        "protected_selection_and_counts_unchanged": true,
+        "rows": 1273
+      },
+      "locked_dyad_stage8/class_burden": {
+        "added_derived_fields": [
+          "OR_hat_CP_endpoint_label",
+          "OR_hat_CP_endpoint_lower",
+          "OR_hat_CP_endpoint_upper",
+          "OR_hat_conservative_cp_lower",
+          "OR_hat_conservative_cp_upper",
+          "OR_hat_interval_alpha",
+          "OR_hat_interval_is_conditional_exact",
+          "OR_hat_interval_label",
+          "OR_hat_interval_method",
+          "anchor_row_found",
+          "clinvar_carrier_union_method",
+          "log10_LR_CI_width_OR_hat_method",
+          "log10_OR_conservative_cp_lower_OR_hat",
+          "log10_OR_conservative_cp_upper_OR_hat",
+          "log10_OR_conservative_cp_width_OR_hat"
+        ],
+        "after_sha256": "38ec0624ba48ffbd0e264296e86c538697b480e4c2741c4115c5ce8d6102bad0",
+        "before_sha256": "cc61c8bc21f8e2730b6ae9ab4afdbeea5b44c4f34fed97028f73f7a3cd8619b1",
+        "field_change_counts": {
+          "EP_f_anchor_canonical_only": 6,
+          "EP_f_anchor_chained": 6,
+          "EP_f_anchor_gene_pooled": 6,
+          "EP_p_anchor_canonical_only": 9,
+          "EP_p_anchor_chained": 9,
+          "EP_p_anchor_gene_pooled": 9,
+          "abs_log10_LR_fold_anchor_canonical_only": 9,
+          "abs_log10_LR_fold_anchor_chained": 9,
+          "abs_log10_LR_fold_anchor_gene_pooled": 9,
+          "delta_EP_MLE_CI_upper": 1,
+          "delta_EP_MLE_x2": 1,
+          "delta_EP_anchor_canonical_only": 9,
+          "delta_EP_anchor_chained": 9,
+          "delta_EP_anchor_gene_pooled": 10,
+          "delta_EP_clipped_MLE_CI_upper": 1,
+          "delta_EP_clipped_MLE_x2": 1,
+          "delta_EP_clipped_anchor_gene_pooled": 1,
+          "log10_LR_f_anchor_canonical_only": 6,
+          "log10_LR_f_anchor_chained": 6,
+          "log10_LR_f_anchor_gene_pooled": 6,
+          "log10_LR_fold_anchor_canonical_only": 9,
+          "log10_LR_fold_anchor_chained": 9,
+          "log10_LR_fold_anchor_gene_pooled": 9,
+          "log10_LR_p_anchor_canonical_only": 9,
+          "log10_LR_p_anchor_chained": 9,
+          "log10_LR_p_anchor_gene_pooled": 9,
+          "mask_raw_disagree_anchor_canonical_only": 6,
+          "mask_raw_disagree_anchor_chained": 6,
+          "mask_raw_disagree_anchor_gene_pooled": 6,
+          "saturated_f_anchor_canonical_only": 6,
+          "saturated_f_anchor_chained": 6,
+          "saturated_f_anchor_gene_pooled": 6,
+          "saturated_p_anchor_canonical_only": 9,
+          "saturated_p_anchor_chained": 9,
+          "saturated_p_anchor_gene_pooled": 9,
+          "sign_raw_anchor_canonical_only": 6,
+          "sign_raw_anchor_chained": 6,
+          "sign_raw_anchor_gene_pooled": 6
+        },
+        "policy_cells": 3114,
+        "protected_selection_and_counts_unchanged": true,
+        "rows": 346
+      },
+      "locked_dyad_stage8/variant_level": {
+        "added_derived_fields": [
+          "OR_hat_CP_endpoint_label",
+          "OR_hat_CP_endpoint_lower",
+          "OR_hat_CP_endpoint_upper",
+          "OR_hat_conservative_cp_lower",
+          "OR_hat_conservative_cp_upper",
+          "OR_hat_interval_alpha",
+          "OR_hat_interval_is_conditional_exact",
+          "OR_hat_interval_label",
+          "OR_hat_interval_method",
+          "anchor_row_found",
+          "clinvar_carrier_union_method",
+          "log10_LR_CI_width_OR_hat_method",
+          "log10_OR_conservative_cp_lower_OR_hat",
+          "log10_OR_conservative_cp_upper_OR_hat",
+          "log10_OR_conservative_cp_width_OR_hat"
+        ],
+        "after_sha256": "134e0dfb5a347ffeb3e05181257748e7a8fa24cd912a21eb9b3857d1e15edb0e",
+        "before_sha256": "c1df8287f2d50e1603bb7770303eb7c7aa0fdd31abf493d6b7febdef6ea6e83c",
+        "field_change_counts": {
+          "EP_f_MLE_x2": 2,
+          "EP_p_MLE_x2": 4,
+          "abs_log10_LR_fold_MLE_x2": 4,
+          "clinvar_anchor_status": 6,
+          "delta_EP_MLE_x2": 4,
+          "log10_LR_f_MLE_x2": 2,
+          "log10_LR_fold_MLE_x2": 4,
+          "log10_LR_p_MLE_x2": 4,
+          "saturated_f_MLE_x2": 2,
+          "saturated_p_MLE_x2": 4,
+          "sign_raw_MLE_x2": 2
+        },
+        "policy_cells": 315,
+        "protected_selection_and_counts_unchanged": true,
+        "rows": 35
+      }
+    }
+  },
+  "configuration": {
+    "scoring_policies": {
+      "bytes": 1249,
+      "exists": true,
+      "path": "config/stage8/scoring_policies.yaml",
+      "sha256": "64fce00fbf9d6bbb9503aaa4d3717b2ab5c77acabc2369fe9a68c7e8b631c998"
+    }
+  },
+  "execution_scope": "bounded cached derived refresh followed by provenance replay; no full Stage 8 rebuild",
+  "hard_failures": [],
+  "input_inventory_sha256": "9469fea388035b56986d9071cf050e82be3e450fbefacac9f60e0f357fd6478e",
+  "original_input_inventory": [
+    {
+      "bytes": 58968,
+      "destination": "runs/stage8-panel32/audit/endpoint_decomposition.json",
+      "git_blob_sha": "0742393dae1d9785ba4fad000af2680959d73fd6",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/e33328dbdfb3954f17c83c77e2eb384f628887084268dc5390c3509a2125831c/endpoint_decomposition.json",
+      "role": "replay-dependency:runs/stage8-panel32/audit/endpoint_decomposition.json",
+      "sha256": "e33328dbdfb3954f17c83c77e2eb384f628887084268dc5390c3509a2125831c",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "BxPJkcblMN5wMZBkPY252MgbqBlUcbFd"
+    },
+    {
+      "bytes": 11933450,
+      "destination": "runs/stage8-panel32/audit/endpoint_decomposition_rows.csv",
+      "git_blob_sha": "30d001419b4747549e3996e8d834502a54839e2c",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/b0e9edb846981723b9d59c2451ad7142c1a690b058156ff20f3cb1770de9358c/endpoint_decomposition_rows.csv",
+      "role": "figure-decomposition-records",
+      "sha256": "b0e9edb846981723b9d59c2451ad7142c1a690b058156ff20f3cb1770de9358c",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "7CbpdCjnL0MeZ08kUDEfcuEfGTq5VJtA"
+    },
+    {
+      "bytes": 2342,
+      "destination": "runs/stage8-panel32/audit/panel32_input_contract.json",
+      "git_blob_sha": "866682b8a82e547c3c2aa0964504f080b93c7b08",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/87258462b90f4ff4d482661779bd2c62b4d6015c8311145748d0b9e1a49b9297/panel32_input_contract.json",
+      "role": "replay-dependency:runs/stage8-panel32/audit/panel32_input_contract.json",
+      "sha256": "87258462b90f4ff4d482661779bd2c62b4d6015c8311145748d0b9e1a49b9297",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "o6Du1as8nNpmUiNGa.pitJopQb4Oaqt3"
+    },
+    {
+      "bytes": 25659,
+      "destination": "runs/stage8-panel32/audit/publication_status.json",
+      "git_blob_sha": "a82f89f7f367d94e1238c0d16eab011b7a5c65f7",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/55f14f240ff9f9eb0deac3804ba67e8225c94ef2364bed154490afdcd2e4b544/publication_status.json",
+      "role": "replay-dependency:runs/stage8-panel32/audit/publication_status.json",
+      "sha256": "55f14f240ff9f9eb0deac3804ba67e8225c94ef2364bed154490afdcd2e4b544",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "8uMUJSHQcipBsp89Tz7bONtc1nJUCrZQ"
+    },
+    {
+      "bytes": 23720,
+      "destination": "runs/stage8-panel32/audit/target_policy_invariant.json",
+      "git_blob_sha": "cd1b4a0a1509e0e29541d06493fac502c045948e",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/3cd942b082f7c9e857d620ba0f0af331df8e8139eef6b930017e5b946ec148a5/target_policy_invariant.json",
+      "role": "replay-dependency:runs/stage8-panel32/audit/target_policy_invariant.json",
+      "sha256": "3cd942b082f7c9e857d620ba0f0af331df8e8139eef6b930017e5b946ec148a5",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "JpA26xYDuogey7mYQmPaw2NqkLu3fXf3"
+    },
+    {
+      "bytes": 292441,
+      "destination": "runs/stage8-panel32/full_panel_stage8/anchor_targets.csv",
+      "git_blob_sha": "2d3b8cfddc52c91dffe8fcb71a5c610d93faa907",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/095b596fc5d4d677f6989aaf88fcc38462c4287287e716c45eee3a0163c3cfee/anchor_targets.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/anchor_targets.csv",
+      "sha256": "095b596fc5d4d677f6989aaf88fcc38462c4287287e716c45eee3a0163c3cfee",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "Wf7aD271uVRAf9ewXNg0ncJdWUa2TkTf"
+    },
+    {
+      "bytes": 2272,
+      "destination": "runs/stage8-panel32/full_panel_stage8/anchor_targets.manifest.json",
+      "git_blob_sha": "093582408e8da10434cba15a6f6ccb3b5f429058",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/f33e08175f490566a550d635ccebd98cbda5ac8202c0061fd2ba83a7b48e405e/anchor_targets.manifest.json",
+      "role": "refresh-metadata:runs/stage8-panel32/full_panel_stage8/anchor_targets.manifest.json",
+      "sha256": "f33e08175f490566a550d635ccebd98cbda5ac8202c0061fd2ba83a7b48e405e",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "owKHAYw91p3t1hcqZmJ0YmphaAGbIkXL"
+    },
+    {
+      "bytes": 501,
+      "destination": "runs/stage8-panel32/full_panel_stage8/generated_config_manifest.json",
+      "git_blob_sha": "271fb945cf6e50141957c63a6b571d87a4e84700",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/a86ce065a3c17e055d352c9108a184677d8611e8529528f77394009db90df455/generated_config_manifest.json",
+      "role": "refresh-metadata:runs/stage8-panel32/full_panel_stage8/generated_config_manifest.json",
+      "sha256": "a86ce065a3c17e055d352c9108a184677d8611e8529528f77394009db90df455",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "TuymNuW0IzWB4BvDnuSQPsJe.AGHVvL_"
+    },
+    {
+      "bytes": 12171966,
+      "destination": "runs/stage8-panel32/full_panel_stage8/scored_burden_wide.csv",
+      "git_blob_sha": "1580664eb02c0dac3465dace24594ec360df18ef",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/76e1369f55c5568103589c2fe26d225cd17d0f7fa6f669e7e24fda14bde7affd/scored_burden_wide.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/scored_burden_wide.csv",
+      "sha256": "76e1369f55c5568103589c2fe26d225cd17d0f7fa6f669e7e24fda14bde7affd",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "rwgZhXe7Lmi2n9UraVzmSxWfkDxfQCHI"
+    },
+    {
+      "bytes": 5069511,
+      "destination": "runs/stage8-panel32/full_panel_stage8/scored_variant_wide.csv",
+      "git_blob_sha": "c2115297687247d2189f54d5a4c0ee6128af39d2",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/46f897e250aa74723baac49014c30165aeddc654cd59d11df69220b9c99efe62/scored_variant_wide.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/scored_variant_wide.csv",
+      "sha256": "46f897e250aa74723baac49014c30165aeddc654cd59d11df69220b9c99efe62",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "CYiWvkNOIbVkqn5gJAgGzSdcTgRBWYr_"
+    },
+    {
+      "bytes": 1942,
+      "destination": "runs/stage8-panel32/full_panel_stage8/stage8_scoring_run.json",
+      "git_blob_sha": "ebf97eb5a747a69feb882a84ae47b545abd48609",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/575fef86cf9adc1a2800471c1c8a1bacf1c875cdb712101fbffbe7ae122468f3/stage8_scoring_run.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/stage8_scoring_run.json",
+      "sha256": "575fef86cf9adc1a2800471c1c8a1bacf1c875cdb712101fbffbe7ae122468f3",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "hZ7EetaMMFiPF_KjW_vhH5Azp.yuvVYL"
+    },
+    {
+      "bytes": 17740,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_chain_audit.csv",
+      "git_blob_sha": "13776f41bdf0a8216ae7891f9c2b4e1a35fb9967",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/21bac9ee0970b4997d5dd4bc6e345c52a4b7cd73b079c3e32ad5be21bed12604/clinical_assay_chain_audit.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_chain_audit.csv",
+      "sha256": "21bac9ee0970b4997d5dd4bc6e345c52a4b7cd73b079c3e32ad5be21bed12604",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "QbTp_l9JG2bXc_kQE5NEWZNfFdQ2Adpa"
+    },
+    {
+      "bytes": 621144,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_class_summary.csv",
+      "git_blob_sha": "714580b02b24fd58bab67b131813886fc2c40ab8",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/a36d877667323e4b9986faf64e5620862a7c316a0944fc971d19f0c916994c77/clinical_assay_class_summary.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_class_summary.csv",
+      "sha256": "a36d877667323e4b9986faf64e5620862a7c316a0944fc971d19f0c916994c77",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "3BhGv_MtMEiCVFk7IjHVznyk.Do6fiUA"
+    },
+    {
+      "bytes": 297913,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_crossing_examples.csv",
+      "git_blob_sha": "e084d790ffd713c40182ecb2746c901fc573f0f7",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/3d1e6c36ddf02cf5a3802037e563e4bac3f0133165f2701da75478455c74b6d5/clinical_assay_crossing_examples.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_crossing_examples.csv",
+      "sha256": "3d1e6c36ddf02cf5a3802037e563e4bac3f0133165f2701da75478455c74b6d5",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "tjt0arXRlm2s.Ohk5UTbX_rTrt.QaQzU"
+    },
+    {
+      "bytes": 179890,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dedup_diagnostic.csv",
+      "git_blob_sha": "7183ca2538b98b7450a5efb24ec4b5c04d31737f",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/575571cc64909f83cf879033027a0f464817941ffb016119d9898c42efd6452f/clinical_assay_dedup_diagnostic.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dedup_diagnostic.csv",
+      "sha256": "575571cc64909f83cf879033027a0f464817941ffb016119d9898c42efd6452f",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "6ggbU6t80xFHCnrLqAQS00i95CQLT9am"
+    },
+    {
+      "bytes": 9781,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dedup_sensitivity.csv",
+      "git_blob_sha": "d3d7c55b3cd7c1cb5148846e36d659c14f1eaa88",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/a4296a0a0da98eec28de28d3ca23ec62457b22d4a9d175c4edc8455b76cc2378/clinical_assay_dedup_sensitivity.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dedup_sensitivity.csv",
+      "sha256": "a4296a0a0da98eec28de28d3ca23ec62457b22d4a9d175c4edc8455b76cc2378",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "3FDsTGWQfYZ1ySlzveHHNjLqJYzWni38"
+    },
+    {
+      "bytes": 6613,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_direction_summary.csv",
+      "git_blob_sha": "7643e73c56dc81e07d6d845f011b82f81ff1a911",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/bc3ac03f362b346a15a1b976cbaa97af7b83eaee02b47cb9766754dff34b66af/clinical_assay_direction_summary.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_direction_summary.csv",
+      "sha256": "bc3ac03f362b346a15a1b976cbaa97af7b83eaee02b47cb9766754dff34b66af",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "ELXYkYtFhcag3U2Ay.JT9GwHk5pOogpF"
+    },
+    {
+      "bytes": 131686,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dyad_summary.csv",
+      "git_blob_sha": "25a13eff1469176fa9bd902cdadb06d24c570191",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/f75f5f821043058aa827213aefe35db6a4f9a57c4499398edcc886e28acab3e8/clinical_assay_dyad_summary.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dyad_summary.csv",
+      "sha256": "f75f5f821043058aa827213aefe35db6a4f9a57c4499398edcc886e28acab3e8",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "NNvjolhIEMXmHc1eDTCdOGUUzsNw36Ym"
+    },
+    {
+      "bytes": 4816,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_tables_manifest.json",
+      "git_blob_sha": "49d8a45192ea25272df05598579d58d03a8004a0",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/539d6b670ca2459af95c86cc87767ce8a7c30948761bb86beb9c91eab6a85360/clinical_assay_tables_manifest.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_tables_manifest.json",
+      "sha256": "539d6b670ca2459af95c86cc87767ce8a7c30948761bb86beb9c91eab6a85360",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "a42hwnlFpKxzIee5Epyu90V11uVV5D76"
+    },
+    {
+      "bytes": 1368,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_domain_rollup.csv",
+      "git_blob_sha": "5e5af8d050c552d88c2bf3f7f4b2b688f594cda1",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/4a5cc5dc4bf469125f0ab8adfce7d3528db8d5163949478ce748224c4f42050f/full_panel_domain_rollup.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/full_panel_domain_rollup.csv",
+      "sha256": "4a5cc5dc4bf469125f0ab8adfce7d3528db8d5163949478ce748224c4f42050f",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "yJgjIDF1r5atuxwlR41AeIuMGf72nrC5"
+    },
+    {
+      "bytes": 981,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json",
+      "git_blob_sha": "01247ed84445ec0b70004598944d7ae7c9640bdf",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/08aca29b61f172f77fd06c6a9aea69a001ca06b47f0c23c30ad377d3de0592c6/full_panel_summary_manifest.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json",
+      "sha256": "08aca29b61f172f77fd06c6a9aea69a001ca06b47f0c23c30ad377d3de0592c6",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "7M3mU3.u_fLI_NnlVU9LiMpQHS6xDpvZ"
+    },
+    {
+      "bytes": 54393,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_table.csv",
+      "git_blob_sha": "242f2d3b223ae0188bf849c55671b0692fcc1691",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/96d9440aedb000bd3c811e47b3368685e750c2c9e241749c9624239bb9b18d5e/full_panel_summary_table.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_table.csv",
+      "sha256": "96d9440aedb000bd3c811e47b3368685e750c2c9e241749c9624239bb9b18d5e",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": ".jTuoS3YR9VUlamHX.Q_.dMr2ZbOokI_"
+    },
+    {
+      "bytes": 174751,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s0_headline.json",
+      "git_blob_sha": "a7fcab18b85788668f6b677f969fc37d1df5ac47",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/42bc90cc8907dd5ea3492787d649191e6b256570772273643ebfdaab718cb2b2/s0_headline.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s0_headline.json",
+      "sha256": "42bc90cc8907dd5ea3492787d649191e6b256570772273643ebfdaab718cb2b2",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "xWyywx.Pgs_DjzQ8otP2jDHP7whTO5k_"
+    },
+    {
+      "bytes": 549440,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s1_predicate.json",
+      "git_blob_sha": "bf2b0633bae19c3f5b12013163932c4ccf2aed51",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/7551fcd0e162d16b5c77a11258954737600b160da6a200aaeb30c46e4fa092cf/s1_predicate.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s1_predicate.json",
+      "sha256": "7551fcd0e162d16b5c77a11258954737600b160da6a200aaeb30c46e4fa092cf",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "SwDUe8ZvM1hrcFcvOYhktIpu.45VXwz1"
+    },
+    {
+      "bytes": 19842,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s2_policy.json",
+      "git_blob_sha": "c4de3f8c7681811da013ff68f56ad8e135247045",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/914fc91e545225cfcb3370ebaaee89626ca132e4c91d02ced070a7be8234fd12/s2_policy.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s2_policy.json",
+      "sha256": "914fc91e545225cfcb3370ebaaee89626ca132e4c91d02ced070a7be8234fd12",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "PPAIeSdZlbPRrCtfiRL0d5bMDbUOgr.E"
+    },
+    {
+      "bytes": 15805,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s3_row_gates.json",
+      "git_blob_sha": "6343a6ff63bbb6cc48a741589a8097dbfcee55e8",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/9fbbbeb1a8c7b8954ef10e65fdbcd8d06be5fbaa607206950e3f94e891594096/s3_row_gates.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s3_row_gates.json",
+      "sha256": "9fbbbeb1a8c7b8954ef10e65fdbcd8d06be5fbaa607206950e3f94e891594096",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "46Il6G2T.eUIapM7QOH.xYcCLVknS9Je"
+    },
+    {
+      "bytes": 2213,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s4_denominator.json",
+      "git_blob_sha": "3245964412330278730f02659c368a227e478f1c",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/4aec53373ac770f47ff0f007f834d3953a28b45aafcf7666d945fabe67dfae8e/s4_denominator.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s4_denominator.json",
+      "sha256": "4aec53373ac770f47ff0f007f834d3953a28b45aafcf7666d945fabe67dfae8e",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "RZ1WNodw7vtjHNqtXb_myx6Em2tGPifj"
+    },
+    {
+      "bytes": 10970,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s5_strata.json",
+      "git_blob_sha": "c2ef4a2babb62b915f2c3e0d458c59b1f0f7a60a",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/b4d3337d4cf2adfdedf16b2fbffb025c69399f07d543cec2f24de1cfe8b1f5ab/s5_strata.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s5_strata.json",
+      "sha256": "b4d3337d4cf2adfdedf16b2fbffb025c69399f07d543cec2f24de1cfe8b1f5ab",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "iyV5SKPaOGxWjWLB2_RLBOZnCYFMpY.k"
+    },
+    {
+      "bytes": 20822,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s6_anchor_placebo.json",
+      "git_blob_sha": "f60b6c403d6aa928141ca0f11377c6b867dc20d6",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/1fbce110dc8a7e2f945e5d71747104c48260137e150899d144f97b040a44a4c6/s6_anchor_placebo.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s6_anchor_placebo.json",
+      "sha256": "1fbce110dc8a7e2f945e5d71747104c48260137e150899d144f97b040a44a4c6",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "aM44kgXQrtzLWT0zIJckeAtWiKYtltLc"
+    },
+    {
+      "bytes": 517400,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s7_cross_phenotype.json",
+      "git_blob_sha": "bab800672278acd9d7ead7d92135fc9631cb7b06",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/d27602470acccd05be227406e660761c2eb32731cfd7bc226431c4a2712be21b/s7_cross_phenotype.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s7_cross_phenotype.json",
+      "sha256": "d27602470acccd05be227406e660761c2eb32731cfd7bc226431c4a2712be21b",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "367NwdCHc1.2L5YciQ5_eDmb81.Fpkh0"
+    },
+    {
+      "bytes": 2346,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/stage6_replay.json",
+      "git_blob_sha": "247df4df258307e867eab5f4741bc403252d17d8",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/6013e84fe7c3bc356bad8e9d75f3d1c7a2197ddd3fe10578df6addca71bf04c9/stage6_replay.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/stage6_replay.json",
+      "sha256": "6013e84fe7c3bc356bad8e9d75f3d1c7a2197ddd3fe10578df6addca71bf04c9",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "DtWDbRwWcpBBpc9KpY1gjufpAYbqzByX"
+    },
+    {
+      "bytes": 13254,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/transparency_table.json",
+      "git_blob_sha": "8c32350a840fd99374a409cc183aa68189ab3cf4",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/3bca933f4f501f2ed120bd67daa46d1d60ff7cf6721e48e010eed61deca7bd03/transparency_table.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/transparency_table.json",
+      "sha256": "3bca933f4f501f2ed120bd67daa46d1d60ff7cf6721e48e010eed61deca7bd03",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "uj2IlD_mR7mFsf0bKaP9rhHdxs5mGBYC"
+    },
+    {
+      "bytes": 26995,
+      "destination": "runs/stage8-panel32/locked_dyad_stage8/anchor_targets.csv",
+      "git_blob_sha": "60e7d372403d198301273f93c08429fb5125b7ef",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/911da26168218263e881ac2bb650fafbfd2d365e4b0305e5541dabe991aa16f1/anchor_targets.csv",
+      "role": "replay-dependency:runs/stage8-panel32/locked_dyad_stage8/anchor_targets.csv",
+      "sha256": "911da26168218263e881ac2bb650fafbfd2d365e4b0305e5541dabe991aa16f1",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "Z558PyGsqFmIU3tJOSeG1qX.5LfvpN7q"
+    },
+    {
+      "bytes": 1051410,
+      "destination": "runs/stage8-panel32/locked_dyad_stage8/scored_burden_wide.csv",
+      "git_blob_sha": "77239915dc4dea6d3c79298cf42c299d6f475624",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/cc61c8bc21f8e2730b6ae9ab4afdbeea5b44c4f34fed97028f73f7a3cd8619b1/scored_burden_wide.csv",
+      "role": "replay-dependency:runs/stage8-panel32/locked_dyad_stage8/scored_burden_wide.csv",
+      "sha256": "cc61c8bc21f8e2730b6ae9ab4afdbeea5b44c4f34fed97028f73f7a3cd8619b1",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "QKXG5kUP3.2J663sesprfwV7MGkdCv6U"
+    },
+    {
+      "bytes": 140189,
+      "destination": "runs/stage8-panel32/locked_dyad_stage8/scored_variant_wide.csv",
+      "git_blob_sha": "2c4dbcddd165bde33cf8c799ee827975a35fecce",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/c1df8287f2d50e1603bb7770303eb7c7aa0fdd31abf493d6b7febdef6ea6e83c/scored_variant_wide.csv",
+      "role": "replay-dependency:runs/stage8-panel32/locked_dyad_stage8/scored_variant_wide.csv",
+      "sha256": "c1df8287f2d50e1603bb7770303eb7c7aa0fdd31abf493d6b7febdef6ea6e83c",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "SCs2c4mvLnpr3ZzmvbujXLzxOMyYftMl"
+    },
+    {
+      "bytes": 2238,
+      "destination": "runs/stage8-panel32/locked_dyad_stage8/stage8_scoring_run.json",
+      "git_blob_sha": "cf14a60035b07fa72344672d18fe493c8cafb379",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/55ce1e14ecf1d59d631901d2f94b9b76f8764923948ac4e26e7d4d858ae52fc6/stage8_scoring_run.json",
+      "role": "replay-dependency:runs/stage8-panel32/locked_dyad_stage8/stage8_scoring_run.json",
+      "sha256": "55ce1e14ecf1d59d631901d2f94b9b76f8764923948ac4e26e7d4d858ae52fc6",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "C3ZYaQnxyLyqlVkFISAGYbW.W3MMgBFe"
+    },
+    {
+      "bytes": 43214,
+      "destination": "runs/stage8-panel32/phenotype_audit/clinical_dyad_decision_review.csv",
+      "git_blob_sha": "2015b6611c952dff9544dbb8dc1094475c76b9cd",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/83cb8606eebedceaa19c2b733a64d66ebb76e6ee45d586d0be69c3c5391bfc78/clinical_dyad_decision_review.csv",
+      "role": "replay-dependency:runs/stage8-panel32/phenotype_audit/clinical_dyad_decision_review.csv",
+      "sha256": "83cb8606eebedceaa19c2b733a64d66ebb76e6ee45d586d0be69c3c5391bfc78",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "RtcsxQOF9wndwALvmQWcmryLARNbqJCX"
+    },
+    {
+      "bytes": 51084,
+      "destination": "runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.json",
+      "git_blob_sha": "b245766bee6d0fff7a1249776e9c232e5f276e03",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/688dcf5eab8c4f8604a09849c07fb8e0ea1e43906180bfbc4ac9b152fb21e234/clinical_endpoint_grid.json",
+      "role": "figure-selection-records",
+      "sha256": "688dcf5eab8c4f8604a09849c07fb8e0ea1e43906180bfbc4ac9b152fb21e234",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "Amk4B.TYeztqlpEFf6QDHVrl0HhDyB7b"
+    },
+    {
+      "bytes": 4688,
+      "destination": "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json",
+      "git_blob_sha": "58707d9978e940c7e15b286f59f3289d579694eb",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/2238a5ce7e1e560821900bbb94cdbaab7b5a6ad38316c98bc84bbaadc9ca7e4f/endpoint_component_decomposition.json",
+      "role": "replay-dependency:runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json",
+      "sha256": "2238a5ce7e1e560821900bbb94cdbaab7b5a6ad38316c98bc84bbaadc9ca7e4f",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "ukeiQA8_JpEh4mo8UVewF_CMDZ62mGTz"
+    },
+    {
+      "bytes": 11978,
+      "destination": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json",
+      "git_blob_sha": "1d03fd966ccdbe597ac7adadb19152c8aa965c8d",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/6ef20eb8ac2bc025cc87ad4f9183b36b07dd736e906dc63ac9befb60ac3f09bc/target_rule_sensitivity.json",
+      "role": "replay-dependency:runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json",
+      "sha256": "6ef20eb8ac2bc025cc87ad4f9183b36b07dd736e906dc63ac9befb60ac3f09bc",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "Q1GWFbHxohfr202nYf7eO04VgYb72g6R"
+    },
+    {
+      "bytes": 78847040,
+      "destination": "runs/stage8-panel32/inputs/az_row_universe_panel32_glr.csv",
+      "key": "ps4lr-release-candidate/inputs/sha256/cfc5f6d2ca68865f64ad88ff968c84091d2e3923bab4ed61ccdbb7b0aff34b3d/az_row_universe_panel32_glr.csv",
+      "role": "row-universe",
+      "sha256": "cfc5f6d2ca68865f64ad88ff968c84091d2e3923bab4ed61ccdbb7b0aff34b3d",
+      "version_id": "pfjfynJ0WLOrhJvD7DcoHisVBLcA_73o"
+    },
+    {
+      "bytes": 167111978,
+      "destination": "runs/stage8-panel32/inputs/panel32_variant_level.csv",
+      "key": "ps4lr-release-candidate/inputs/sha256/eb0ff314de01d9b65b64460666cd657fb936f146695c058753f11b0e03d14620/panel32_variant_level.csv",
+      "role": "variant-level",
+      "sha256": "eb0ff314de01d9b65b64460666cd657fb936f146695c058753f11b0e03d14620",
+      "version_id": "GyKBV.DKm._JYREk_3Lh.zgj2kDc7Fk6"
+    }
+  ],
+  "profile": "private",
+  "public_artifact_bindings": {
+    "runs/stage8-panel32/audit/endpoint_decomposition.json": {
+      "bytes": 58548,
+      "exists": true,
+      "path": "runs/stage8-panel32/audit/endpoint_decomposition.json",
+      "sha256": "73154cb83325e3571567327412c1ac9ea0752fb3cd4b227698a86bc458a5c67e"
+    },
+    "runs/stage8-panel32/audit/publication_status.json": {
+      "bytes": 25649,
+      "exists": true,
+      "path": "runs/stage8-panel32/audit/publication_status.json",
+      "sha256": "baa513284f9a1585d0ec61e22cb112e3d0cfd312cd0e0ffd83642c5c11e29fac"
+    },
+    "runs/stage8-panel32/audit/target_policy_invariant.json": {
+      "bytes": 23720,
+      "exists": true,
+      "path": "runs/stage8-panel32/audit/target_policy_invariant.json",
+      "sha256": "3cd942b082f7c9e857d620ba0f0af331df8e8139eef6b930017e5b946ec148a5"
+    },
+    "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json": {
+      "bytes": 981,
+      "exists": true,
+      "path": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json",
+      "sha256": "08aca29b61f172f77fd06c6a9aea69a001ca06b47f0c23c30ad377d3de0592c6"
+    },
+    "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json": {
+      "bytes": 4688,
+      "exists": true,
+      "path": "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json",
+      "sha256": "2238a5ce7e1e560821900bbb94cdbaab7b5a6ad38316c98bc84bbaadc9ca7e4f"
+    },
+    "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json": {
+      "bytes": 11978,
+      "exists": true,
+      "path": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json",
+      "sha256": "6ef20eb8ac2bc025cc87ad4f9183b36b07dd736e906dc63ac9befb60ac3f09bc"
+    }
+  },
+  "remote_input_inventory": [
+    {
+      "bytes": 58548,
+      "destination": "runs/stage8-panel32/audit/endpoint_decomposition.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/73154cb83325e3571567327412c1ac9ea0752fb3cd4b227698a86bc458a5c67e/endpoint_decomposition.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/audit/endpoint_decomposition.json",
+      "sha256": "73154cb83325e3571567327412c1ac9ea0752fb3cd4b227698a86bc458a5c67e",
+      "version_id": "5z2RBX.ly9o5p47EcPLCgrvM1cyGa9ql"
+    },
+    {
+      "bytes": 11809737,
+      "destination": "runs/stage8-panel32/audit/endpoint_decomposition_rows.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/678a53b93f3cb6581f2b4d1b647bd1996d29995c4c7625ff19057c124022b070/endpoint_decomposition_rows.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "figure-decomposition-records",
+      "sha256": "678a53b93f3cb6581f2b4d1b647bd1996d29995c4c7625ff19057c124022b070",
+      "version_id": "D0wjGt19es4y7GVtrgXPCtjFv_XF5TIw"
+    },
+    {
+      "bytes": 2342,
+      "destination": "runs/stage8-panel32/audit/panel32_input_contract.json",
+      "git_blob_sha": "866682b8a82e547c3c2aa0964504f080b93c7b08",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/87258462b90f4ff4d482661779bd2c62b4d6015c8311145748d0b9e1a49b9297/panel32_input_contract.json",
+      "role": "replay-dependency:runs/stage8-panel32/audit/panel32_input_contract.json",
+      "sha256": "87258462b90f4ff4d482661779bd2c62b4d6015c8311145748d0b9e1a49b9297",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "o6Du1as8nNpmUiNGa.pitJopQb4Oaqt3"
+    },
+    {
+      "bytes": 25649,
+      "destination": "runs/stage8-panel32/audit/publication_status.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/baa513284f9a1585d0ec61e22cb112e3d0cfd312cd0e0ffd83642c5c11e29fac/publication_status.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/audit/publication_status.json",
+      "sha256": "baa513284f9a1585d0ec61e22cb112e3d0cfd312cd0e0ffd83642c5c11e29fac",
+      "version_id": "jHqrCK5D5obwJcrKhGCH.hlQCVlaAPpk"
+    },
+    {
+      "bytes": 23720,
+      "destination": "runs/stage8-panel32/audit/target_policy_invariant.json",
+      "git_blob_sha": "cd1b4a0a1509e0e29541d06493fac502c045948e",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/3cd942b082f7c9e857d620ba0f0af331df8e8139eef6b930017e5b946ec148a5/target_policy_invariant.json",
+      "role": "replay-dependency:runs/stage8-panel32/audit/target_policy_invariant.json",
+      "sha256": "3cd942b082f7c9e857d620ba0f0af331df8e8139eef6b930017e5b946ec148a5",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "JpA26xYDuogey7mYQmPaw2NqkLu3fXf3"
+    },
+    {
+      "bytes": 292441,
+      "destination": "runs/stage8-panel32/full_panel_stage8/anchor_targets.csv",
+      "git_blob_sha": "2d3b8cfddc52c91dffe8fcb71a5c610d93faa907",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/095b596fc5d4d677f6989aaf88fcc38462c4287287e716c45eee3a0163c3cfee/anchor_targets.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/anchor_targets.csv",
+      "sha256": "095b596fc5d4d677f6989aaf88fcc38462c4287287e716c45eee3a0163c3cfee",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "Wf7aD271uVRAf9ewXNg0ncJdWUa2TkTf"
+    },
+    {
+      "bytes": 2272,
+      "destination": "runs/stage8-panel32/full_panel_stage8/anchor_targets.manifest.json",
+      "git_blob_sha": "093582408e8da10434cba15a6f6ccb3b5f429058",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/f33e08175f490566a550d635ccebd98cbda5ac8202c0061fd2ba83a7b48e405e/anchor_targets.manifest.json",
+      "role": "refresh-metadata:runs/stage8-panel32/full_panel_stage8/anchor_targets.manifest.json",
+      "sha256": "f33e08175f490566a550d635ccebd98cbda5ac8202c0061fd2ba83a7b48e405e",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "owKHAYw91p3t1hcqZmJ0YmphaAGbIkXL"
+    },
+    {
+      "bytes": 501,
+      "destination": "runs/stage8-panel32/full_panel_stage8/generated_config_manifest.json",
+      "git_blob_sha": "271fb945cf6e50141957c63a6b571d87a4e84700",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/a86ce065a3c17e055d352c9108a184677d8611e8529528f77394009db90df455/generated_config_manifest.json",
+      "role": "refresh-metadata:runs/stage8-panel32/full_panel_stage8/generated_config_manifest.json",
+      "sha256": "a86ce065a3c17e055d352c9108a184677d8611e8529528f77394009db90df455",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "TuymNuW0IzWB4BvDnuSQPsJe.AGHVvL_"
+    },
+    {
+      "bytes": 12929262,
+      "destination": "runs/stage8-panel32/full_panel_stage8/scored_burden_wide.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/666dcdee36f2882656777fe4ac563f4874f834c66724111d39596571f07db9ca/scored_burden_wide.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/scored_burden_wide.csv",
+      "sha256": "666dcdee36f2882656777fe4ac563f4874f834c66724111d39596571f07db9ca",
+      "version_id": "0srnFAqO906vrHJH_5zL3jvmarOcBJGR"
+    },
+    {
+      "bytes": 5321862,
+      "destination": "runs/stage8-panel32/full_panel_stage8/scored_variant_wide.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/82a1a1c828572be1a4c74fb465d4342761cfca0e572ac0acd790897f55076315/scored_variant_wide.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/scored_variant_wide.csv",
+      "sha256": "82a1a1c828572be1a4c74fb465d4342761cfca0e572ac0acd790897f55076315",
+      "version_id": "bIQ_s8gcV2UDv4StfsQWi5Z9mAppoPWi"
+    },
+    {
+      "bytes": 2193,
+      "destination": "runs/stage8-panel32/full_panel_stage8/stage8_scoring_run.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/a4e835ade2fef40cffcdabaad1be4fa239a5d15d29659f9f8b7fa50967612918/stage8_scoring_run.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/stage8_scoring_run.json",
+      "sha256": "a4e835ade2fef40cffcdabaad1be4fa239a5d15d29659f9f8b7fa50967612918",
+      "version_id": "_M7L65gmRYJ7oGK2YZ62RbuHq6zq4eOU"
+    },
+    {
+      "bytes": 17740,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_chain_audit.csv",
+      "git_blob_sha": "13776f41bdf0a8216ae7891f9c2b4e1a35fb9967",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/21bac9ee0970b4997d5dd4bc6e345c52a4b7cd73b079c3e32ad5be21bed12604/clinical_assay_chain_audit.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_chain_audit.csv",
+      "sha256": "21bac9ee0970b4997d5dd4bc6e345c52a4b7cd73b079c3e32ad5be21bed12604",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "QbTp_l9JG2bXc_kQE5NEWZNfFdQ2Adpa"
+    },
+    {
+      "bytes": 620934,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_class_summary.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/0f5157cefd6317287f2188b16120f84404c46ffb273021472150f2fdbb4ff141/clinical_assay_class_summary.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_class_summary.csv",
+      "sha256": "0f5157cefd6317287f2188b16120f84404c46ffb273021472150f2fdbb4ff141",
+      "version_id": "1woTD_6MEwrHTGoz6AZwHIeCtk5qzgfm"
+    },
+    {
+      "bytes": 297910,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_crossing_examples.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/2d1d94ed537bd51c4f8f81d6680064b3ed5f14825244bb99bbd614fab5313e77/clinical_assay_crossing_examples.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_crossing_examples.csv",
+      "sha256": "2d1d94ed537bd51c4f8f81d6680064b3ed5f14825244bb99bbd614fab5313e77",
+      "version_id": "Ac.0QuxBMNCfYEGVb_vmkKxU2LOq0dQ_"
+    },
+    {
+      "bytes": 179890,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dedup_diagnostic.csv",
+      "git_blob_sha": "7183ca2538b98b7450a5efb24ec4b5c04d31737f",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/575571cc64909f83cf879033027a0f464817941ffb016119d9898c42efd6452f/clinical_assay_dedup_diagnostic.csv",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dedup_diagnostic.csv",
+      "sha256": "575571cc64909f83cf879033027a0f464817941ffb016119d9898c42efd6452f",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "6ggbU6t80xFHCnrLqAQS00i95CQLT9am"
+    },
+    {
+      "bytes": 9733,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dedup_sensitivity.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/0baf9cb234c8cd54cd5b26f97bd712a7fe146b1b5e05ada9cc74f76239fb1351/clinical_assay_dedup_sensitivity.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dedup_sensitivity.csv",
+      "sha256": "0baf9cb234c8cd54cd5b26f97bd712a7fe146b1b5e05ada9cc74f76239fb1351",
+      "version_id": "oea278okebq0zFltNKEOXOaH_Nvvyy_a"
+    },
+    {
+      "bytes": 6617,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_direction_summary.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/44fa243c1b8dad41cd25373e32ba954905d60f12ad76d57ef92f16c8a3fb1776/clinical_assay_direction_summary.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_direction_summary.csv",
+      "sha256": "44fa243c1b8dad41cd25373e32ba954905d60f12ad76d57ef92f16c8a3fb1776",
+      "version_id": "Py1g1Vbw9NHsEOtMPVF3yjjXFzlS_hNS"
+    },
+    {
+      "bytes": 131660,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dyad_summary.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/5721fd4b94d279979abe85bdc3e0324d360edfd512aab95a59d6dc73084a2fea/clinical_assay_dyad_summary.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_dyad_summary.csv",
+      "sha256": "5721fd4b94d279979abe85bdc3e0324d360edfd512aab95a59d6dc73084a2fea",
+      "version_id": "nwCmBBwDqwzOjBc9.6FOFQmfAcez.hnY"
+    },
+    {
+      "bytes": 4816,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_tables_manifest.json",
+      "git_blob_sha": "49d8a45192ea25272df05598579d58d03a8004a0",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/539d6b670ca2459af95c86cc87767ce8a7c30948761bb86beb9c91eab6a85360/clinical_assay_tables_manifest.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables/clinical_assay_tables_manifest.json",
+      "sha256": "539d6b670ca2459af95c86cc87767ce8a7c30948761bb86beb9c91eab6a85360",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "a42hwnlFpKxzIee5Epyu90V11uVV5D76"
+    },
+    {
+      "bytes": 1372,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_domain_rollup.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/9e81b1b51a22577caf2cd3b5e87936e0e724d3c003f112213ce262c64823cdec/full_panel_domain_rollup.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/full_panel_domain_rollup.csv",
+      "sha256": "9e81b1b51a22577caf2cd3b5e87936e0e724d3c003f112213ce262c64823cdec",
+      "version_id": "N.neeegvDo1klsk7Ki9tL_PPylGOVvlw"
+    },
+    {
+      "bytes": 981,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json",
+      "git_blob_sha": "01247ed84445ec0b70004598944d7ae7c9640bdf",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/08aca29b61f172f77fd06c6a9aea69a001ca06b47f0c23c30ad377d3de0592c6/full_panel_summary_manifest.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json",
+      "sha256": "08aca29b61f172f77fd06c6a9aea69a001ca06b47f0c23c30ad377d3de0592c6",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "7M3mU3.u_fLI_NnlVU9LiMpQHS6xDpvZ"
+    },
+    {
+      "bytes": 54363,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_table.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/23344a5aee8e6ca7d270bc74a21c253d99731a97eca1d1757f93d204a15e48f6/full_panel_summary_table.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_table.csv",
+      "sha256": "23344a5aee8e6ca7d270bc74a21c253d99731a97eca1d1757f93d204a15e48f6",
+      "version_id": "VsuZLpG_CBzYZbtgj3Ko37G4V7FfsLLl"
+    },
+    {
+      "bytes": 174756,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s0_headline.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/00dcc9c0bb2aff29048907487177620a0fc5aeba85b135bad36940c69115195a/s0_headline.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s0_headline.json",
+      "sha256": "00dcc9c0bb2aff29048907487177620a0fc5aeba85b135bad36940c69115195a",
+      "version_id": ".1NrIyGMgCwNd8Ewe0E4VNE4XVdYpRhd"
+    },
+    {
+      "bytes": 549427,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s1_predicate.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/5708a3cce85420eb4e6ffa01b564419de4bb9d5c3280e676645f0b1d70dd2a65/s1_predicate.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s1_predicate.json",
+      "sha256": "5708a3cce85420eb4e6ffa01b564419de4bb9d5c3280e676645f0b1d70dd2a65",
+      "version_id": "lGyaUglgdpNaxBMITu8xUb1gClGXyWI2"
+    },
+    {
+      "bytes": 19834,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s2_policy.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/f8f4f2ecc531f9b2470d31a8e2073285f34251b7e81eaf432fabc8640be5f1ad/s2_policy.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s2_policy.json",
+      "sha256": "f8f4f2ecc531f9b2470d31a8e2073285f34251b7e81eaf432fabc8640be5f1ad",
+      "version_id": "9Zt7ime78AFMScOKrQZnWVnKxGIH9l2U"
+    },
+    {
+      "bytes": 15826,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s3_row_gates.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/504a9bc749cc43dadb815ab74150b7cb06adda6aa94755f32287678ee08941ec/s3_row_gates.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s3_row_gates.json",
+      "sha256": "504a9bc749cc43dadb815ab74150b7cb06adda6aa94755f32287678ee08941ec",
+      "version_id": "EKbI15nRqPhwwbzqTWQCSKcgEb6.jRvC"
+    },
+    {
+      "bytes": 2212,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s4_denominator.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/685458bf3a86025ce9dc53dc18053a636f33e6bd0841a89af822847f590af5e1/s4_denominator.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s4_denominator.json",
+      "sha256": "685458bf3a86025ce9dc53dc18053a636f33e6bd0841a89af822847f590af5e1",
+      "version_id": "VRsRtPXnNjQv2JgD_IwYgthTsf60IpL4"
+    },
+    {
+      "bytes": 10975,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s5_strata.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/f35a8f0ba176e81db4ec2762e9ab86963a64e45268d73a7fab53cb1f9b05dd52/s5_strata.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s5_strata.json",
+      "sha256": "f35a8f0ba176e81db4ec2762e9ab86963a64e45268d73a7fab53cb1f9b05dd52",
+      "version_id": "yndhHhxnV9LTWbhqV_rB.TYGU9WwNvxT"
+    },
+    {
+      "bytes": 20810,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s6_anchor_placebo.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/b2c29c9d334f226d6a13a17788667158b654d4db0c7b940372fe39fb959888bc/s6_anchor_placebo.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s6_anchor_placebo.json",
+      "sha256": "b2c29c9d334f226d6a13a17788667158b654d4db0c7b940372fe39fb959888bc",
+      "version_id": "yrb33BnbtcffuI7LrH2.XGajkkKghWKc"
+    },
+    {
+      "bytes": 517420,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/s7_cross_phenotype.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/26b5f4bb8824df58916c80645f04666e99ca814ad9d1f9e1f4c4b99ba9193082/s7_cross_phenotype.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/s7_cross_phenotype.json",
+      "sha256": "26b5f4bb8824df58916c80645f04666e99ca814ad9d1f9e1f4c4b99ba9193082",
+      "version_id": "GIAH0EFByrNCGwdxt4w1y6_HmKMcuJvq"
+    },
+    {
+      "bytes": 2346,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/stage6_replay.json",
+      "git_blob_sha": "247df4df258307e867eab5f4741bc403252d17d8",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/6013e84fe7c3bc356bad8e9d75f3d1c7a2197ddd3fe10578df6addca71bf04c9/stage6_replay.json",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/stage6_replay.json",
+      "sha256": "6013e84fe7c3bc356bad8e9d75f3d1c7a2197ddd3fe10578df6addca71bf04c9",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "DtWDbRwWcpBBpc9KpY1gjufpAYbqzByX"
+    },
+    {
+      "bytes": 13261,
+      "destination": "runs/stage8-panel32/full_panel_stage8/summary/transparency_table.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/33159c151c463669d29b8a2bb5acd4310ecf9c3521730c60636ee97b11673afe/transparency_table.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/full_panel_stage8/summary/transparency_table.json",
+      "sha256": "33159c151c463669d29b8a2bb5acd4310ecf9c3521730c60636ee97b11673afe",
+      "version_id": "8CIGwpyBrW_0U5UI8XEKj1.csNaZS_D9"
+    },
+    {
+      "bytes": 26995,
+      "destination": "runs/stage8-panel32/locked_dyad_stage8/anchor_targets.csv",
+      "git_blob_sha": "60e7d372403d198301273f93c08429fb5125b7ef",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/911da26168218263e881ac2bb650fafbfd2d365e4b0305e5541dabe991aa16f1/anchor_targets.csv",
+      "role": "replay-dependency:runs/stage8-panel32/locked_dyad_stage8/anchor_targets.csv",
+      "sha256": "911da26168218263e881ac2bb650fafbfd2d365e4b0305e5541dabe991aa16f1",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "Z558PyGsqFmIU3tJOSeG1qX.5LfvpN7q"
+    },
+    {
+      "bytes": 1217273,
+      "destination": "runs/stage8-panel32/locked_dyad_stage8/scored_burden_wide.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/38ec0624ba48ffbd0e264296e86c538697b480e4c2741c4115c5ce8d6102bad0/scored_burden_wide.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/locked_dyad_stage8/scored_burden_wide.csv",
+      "sha256": "38ec0624ba48ffbd0e264296e86c538697b480e4c2741c4115c5ce8d6102bad0",
+      "version_id": "7DdV1g7ftdM7xYW1Op.2T.v1E0b4SnaR"
+    },
+    {
+      "bytes": 157510,
+      "destination": "runs/stage8-panel32/locked_dyad_stage8/scored_variant_wide.csv",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/134e0dfb5a347ffeb3e05181257748e7a8fa24cd912a21eb9b3857d1e15edb0e/scored_variant_wide.csv",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/locked_dyad_stage8/scored_variant_wide.csv",
+      "sha256": "134e0dfb5a347ffeb3e05181257748e7a8fa24cd912a21eb9b3857d1e15edb0e",
+      "version_id": "UOpEY6v6YyXmQd6.ennMEyLZEnkVB475"
+    },
+    {
+      "bytes": 2489,
+      "destination": "runs/stage8-panel32/locked_dyad_stage8/stage8_scoring_run.json",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/cdaa39ed39bb031ed46b1453c0587f009fa25389705a5a93c17efc3a264f1dd2/stage8_scoring_run.json",
+      "producing_source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "role": "replay-dependency:runs/stage8-panel32/locked_dyad_stage8/stage8_scoring_run.json",
+      "sha256": "cdaa39ed39bb031ed46b1453c0587f009fa25389705a5a93c17efc3a264f1dd2",
+      "version_id": "UT.VfNnE1OUMHLLxQJhs.SjeT2GeqU_8"
+    },
+    {
+      "bytes": 43214,
+      "destination": "runs/stage8-panel32/phenotype_audit/clinical_dyad_decision_review.csv",
+      "git_blob_sha": "2015b6611c952dff9544dbb8dc1094475c76b9cd",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/83cb8606eebedceaa19c2b733a64d66ebb76e6ee45d586d0be69c3c5391bfc78/clinical_dyad_decision_review.csv",
+      "role": "replay-dependency:runs/stage8-panel32/phenotype_audit/clinical_dyad_decision_review.csv",
+      "sha256": "83cb8606eebedceaa19c2b733a64d66ebb76e6ee45d586d0be69c3c5391bfc78",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "RtcsxQOF9wndwALvmQWcmryLARNbqJCX"
+    },
+    {
+      "bytes": 51084,
+      "destination": "runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.json",
+      "git_blob_sha": "b245766bee6d0fff7a1249776e9c232e5f276e03",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/688dcf5eab8c4f8604a09849c07fb8e0ea1e43906180bfbc4ac9b152fb21e234/clinical_endpoint_grid.json",
+      "role": "figure-selection-records",
+      "sha256": "688dcf5eab8c4f8604a09849c07fb8e0ea1e43906180bfbc4ac9b152fb21e234",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "Amk4B.TYeztqlpEFf6QDHVrl0HhDyB7b"
+    },
+    {
+      "bytes": 4688,
+      "destination": "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json",
+      "git_blob_sha": "58707d9978e940c7e15b286f59f3289d579694eb",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/2238a5ce7e1e560821900bbb94cdbaab7b5a6ad38316c98bc84bbaadc9ca7e4f/endpoint_component_decomposition.json",
+      "role": "replay-dependency:runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json",
+      "sha256": "2238a5ce7e1e560821900bbb94cdbaab7b5a6ad38316c98bc84bbaadc9ca7e4f",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "ukeiQA8_JpEh4mo8UVewF_CMDZ62mGTz"
+    },
+    {
+      "bytes": 11978,
+      "destination": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json",
+      "git_blob_sha": "1d03fd966ccdbe597ac7adadb19152c8aa965c8d",
+      "key": "ps4lr-release-candidate/outputs/final-closeout-20260929/remote-inputs/sha256/6ef20eb8ac2bc025cc87ad4f9183b36b07dd736e906dc63ac9befb60ac3f09bc/target_rule_sensitivity.json",
+      "role": "replay-dependency:runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json",
+      "sha256": "6ef20eb8ac2bc025cc87ad4f9183b36b07dd736e906dc63ac9befb60ac3f09bc",
+      "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+      "version_id": "Q1GWFbHxohfr202nYf7eO04VgYb72g6R"
+    },
+    {
+      "bytes": 78847040,
+      "destination": "runs/stage8-panel32/inputs/az_row_universe_panel32_glr.csv",
+      "key": "ps4lr-release-candidate/inputs/sha256/cfc5f6d2ca68865f64ad88ff968c84091d2e3923bab4ed61ccdbb7b0aff34b3d/az_row_universe_panel32_glr.csv",
+      "role": "row-universe",
+      "sha256": "cfc5f6d2ca68865f64ad88ff968c84091d2e3923bab4ed61ccdbb7b0aff34b3d",
+      "version_id": "pfjfynJ0WLOrhJvD7DcoHisVBLcA_73o"
+    },
+    {
+      "bytes": 167111978,
+      "destination": "runs/stage8-panel32/inputs/panel32_variant_level.csv",
+      "key": "ps4lr-release-candidate/inputs/sha256/eb0ff314de01d9b65b64460666cd657fb936f146695c058753f11b0e03d14620/panel32_variant_level.csv",
+      "role": "variant-level",
+      "sha256": "eb0ff314de01d9b65b64460666cd657fb936f146695c058753f11b0e03d14620",
+      "version_id": "GyKBV.DKm._JYREk_3Lh.zgj2kDc7Fk6"
+    }
+  ],
+  "restricted_data_computation_rerun": true,
+  "schema_id": "empirical_provenance_v1",
+  "source_commit": "af2f568a143b8a1c6298ad53e96effddc535ba9a",
+  "status": "PASS",
+  "verified_input_count": 43
+}

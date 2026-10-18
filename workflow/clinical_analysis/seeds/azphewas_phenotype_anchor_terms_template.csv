@@ -1,0 +1,1 @@
+panel_row_id,gene,disease_label,anchor_concept_id,anchor_concept_label,preferred_icd10_codes,preferred_icd10_blocks,preferred_az_prefixes,positive_match_terms,negative_match_terms,allow_union,allow_block,allow_self_report,anchor_match_priority,notes

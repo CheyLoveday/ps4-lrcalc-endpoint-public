@@ -1,0 +1,75 @@
+{
+  "cell_count": 200,
+  "estimated_support_total": 7800,
+  "grids": [
+    {
+      "N1": 5000,
+      "N2": 5000,
+      "grid_id": "balanced_10k"
+    },
+    {
+      "N1": 2000,
+      "N2": 8000,
+      "grid_id": "imbalance_1_4_10k"
+    },
+    {
+      "N1": 1000,
+      "N2": 9000,
+      "grid_id": "imbalance_1_9_10k"
+    },
+    {
+      "N1": 1000,
+      "N2": 19000,
+      "grid_id": "imbalance_1_19_20k"
+    },
+    {
+      "N1": 1000,
+      "N2": 49000,
+      "grid_id": "imbalance_1_49_50k"
+    }
+  ],
+  "method": "exact_finite_sum_carrier_conditional_binomial",
+  "mode": "pilot",
+  "model_validity_rule": "current atlas plan scores only cells with n <= min(N1, N2)",
+  "n_values": [
+    5,
+    10,
+    25,
+    50,
+    100
+  ],
+  "plan_csv": "runs/stage6-failure-atlas/plan/pilot_cells.csv",
+  "plan_sha256": "bb4cd691d17a7eb7bab2e01e9a0fdeecae2982765df8e162ff271737db00e269",
+  "schema_id": "failure_atlas_exact_plan_v1",
+  "stage5_non_regression_hashes": {
+    "runs/contract-check/audit/signoff.json": {
+      "bytes": 145,
+      "sha256": "4bff1d6f228a18a8d0f5dd612313fa5f918ec491095e9bdfc868dafd9b5f2a30"
+    },
+    "runs/contract-check/audit/stray_digits_report.json": {
+      "bytes": 11095,
+      "sha256": "45702d73419803d96ce15768a1397976621db0043ec0f6ed88be9a9563496194"
+    },
+    "runs/contract-check/audit/validation.json": {
+      "bytes": 37332,
+      "sha256": "ca85218d7ca182f531e3e91f9d487cd067009d9fc18a2a34d323a010397a0152"
+    },
+    "runs/contract-check/quantities/quantities.json": {
+      "bytes": 17006,
+      "sha256": "a8531462233525a72ea8cb1f7e06015d4a801034ff0f438fd1e3a304c8790a5f"
+    }
+  },
+  "status": "planned_not_scored",
+  "tier_cutpoint_convention": "LR >= threshold; exact equality counts as meeting a cutpoint",
+  "truth_labels": [
+    "null_pi",
+    "alt_fixed"
+  ],
+  "unsupported_cell_count": 0,
+  "x_values": [
+    1.05,
+    1.2,
+    2.0,
+    4.3
+  ]
+}

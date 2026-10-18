@@ -1,0 +1,12 @@
+{
+  "full_project_acceptance": false,
+  "historical_original_f3_status": "F3_NOT_MET",
+  "observed_mathematical_discrepancy": false,
+  "omitted": "Private operational logs, host paths and internal source/evidence inventories; originals remain private and immutable.",
+  "original_private_path": "runs/formal-assurance-f6-20261018/small-retained-reports/lean4lean-report.json",
+  "original_private_source_sha": "64ef51474451fd72dc166a978bee43c5c97dc2d0",
+  "provenance": "HISTORICAL private F6/F5 evidence; public field projection, not a new execution",
+  "required": false,
+  "schema_id": "ps4lr_public_evidence_projection_v1",
+  "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+}

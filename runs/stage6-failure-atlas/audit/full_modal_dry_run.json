@@ -1,0 +1,16 @@
+{
+  "chunk_count": 42,
+  "chunk_size": 50,
+  "dry_run": true,
+  "estimated_support_total": 481880,
+  "large_run_cell_threshold": 1000,
+  "large_run_support_threshold": 250000,
+  "modal_app": "ps4lr-stage6-failure-atlas-exact",
+  "out_csv": "runs/stage6-failure-atlas/exact/full_exact_modal.csv",
+  "plan_csv": "runs/stage6-failure-atlas/plan/full_cells.csv",
+  "plan_sha256": "cbc7ea0a7c1db94db351d83969e8e99cde987ac17b593e538222b42f279ee516",
+  "requires_large_run_confirmation": true,
+  "rows": 2100,
+  "run_ladder_policy": "smoke <=100 cells, pilot <=1000 cells, larger runs require --confirm-large-run",
+  "schema_id": "failure_atlas_modal_submission_v1"
+}

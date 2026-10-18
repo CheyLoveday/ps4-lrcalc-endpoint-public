@@ -1,0 +1,32 @@
+{
+  "derived_from": "copied from reviewed supplementary figure source",
+  "display_label": "Supplementary Figure S2",
+  "manifest_id": "supplementary_figure_2",
+  "output": {
+    "bytes": 481062,
+    "path": "manuscript/figures/supplement/supplementary_figure_s2_median_lr_geometry.png",
+    "sha256": "0c877cccff3151a83d66388933f1a2decb64d59c6f08db796530e8bccf923b1e"
+  },
+  "placement": "supplement",
+  "schema_id": "manuscript_figure_package_record_v1",
+  "sources": [
+    {
+      "bytes": 481062,
+      "exists": true,
+      "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s2_exact_lr_geometry.png",
+      "sha256": "0c877cccff3151a83d66388933f1a2decb64d59c6f08db796530e8bccf923b1e"
+    },
+    {
+      "bytes": 36112,
+      "exists": true,
+      "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s2_exact_lr_geometry.pdf",
+      "sha256": "12cf547f0ca5e83696b2caf2c2e7b66b71dd2aff14cb64b618e5f22237753372"
+    }
+  ],
+  "title": "Exact median likelihood-ratio geometry",
+  "vector_output": {
+    "bytes": 36112,
+    "path": "manuscript/figures/supplement/supplementary_figure_s2_median_lr_geometry.pdf",
+    "sha256": "12cf547f0ca5e83696b2caf2c2e7b66b71dd2aff14cb64b618e5f22237753372"
+  }
+}

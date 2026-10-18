@@ -1,0 +1,434 @@
+# Stage 8 dyad-permissive phenotype matchers
+# Locked 2026-05-05 — promoted from runs/stage8-panel32/generated_configs/full_panel_stage8/dyads.yaml
+# Scope: panel32 minus GLA, NF1, JUP, PKD1 (GLR-incompatible source) = 28 genes / 49 dyads.
+# Sex-strat is not a deferral reason for autosomal late-onset cancer dyads (PS4 is allele-frequency
+# case-control; sex composition of controls does not change population allele frequency for
+# autosomal heritable variants).
+# RET: pooled with non-hotspot raredmg in v1; manuscript carries explicit caveat row.
+# PKP2: scope-leakage demonstrator; appendix framing only.
+
+ACTA2:
+  thoracic_aortic_aneurysm:
+    icd_patterns:
+      - I711
+      - I712
+      - I71
+    self_report_codes:
+      - 20002#1492
+
+ACTC1:
+  HCM:
+    icd_patterns:
+      - I421
+      - I422
+      - I42
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1588
+      - 20002#1079
+
+ATM:
+  HBOC_breast:
+    icd_patterns:
+      - C50
+      - D05
+      - Z853
+      - Block C50-C50
+    self_report_codes:
+      - 20001#1002
+  pancreatic:
+    icd_patterns:
+      - C25
+    self_report_codes:
+      - 20001#1026
+
+BRCA1:
+  HBOC_breast:
+    icd_patterns:
+      - C50
+      - D05
+      - Z853
+      - Block C50-C50
+    self_report_codes:
+      - 20001#1002
+  HBOC_ovarian:
+    icd_patterns:
+      - C56
+      - C57
+      - Block C56-C56
+    self_report_codes:
+      - 20001#1039
+
+BRCA2:
+  HBOC_breast:
+    icd_patterns:
+      - C50
+      - D05
+      - Z853
+      - Block C50-C50
+    self_report_codes:
+      - 20001#1002
+  HBOC_ovarian:
+    icd_patterns:
+      - C56
+      - C57
+      - Block C56-C56
+    self_report_codes:
+      - 20001#1039
+  pancreatic:
+    icd_patterns:
+      - C25
+    self_report_codes:
+      - 20001#1026
+  prostate:
+    icd_patterns:
+      - C61
+      - D075
+    self_report_codes:
+      - 20001#1044
+
+CDH1:
+  gastric:
+    icd_patterns:
+      - C16
+      - D00
+    self_report_codes:
+      - 20001#1018
+  lobular_breast:
+    icd_patterns:
+      - C501
+      - C504
+    self_report_codes: []
+
+CHEK2:
+  HBOC_breast:
+    icd_patterns:
+      - C50
+      - D05
+      - Z853
+      - Block C50-C50
+    self_report_codes:
+      - 20001#1002
+  colorectal:
+    icd_patterns:
+      - C18
+      - C19
+      - C20
+    self_report_codes:
+      - 20001#1020
+      - 20001#1022
+  prostate:
+    icd_patterns:
+      - C61
+      - D075
+    self_report_codes:
+      - 20001#1044
+
+DSC2:
+  ACM_ARVC:
+    icd_patterns:
+      - I428
+      - I42
+      - I429
+      - I472
+      - I46
+      - I49
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1079
+
+DSG2:
+  ACM_ARVC:
+    icd_patterns:
+      - I428
+      - I42
+      - I429
+      - I472
+      - I46
+      - I49
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1079
+
+DSP:
+  ACM_ARVC:
+    icd_patterns:
+      - I428
+      - I42
+      - I429
+      - I472
+      - I46
+      - I49
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1079
+
+FBN1:
+  marfan:
+    icd_patterns:
+      - Q874
+    self_report_codes: []
+  thoracic_aortic_aneurysm:
+    icd_patterns:
+      - I711
+      - I712
+      - I71
+    self_report_codes:
+      - 20002#1492
+
+FLNC:
+  DCM:
+    icd_patterns:
+      - I420
+      - I429
+    self_report_codes: []
+  HCM:
+    icd_patterns:
+      - I421
+      - I422
+    self_report_codes:
+      - 20002#1588
+
+HNF1A:
+  MODY_T2DM:
+    icd_patterns:
+      - E11
+      - E13
+      - Block E10-E14
+    self_report_codes:
+      - 20002#1220
+      - 20002#1223
+      - 120007#120007
+      - 2443#2443
+
+LDLR:
+  coronary_artery_disease:
+    icd_patterns:
+      - I20
+      - I24
+      - I25
+    exclude_icd_patterns:
+      - I252
+    self_report_codes:
+      - 20002#1074
+      - 6150#2
+  hyperlipidaemia:
+    icd_patterns:
+      - E780
+      - E78
+    self_report_codes:
+      - 20002#1473
+  myocardial_infarction:
+    icd_patterns:
+      - I21
+      - I22
+      - I23
+      - I252
+    self_report_codes:
+      - 20002#1075
+      - 6150#1
+
+LMNA:
+  DCM:
+    icd_patterns:
+      - I420
+      - I42
+      - I429
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1079
+  conduction:
+    icd_patterns:
+      - I44
+      - I45
+      - I47
+    self_report_codes: []
+
+MYBPC3:
+  HCM:
+    icd_patterns:
+      - I421
+      - I422
+      - I42
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1588
+      - 20002#1079
+
+# MYH7: prior locked file used dyad name "cardiomyopathy"; panel32 renames to "HCM"
+# matching ClinGen Cardiomyopathy VCEP canonical mask. ICD patterns identical.
+MYH7:
+  HCM:
+    icd_patterns:
+      - I421
+      - I422
+      - I42
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1588
+      - 20002#1079
+
+MYL2:
+  HCM:
+    icd_patterns:
+      - I421
+      - I422
+      - I42
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1588
+      - 20002#1079
+
+MYL3:
+  HCM:
+    icd_patterns:
+      - I421
+      - I422
+      - I42
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1588
+      - 20002#1079
+
+PALB2:
+  HBOC_breast:
+    icd_patterns:
+      - C50
+      - D05
+      - Z853
+      - Block C50-C50
+    self_report_codes:
+      - 20001#1002
+  pancreatic:
+    icd_patterns:
+      - C25
+    self_report_codes:
+      - 20001#1026
+
+# PKP2: scope-leakage demonstrator (UKB ARVC ascertainment depletion).
+# Annotated in anchor_policy.yaml; appendix framing only — not headline.
+PKP2:
+  ACM_ARVC:
+    icd_patterns:
+      - I428
+      - I42
+      - I429
+      - I472
+      - I46
+      - I49
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1079
+
+PTEN:
+  breast:
+    icd_patterns:
+      - C50
+      - D05
+      - Z853
+      - Block C50-C50
+    self_report_codes:
+      - 20001#1002
+  endometrial:
+    icd_patterns:
+      - C54
+      - C55
+    self_report_codes:
+      - 20001#1040
+  thyroid:
+    icd_patterns:
+      - C73
+    self_report_codes:
+      - 20001#1065
+
+RBM20:
+  DCM:
+    icd_patterns:
+      - I420
+      - I42
+      - I429
+      - Block I30-I52
+    self_report_codes:
+      - 20002#1079
+
+# RET: activating-missense canonical pooled with non-hotspot raredmg in v1
+# (no hotspot annotation in AZ data). Manuscript carries explicit caveat row;
+# PS4 evidence diluted by non-hotspot missense.
+RET:
+  medullary_thyroid:
+    icd_patterns:
+      - C73
+    self_report_codes:
+      - 20001#1065
+  pheochromocytoma:
+    icd_patterns:
+      - D350
+      - D35
+      - C74
+      - E27
+    self_report_codes:
+      - 20002#1232
+      - 20002#1233
+
+SMAD3:
+  thoracic_aortic_aneurysm:
+    icd_patterns:
+      - I711
+      - I712
+      - I71
+    self_report_codes:
+      - 20002#1492
+
+STK11:
+  breast:
+    icd_patterns:
+      - C50
+      - D05
+      - Z853
+      - Block C50-C50
+    self_report_codes:
+      - 20001#1002
+  colon:
+    icd_patterns:
+      - C18
+      - C19
+      - C20
+    self_report_codes:
+      - 20001#1020
+      - 20001#1022
+  gastric:
+    icd_patterns:
+      - C16
+      - D00
+    self_report_codes:
+      - 20001#1018
+  ovarian:
+    icd_patterns:
+      - C56
+      - C57
+      - Block C56-C56
+    self_report_codes:
+      - 20001#1039
+  pancreatic:
+    icd_patterns:
+      - C25
+    self_report_codes:
+      - 20001#1026
+
+TGFBR1:
+  thoracic_aortic_aneurysm:
+    icd_patterns:
+      - I711
+      - I712
+      - I71
+    self_report_codes:
+      - 20002#1492
+
+TGFBR2:
+  thoracic_aortic_aneurysm:
+    icd_patterns:
+      - I711
+      - I712
+      - I71
+    self_report_codes:
+      - 20002#1492

@@ -1,0 +1,61 @@
+profile_run_id: ps4lr-profile-run-v1
+master_seed: 20260418
+replicates: 500
+truth_axis: true
+workers: 8
+low_occupancy_threshold: 0.05
+representative_values:
+  launch_status: requires_author_numeric_signoff
+  rule: representative_only_no_ambry_raw_counts
+profiles:
+  B:
+    N_grid: [1000, 3000, 10000, 30000, 100000, 300000, 500000, 700000, 1000000, 3000000, 5000000, 10000000]
+    multipliers: [1, 2, 4]
+  C1:
+    association_target_or: 5
+    nonassociation_boundary_or: [1, 2, 5]
+    ci_dampening: null
+  C2:
+    association_target_or: [2, bespoke, 4, 5]
+    nonassociation_boundary_or: 1
+    ci_dampening: [null, 70, 90, 95]
+  saturation:
+    N: 10000
+    n_over_N: [0.05, 0.10, 0.20, 0.40, 0.80]
+  S13:
+    N1: 50000
+    N2: 100000
+    af_min: 1.0e-5
+    af_max: 3.0e-4
+    af_count: 7
+    or_min: 0.4
+    or_max: 1.6
+    or_count: 10
+    anchor_af: geometric_median
+    anchor_or: 1.0
+    association_target_or: 4
+    nonassociation_boundary_or: 1
+    ci_dampening: 95
+acceptance_counts:
+  profile_A:
+    conditions: 16
+    output_rows: 16
+  profile_B:
+    conditions: 432
+    output_rows: 432
+  profile_C1:
+    conditions: 21
+    output_rows: 42
+  profile_C2:
+    conditions: 112
+    output_rows: 224
+  profile_saturation:
+    conditions: 30
+    output_rows: 60
+  profile_S13:
+    conditions: 71
+    output_rows: 142
+  total:
+    conditions: 682
+    output_rows: 916
+    simulated_datasets_with_truth_axis: 682000

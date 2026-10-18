@@ -1,0 +1,13 @@
+{
+  "chunk_count": 8,
+  "chunk_size": 25,
+  "estimated_support_total": 7800,
+  "large_run_confirmed": false,
+  "map_limits_note": "plan submissions must stay below Modal map pending/running limits; chunked inputs are used",
+  "modal_app": "ps4lr-stage6-failure-atlas-exact",
+  "out_csv": "runs/stage6-failure-atlas/exact/pilot_exact_modal_200.csv",
+  "plan_csv": "runs/stage6-failure-atlas/plan/pilot_cells.csv",
+  "plan_sha256": "bb4cd691d17a7eb7bab2e01e9a0fdeecae2982765df8e162ff271737db00e269",
+  "rows": 200,
+  "schema_id": "failure_atlas_modal_exact_v1"
+}

@@ -1,0 +1,109 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+PROFILE_CONFIG_PATH = Path("workpacks/ps4lr_profile_run/config.yaml")
+PROFILE_CONFIG = yaml.safe_load(PROFILE_CONFIG_PATH.read_text(encoding="utf-8"))["profile_run"]
+PROFILE_PREFLIGHT_DIR = Path("runs/tier1_preflight")
+PROFILE_TIER0_DIR = Path(PROFILE_CONFIG["output_roots"]["tier0"])
+PROFILE_TIER1_SMOKE_DIR = Path(PROFILE_CONFIG["output_roots"]["tier1_smoke"])
+PROFILE_TIER1_D_DIR = Path(PROFILE_CONFIG["output_roots"].get("tier1_profile_d", "runs/tier1_profile_d"))
+PROFILE_TIER1_F_DIR = Path(PROFILE_CONFIG["output_roots"].get("tier1_profile_f", "runs/tier1_profile_f"))
+
+
+rule ps4lr_profile_extract_xlsx:
+    input:
+        xlsx=PROFILE_CONFIG["source_inputs"]["supplementary_xlsx"],
+    output:
+        "artifacts/source/rowlands_2024/xlsx_table_s2.csv",
+        "artifacts/source/rowlands_2024/xlsx_table_s6.csv",
+        "artifacts/source/rowlands_2024/xlsx_table_s7.csv",
+        "artifacts/source/rowlands_2024/xlsx_table_s9.csv",
+        "artifacts/source/rowlands_2024/xlsx_table_s12.csv",
+        "artifacts/source/rowlands_2024/xlsx_table_s13.csv",
+    shell:
+        "uv run python -m scripts.acquisition.extract_xlsx --xlsx {input.xlsx} --out-dir artifacts/source/rowlands_2024"
+
+
+rule ps4lr_profile_plan:
+    input:
+        expand("artifacts/source/variants/{variant}.yaml", variant=[
+            "V1_CHEK2_F475I_like",
+            "V2_ATM_Y1961C_like",
+            "V3_BRCA2_FS_like",
+            "V4_CHEK2_R180H_like",
+            "V5_BRCA2_L3101R_like",
+            "V6_CHEK2_1100delC_like",
+            "V7_PTV_S13_like",
+        ]),
+    output:
+        PROFILE_PREFLIGHT_DIR / "profile_plan_summary.json",
+        PROFILE_PREFLIGHT_DIR / "condition_plan.csv",
+        PROFILE_PREFLIGHT_DIR / "output_row_plan.csv",
+    shell:
+        "uv run python -m scripts.heavy.plan_ps4lr_profile_run --variant-dir artifacts/source/variants --out-dir {PROFILE_PREFLIGHT_DIR}"
+
+
+rule ps4lr_profile_tier0:
+    input:
+        cells="artifacts/source/rowlands_2024/rowlands_published_cells.csv",
+        s13="artifacts/source/rowlands_2024/xlsx_table_s13.csv",
+    output:
+        PROFILE_TIER0_DIR / "tier0_signoff.json",
+    shell:
+        "uv run python -m scripts.heavy.run_tier0 --cells {input.cells} --out-dir {PROFILE_TIER0_DIR} && "
+        "uv run python -m scripts.heavy.validate_tier0 --run-dir {PROFILE_TIER0_DIR} --source-dir artifacts/source/rowlands_2024"
+
+
+rule ps4lr_profile_tier1_smoke:
+    input:
+        plan=PROFILE_PREFLIGHT_DIR / "output_row_plan.csv",
+        tier0=PROFILE_TIER0_DIR / "tier0_signoff.json",
+    output:
+        PROFILE_TIER1_SMOKE_DIR / "signoff.json",
+    shell:
+        "uv run python -m scripts.heavy.run_tier1 --plan {input.plan} --variant-dir artifacts/source/variants --out-dir {PROFILE_TIER1_SMOKE_DIR} --master-seed {PROFILE_CONFIG[master_seed]} --reps {PROFILE_CONFIG[default_reps]} --workers {PROFILE_CONFIG[workers]} && "
+        "uv run python -m scripts.heavy.escalate_tier1 --run-dir {PROFILE_TIER1_SMOKE_DIR} && "
+        "uv run python -m scripts.heavy.acceptance_gate --run-dir {PROFILE_TIER1_SMOKE_DIR} --variant-dir artifacts/source/variants --mode smoke"
+
+
+rule ps4lr_profile_plan_d:
+    input:
+        weakness="artifacts/source/profile_run/weakness_map.parquet",
+    output:
+        PROFILE_TIER1_D_DIR / "plan.csv",
+        PROFILE_TIER1_D_DIR / "condition_plan.csv",
+        PROFILE_TIER1_D_DIR / "output_row_plan.csv",
+    shell:
+        "uv run python -m scripts.heavy.plan_ps4lr_profile_run --profile profile_d --weakness-map {input.weakness} --variant-dir artifacts/source/variants --out-dir {PROFILE_TIER1_D_DIR}"
+
+
+rule ps4lr_profile_tier1_d:
+    input:
+        plan=PROFILE_TIER1_D_DIR / "plan.csv",
+    output:
+        PROFILE_TIER1_D_DIR / "signoff.json",
+    shell:
+        "uv run python -m scripts.heavy.run_tier1 --plan {input.plan} --variant-dir artifacts/source/variants --out-dir {PROFILE_TIER1_D_DIR} --master-seed {PROFILE_CONFIG[master_seed]} --reps {PROFILE_CONFIG[default_reps]} --workers {PROFILE_CONFIG[workers]} && "
+        "uv run python -m scripts.heavy.acceptance_gate --run-dir {PROFILE_TIER1_D_DIR} --variant-dir artifacts/source/variants --mode synthetic --plan {input.plan}"
+
+
+rule ps4lr_profile_plan_f:
+    output:
+        PROFILE_TIER1_F_DIR / "plan.csv",
+        PROFILE_TIER1_F_DIR / "condition_plan.csv",
+        PROFILE_TIER1_F_DIR / "output_row_plan.csv",
+    shell:
+        "uv run python -m scripts.heavy.plan_ps4lr_profile_run --profile profile_f --variant-dir artifacts/source/variants --out-dir {PROFILE_TIER1_F_DIR}"
+
+
+rule ps4lr_profile_tier1_f:
+    input:
+        plan=PROFILE_TIER1_F_DIR / "plan.csv",
+    output:
+        PROFILE_TIER1_F_DIR / "signoff.json",
+    shell:
+        "uv run python -m scripts.heavy.run_tier1 --plan {input.plan} --variant-dir artifacts/source/variants --out-dir {PROFILE_TIER1_F_DIR} --master-seed {PROFILE_CONFIG[master_seed]} --reps {PROFILE_CONFIG[default_reps]} --workers {PROFILE_CONFIG[workers]} && "
+        "uv run python -m scripts.heavy.acceptance_gate --run-dir {PROFILE_TIER1_F_DIR} --variant-dir artifacts/source/variants --mode synthetic --plan {input.plan}"

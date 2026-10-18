@@ -1,0 +1,46 @@
+{
+  "columns": [
+    "anchor_key",
+    "gene",
+    "mechanism_class",
+    "scored_variant_class",
+    "phenotype_family",
+    "x_g",
+    "x_g_CI_lo",
+    "x_g_CI_hi",
+    "provenance_source",
+    "provenance_study",
+    "admissibility_rationale",
+    "freeze_date",
+    "checksum"
+  ],
+  "notes": [
+    "Anchor rows must be frozen independently of the scored AZ row universe.",
+    "selection_config_sha256=1c0333e9fb96b844f2aea8397dce6bb725755d1cb778be9eb072e8450858a4ec"
+  ],
+  "parameters": {
+    "freeze_date": "2026-04-27",
+    "one_anchor_per_join_key": true,
+    "require_moi": "AD"
+  },
+  "rows": 15,
+  "schema_id": "anchor_table_frozen_v1",
+  "sources": [
+    {
+      "bytes": 6855,
+      "path": "artifacts/source/clinical_analysis_v1/selection_config.yaml",
+      "sha256": "1c0333e9fb96b844f2aea8397dce6bb725755d1cb778be9eb072e8450858a4ec"
+    },
+    {
+      "bytes": 60672,
+      "path": "artifacts/source/clinical_analysis_v1/clingen_vcep_anchor_panel.json",
+      "sha256": "5085f0dafb4f47761c2c21c4aa9e6433c617ddf580e0811026dc3a94046c15ff"
+    }
+  ],
+  "stage": "stage2_anchor_table",
+  "table": {
+    "bytes": 5374,
+    "path": "artifacts/source/clinical_analysis_v1/anchor_table_frozen.csv",
+    "sha256": "81bb479f107634333075f4e4fee2f9b55223e1029750fa00ec4e09827d906fa1"
+  }
+}

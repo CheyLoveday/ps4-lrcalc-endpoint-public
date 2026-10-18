@@ -1,0 +1,39 @@
+{
+  "cohort_refs": [],
+  "display_number": "S3",
+  "figure_class": "leak_residual_histogram",
+  "figure_id": "S3",
+  "heading": "AF09. Numerical validation of the leak identity across the full parameter grid",
+  "legend": {
+    "abbreviations": "mean_leak_sim, Monte Carlo mean of the endpoint shift; mean_leak_pred, analytical prediction from the leak identity.",
+    "description_template": "Histogram of residuals mean_leak_sim - mean_leak_pred across the full parameter grid, with Grid A and Grid B overlaid and a vertical reference line at zero.",
+    "stats_template": "Historical Monte Carlo parity layer: {reps.display} replicates per cell across {total_cells.display} cells and seed {seed.display}.",
+    "worked_example_template": "The maximum absolute residual across the full grid is {leak_residual_max_abs.display}, which is at floating-point precision scale."
+  },
+  "quantity_refs": [
+    "leak_residual_max_abs",
+    "total_cells",
+    "reps",
+    "seed"
+  ],
+  "render": {},
+  "required_legend_fields": [
+    "description",
+    "stats",
+    "worked_example",
+    "abbreviations"
+  ],
+  "result_ids": [
+    "leak_residual_validation"
+  ],
+  "review_id": "AF09",
+  "source_analysis_ids": [
+    "leak_residual"
+  ],
+  "stable_id": "leak_residual_histogram",
+  "stem": "figureS01_leak_residual_validation",
+  "theorem_refs": [
+    "plugin_boundary_diff_eq_score"
+  ],
+  "title_text": "Numerical validation of the leak identity across the full parameter grid"
+}

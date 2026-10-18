@@ -1,0 +1,154 @@
+{
+  "coverage": "all visible Matplotlib Text artists after draw",
+  "image_sha256": "c21b8fad10a819f8e9d5e1cc55329a7dd298bd73f28834f91de7c828b02eb03b",
+  "schema_id": "ps4lr_figure_text_v1",
+  "texts": [
+    {
+      "text": "A"
+    },
+    {
+      "text": "Four-way cutoff-effect decomposition"
+    },
+    {
+      "text": "observed-row MLE:\ncomparator dominated"
+    },
+    {
+      "text": "doubled-MLE / anchors:\ntarget dominated"
+    },
+    {
+      "text": "upper-bound:\nmixed"
+    },
+    {
+      "text": "filled = variant; open = class burden"
+    },
+    {
+      "text": "Lower-OR comparator contribution\n$\\Delta_{\\rm comp}=EP_{PP}-EP_{PF}$"
+    },
+    {
+      "text": "\u2212300"
+    },
+    {
+      "text": "\u2212200"
+    },
+    {
+      "text": "\u2212100"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "100"
+    },
+    {
+      "text": "200"
+    },
+    {
+      "text": "300"
+    },
+    {
+      "text": "Pathogenic-enrichment contribution\n$\\Delta_{\\rm target}=EP_{PF}-EP_{FF}$"
+    },
+    {
+      "text": "\u2212300"
+    },
+    {
+      "text": "\u2212200"
+    },
+    {
+      "text": "\u2212100"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "100"
+    },
+    {
+      "text": "200"
+    },
+    {
+      "text": "300"
+    },
+    {
+      "text": "B"
+    },
+    {
+      "text": "Component balance by target gap"
+    },
+    {
+      "text": "lower-OR comparator heavy"
+    },
+    {
+      "text": "pathogenic enrichment heavy"
+    },
+    {
+      "text": "Target gap: target OR relative to observed OR\n$D_{\\rm obs}=\\log_2(x/\\widehat{OR}_{\\rm row})$"
+    },
+    {
+      "text": "\u22126"
+    },
+    {
+      "text": "\u22124"
+    },
+    {
+      "text": "\u22122"
+    },
+    {
+      "text": "0"
+    },
+    {
+      "text": "2"
+    },
+    {
+      "text": "4"
+    },
+    {
+      "text": "6"
+    },
+    {
+      "text": "Pathogenic-enrichment share\n$|\\Delta_{\\rm target}|/(|\\Delta_{\\rm target}|+|\\Delta_{\\rm comp}|)$"
+    },
+    {
+      "text": "\u22120.2"
+    },
+    {
+      "text": "0.0"
+    },
+    {
+      "text": "0.2"
+    },
+    {
+      "text": "0.4"
+    },
+    {
+      "text": "0.6"
+    },
+    {
+      "text": "0.8"
+    },
+    {
+      "text": "1.0"
+    },
+    {
+      "text": "1.2"
+    },
+    {
+      "text": "observed MLE"
+    },
+    {
+      "text": "upper-bound observed"
+    },
+    {
+      "text": "lower-bound observed"
+    },
+    {
+      "text": "doubled MLE"
+    },
+    {
+      "text": "half MLE"
+    },
+    {
+      "text": "dataset-derived anchor"
+    }
+  ]
+}

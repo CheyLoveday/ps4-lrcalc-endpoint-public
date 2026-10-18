@@ -1,0 +1,75 @@
+{
+  "outputs": [
+    {
+      "canvas_width_inches": 7.0,
+      "claim": "Median implemented-to-fixed LR displacement varies across the declared exact-atlas geometry.",
+      "display_transform": "log10 ratio clipped to +/-2 for color mapping",
+      "figure": "Supplementary Figure S2",
+      "minimum_font_size_pt": 10.0,
+      "outputs": {
+        "pdf": {
+          "bytes": 36112,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s2_exact_lr_geometry.pdf",
+          "sha256": "12cf547f0ca5e83696b2caf2c2e7b66b71dd2aff14cb64b618e5f22237753372"
+        },
+        "png": {
+          "bytes": 481062,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s2_exact_lr_geometry.png",
+          "sha256": "0c877cccff3151a83d66388933f1a2decb64d59c6f08db796530e8bccf923b1e"
+        }
+      },
+      "plot_type": "heatmap",
+      "png_dpi": 600,
+      "source": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv"
+    },
+    {
+      "canvas_width_inches": 7.0,
+      "claim": "Exact binomial support shows which case-carrier allocations cross signed Tavtigian cutpoints.",
+      "display_transform": "central 99.99% probability support plus two allocations on each side",
+      "figure": "Supplementary Figure S3",
+      "minimum_font_size_pt": 10.0,
+      "outputs": {
+        "pdf": {
+          "bytes": 61222,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s3_exact_support_exemplars.pdf",
+          "sha256": "3a615909dcb366f6a5f65c5574b858b67010ab09f4070938b56eb35fc395148b"
+        },
+        "png": {
+          "bytes": 832668,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s3_exact_support_exemplars.png",
+          "sha256": "0fa5984b7faf35a71f4f715ad1df168b9e3c1d5f08394e1a9b396763f1cde94c"
+        }
+      },
+      "plot_type": "support_trajectory",
+      "png_dpi": 600,
+      "source": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv"
+    },
+    {
+      "canvas_width_inches": 7.0,
+      "claim": "Paired exact cells separate fixed-target-generated and neutral-generated tier-change probabilities.",
+      "display_transform": "color normalization at the 99th percentile of absolute contrast",
+      "figure": "Supplementary Figure S4",
+      "minimum_font_size_pt": 10.0,
+      "outputs": {
+        "pdf": {
+          "bytes": 26405,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s4_exact_truth_contrast.pdf",
+          "sha256": "cec78c9e18d856ab2d8b2d4168273fa9005f5d538aef02d51c4eec5e80778720"
+        },
+        "png": {
+          "bytes": 406956,
+          "path": "manuscript/figures/supplement_exact_v1/supplementary_figure_s4_exact_truth_contrast.png",
+          "sha256": "85e6e54c393ba2badea9cf2177ee4eab0f84cdce20de65945c0e736612b44a96"
+        }
+      },
+      "plot_type": "signed_probability_contrast",
+      "png_dpi": 600,
+      "source": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv"
+    }
+  ],
+  "schema_id": "supplementary_exact_figures_v1",
+  "source": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+  "source_sha256": "2c4fde9bbefc528b1de33cbb0106daeb6b4deec3b81856b7d51cfa42f196ec74",
+  "threshold_convention_id": "tavtigian_ep_base_2p08_exact_powers_v1",
+  "tier_contract_id": "signed_tavtigian_ep_base_2p08_v1"
+}

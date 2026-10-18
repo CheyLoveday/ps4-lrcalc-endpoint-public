@@ -1,0 +1,23 @@
+{
+  "exact_csv": {
+    "path": "runs/stage9-exact-threshold-atlas/exact/full_exact.csv",
+    "sha256": "2c4fde9bbefc528b1de33cbb0106daeb6b4deec3b81856b7d51cfa42f196ec74"
+  },
+  "exact_manifest": {
+    "path": "runs/stage9-exact-threshold-atlas/exact/full_exact_manifest.json",
+    "sha256": "b624ce6815c7a86159d16fd384debecaeb6736d4646867d0b1388d0e46dc0e1c"
+  },
+  "figure_manifests": [],
+  "hard_failures": [],
+  "manuscript_quantities": null,
+  "schema_id": "exact_atlas_provenance_v1",
+  "status": "PASS",
+  "summary_json": {
+    "path": "runs/stage9-exact-threshold-atlas/audit/summary.json",
+    "sha256": "5bff79bfa2f3c27a460396a0720b125b1fab0ffc78fd25f4eb23f93d6c52a388"
+  },
+  "validation_json": {
+    "path": "runs/stage9-exact-threshold-atlas/audit/validation.json",
+    "sha256": "5e4701a4ef29f3a6ff7f20af36569522304d8e5b5a9e7de16ab8b3e50a3c8092"
+  }
+}

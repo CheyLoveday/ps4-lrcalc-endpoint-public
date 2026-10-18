@@ -1,0 +1,40 @@
+{
+  "author_approval": false,
+  "counts": {
+    "baseline_theorems": 34,
+    "definitions": 20,
+    "f1_theorems": 2,
+    "f2_theorems": 15,
+    "theorems": 51
+  },
+  "gate_results": {
+    "A01": "PASS",
+    "A02": "PASS",
+    "A03": "PASS",
+    "A04": "PASS",
+    "A05": "PASS",
+    "A06": "PASS",
+    "A07": "PASS",
+    "A08": "PASS",
+    "A09": "PASS",
+    "A10": "PASS",
+    "A11": "PASS",
+    "A12": "NOT_RUN",
+    "A13": "PASS"
+  },
+  "independent_human_review": false,
+  "omitted": "Private operational logs, host paths and internal source/evidence inventories; originals remain private and immutable.",
+  "optional_lean4lean": "OPTIONAL_COMPATIBILITY_NOT_MET",
+  "optional_mathematical_discrepancy": false,
+  "original_private_path": "runs/formal-assurance-f6-20261018/small-retained-reports/formal-assurance-closeout.json",
+  "original_private_source_sha": "64ef51474451fd72dc166a978bee43c5c97dc2d0",
+  "profile": "release",
+  "profile_outcome": "MET",
+  "provenance": "HISTORICAL private F6/F5 evidence; public field projection, not a new execution",
+  "publication_stage": "P0_SOURCE_CANDIDATE_ONLY; P1-P4 outstanding",
+  "reviewer": "Main Codex repository agent; separate read-only activity, not independent of construction",
+  "schema_id": "ps4lr_public_evidence_projection_v1",
+  "scope": "Registered conditional mathematics only; not production binary64, calibration, coverage, empirical or whole-paper verification.",
+  "source_commit": "481c91369f498662da85080a7582b6070980ce3b",
+  "status": "FORMAL_ASSURANCE_COMPLETE"
+}

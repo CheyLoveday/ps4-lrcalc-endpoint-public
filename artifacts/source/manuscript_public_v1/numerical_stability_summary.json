@@ -1,0 +1,24 @@
+{
+  "schema_id": "public_numerical_stability_summary_v1",
+  "status": "PASS",
+  "hard_fail_count": 0,
+  "primary_outcome": "tavtigian_tier_change",
+  "threshold_convention_id": "tavtigian_ep_base_2p08_exact_powers_v1",
+  "source_audit": {
+    "private_path": "runs/stage8-panel32/audit/beta_tail_oracle.json",
+    "sha256": "cae420bfbdbfb1a564e1ff04fad6086e56663b2b361ab392141da0fcbff8b1b1",
+    "distribution": "summary_only",
+    "reason": "The row-level audit repeats restricted empirical identifiers and counts; only the manuscript-facing aggregate validation summary is redistributed."
+  },
+  "summary": {
+    "audited_records": 2954,
+    "censored_or_mismatched_fold_records": 786,
+    "censored_or_mismatched_stored_disagreement_records": 0,
+    "double_tail_underflow_records": 0,
+    "mask_clipped_disagree_mismatch_records": 0,
+    "scanned_policy_tables": 36,
+    "scanned_rows": 5447,
+    "single_tail_underflow_records": 786,
+    "tier_or_tier_change_mismatch_records": 0
+  }
+}

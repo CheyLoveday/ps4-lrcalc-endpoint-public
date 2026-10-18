@@ -1,0 +1,87 @@
+{
+  "schema_id": "ps4lr_f0_toolchain_lock_v1",
+  "baseline_commit": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+  "lean_toolchain": "leanprover/lean4:v4.29.0",
+  "environment_files": [
+    {
+      "path": "formal/lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"
+    },
+    {
+      "path": "formal/lean/lake-manifest.json",
+      "bytes": 3121,
+      "sha256": "59c4606b368f3d9bde269b6d49fed5c53957b204639315c8543a5f2904bee579"
+    },
+    {
+      "path": "formal/lean/lakefile.toml",
+      "bytes": 359,
+      "sha256": "b27efa415f2dbf1975854daac1c2592454b5b7d7b6521c9c3b8ef69ee11172ac"
+    }
+  ],
+  "dependency_revisions": [
+    {
+      "name": "mathlib",
+      "rev": "8a178386ffc0f5fef0b77738bb5449d50efeea95"
+    },
+    {
+      "name": "plausible",
+      "rev": "83e90935a17ca19ebe4b7893c7f7066e266f50d3"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+    },
+    {
+      "name": "importGraph",
+      "rev": "48d5698bc464786347c1b0d859b18f938420f060"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "3c52dee17f0cd89c1ec14de78920d1bdaa3d26b3"
+    },
+    {
+      "name": "aesop",
+      "rev": "7152850e7b216a0d409701617721b6e469d34bf6"
+    },
+    {
+      "name": "Qq",
+      "rev": "707efb56d0696634e9e965523a1bbe9ac6ce141d"
+    },
+    {
+      "name": "batteries",
+      "rev": "756e3321fd3b02a85ffda19fef789916223e578c"
+    },
+    {
+      "name": "Cli",
+      "rev": "7802da01beb530bf051ab657443f9cd9bc3e1a29"
+    }
+  ],
+  "external_checker_candidates": {
+    "status": "NOT_QUALIFIED",
+    "execution_platform": "macOS",
+    "tools": [
+      {
+        "name": "lean4export",
+        "revision": "5a53b634f6a3e21e55b4852337c4fcf0781ad1aa"
+      },
+      {
+        "name": "Comparator",
+        "revision": "2a00b30df5e9173e70c4e4ec669fdf03da3163b9"
+      },
+      {
+        "name": "lean4lean",
+        "revision": "9e068dc21e6bebb8642e00c91305d03794355c46"
+      },
+      {
+        "name": "Nanoda",
+        "revision": "f67473ba5f9397266f89c7852082c9c914b5d219"
+      },
+      {
+        "name": "landrun",
+        "revision": "62823c05e58ec22c1f91b4c8468318c1f97f2d32",
+        "role": "historical_linux_isolation_pin_not_required_on_macOS"
+      }
+    ]
+  }
+}

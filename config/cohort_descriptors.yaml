@@ -1,0 +1,77 @@
+BRIDGES:
+  name: "BRIDGES"
+  N_total: 89787
+  case_fraction_r: 0.515731676078
+  representative_variant_n:
+    value: 99
+    source: "Zanti et al. 2025 Nat Commun 16:4852, doi:10.1038/s41467-025-59979-6, reports final BRIDGES N=46306 cases and N=43481 controls; local Rowlands S2 count table block=bridges has BRCA1 c.5266dup / p.(Gln1756ProfsTer74) with a=93, b=6, n=99."
+  representative_variant_f:
+    value: 0.00110260950917
+    source: "99 carriers divided by Zanti 2025 BRIDGES final N_total=89787; local Rowlands S2 BRIDGES row gives n=99 over N=86097."
+  notes: "N_total and case_fraction_r use current Zanti 2025 public metadata; representative carrier count comes from the local count-bearing Rowlands S2 BRIDGES extract."
+  citation_key: Rowlands2024
+
+SHaRe:
+  name: "SHaRe"
+  N_total: 66885
+  case_fraction_r: 0.0923824474845
+  representative_variant_n:
+    value: 150
+    source: "manuscript/dyad_anchors.md gives MYH7/HCM N1=6179 and N2=60706; runs/variant_slotting/20260419T142500Z/per_variant_zones.csv includes MYH7_HCM_cohort_n150 as the high recurrent-variant carrier-count anchor."
+  representative_variant_f:
+    value: 0.00224265530388
+    source: "150 carriers divided by MYH7/HCM dyad-anchor total N=6179+60706=66885."
+  notes: "Cardiomyopathy cohort footprint using the local MYH7/HCM dyad anchor and the existing variant-slotting n=150 recurrent-count lane."
+  citation_key: Walsh2017
+
+"UKB cardiopathy subsample":
+  name: "UKB cardiopathy subsample"
+  N_total: 200584
+  case_fraction_r: 0.00245782315638
+  representative_variant_n:
+    value: 493
+    source: "de Marvao et al. 2021 JACC, doi:10.1016/j.jacc.2021.07.017, reports UK Biobank WES N=200584 and SARC-HCM-P/LP carriers n=493."
+  representative_variant_f:
+    value: 0.00245782315638
+    source: "493 SARC-HCM-P/LP carriers divided by UK Biobank WES N=200584 from de Marvao et al. 2021."
+  notes: "Aggregate carrier-vs-reference cardiopathy footprint, not a named single-variant count; used because the EXP_019 cohort scope asks for a UKB cardiopathy subsample."
+  citation_key: DeMarvao2021
+
+"gnomAD v4 controls":
+  name: "gnomAD v4 controls"
+  N_total: 807162
+  case_fraction_r: 0.0
+  representative_variant_n:
+    value: 8
+    source: "gnomAD v4.0 release page reports 807162 total individuals, including 730947 exomes and 76215 genomes; n=8 is the nearest integer carrier-count representative for a 1e-5 clinical-frequency band at this release scale."
+  representative_variant_f:
+    value: 0.00000991126936105
+    source: "8 carriers divided by gnomAD v4 total N=807162, approximating the lower clinical-frequency band used by the weakness-map grid."
+  notes: "Control-only reference footprint; r=0 projects to the nearest valid weakness-map r band."
+  citation_key: GnomADV4Release2023
+
+"Ambry breast-cancer hereditary panel":
+  name: "Ambry breast-cancer hereditary panel"
+  N_total: 362646
+  case_fraction_r: 0.517424706187
+  representative_variant_n:
+    value: 482
+    source: "Local Rowlands S2 count table block=ambry has BRCA1 c.5266dup / p.(Gln1756ProfsTer74) with a=440, b=42, N1=187642, N2=175004, n=482."
+  representative_variant_f:
+    value: 0.00132911985793
+    source: "482 carriers divided by the same local Ambry Rowlands S2 row total N=187642+175004=362646."
+  notes: "Count-bearing Ambry enriched hereditary-testing panel context from the local Rowlands S2 extract."
+  citation_key: Rowlands2024
+
+"Rowlands S2 context":
+  name: "Rowlands S2 context"
+  N_total: 513534
+  case_fraction_r: 0.510094755167
+  representative_variant_n:
+    value: 603
+    source: "Local Rowlands S2 count table summed across ambry, bridges, and carriers blocks for BRCA1 c.5266dup / p.(Gln1756ProfsTer74): a=551, b=52, n=603, N1=261951, N2=251583."
+  representative_variant_f:
+    value: 0.00117421631284
+    source: "603 carriers divided by summed local Rowlands S2 context total N=261951+251583=513534 for BRCA1 c.5266dup / p.(Gln1756ProfsTer74)."
+  notes: "Aggregated local S2 footprint for the recurrent pathogenic BRCA1 c.5266dup row across Ambry, BRIDGES, and CARRIERS blocks."
+  citation_key: Rowlands2024

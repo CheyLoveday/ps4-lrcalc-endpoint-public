@@ -1,0 +1,89 @@
+{
+  "construction": "Pandoc 3.9.0.2 reference package with retained historical styles, settings, fonts, theme and numbering; empty body and untouched default input section (no page metrics). Original postprocessor supplies final historical section geometry.",
+  "copied_parts": {
+    "word/fontTable.xml": "855d35ae8c32c3d324061d647f19946c5bb587086f20534898db100b63e7c20f",
+    "word/numbering.xml": "4bed7a3a5ff0d9b6d251b6c0ce4de864f5261f5c40cf32e3a8e4d4e682284e39",
+    "word/settings.xml": "7c3e582b8c0c8d60d097edd0338b0e609eb1d6cbba1ef30ac592054c85757991",
+    "word/styles.xml": "819710d6c278b68ac018347609cb8cd7f40318b01227c63ca8025a39da7b9b29",
+    "word/theme/theme1.xml": "287e41f62eb4a943f333f886d04665d31fb7397ec8f48c589a055c9f1d0cecbf"
+  },
+  "historical_control": {
+    "path": "manuscript/versions/medrxiv/final/main_manuscript.docx",
+    "sha256": "fb3f5976425caeb09c3b435154955ba27d6eb9bf7ea2709c049ee2afba09fbbb"
+  },
+  "input_section_geometry": "Pandoc default: only footnotePr/numRestart eachSect; final page size and margins supplied by the original postprocessor.",
+  "pandoc_default_reference_sha256": "d50e8bf51ba9dc8f3ef9f0e0f879d0ac1ddd8890e6cc772ce7a48efc4cfa53dc",
+  "qualification": {
+    "documents": [
+      {
+        "all_page_pngs_exact": true,
+        "baseline_pdf_sha256": "1f292c707c5b187dca14645aed0ce3a9559ab10b5e6ee34be8fde1a55dbd5beb",
+        "label": "main_manuscript",
+        "page_count": 20,
+        "page_inventory_sha256": "8c9ab549a994b831e61d878aed0169f312c10faf5a005c4b1be235bef887c89c",
+        "qualified_pdf_sha256": "558e6bb5c3063a6a830de0a1f8056ab6a3b34802ad71de1ed143ff02635e62de"
+      },
+      {
+        "all_page_pngs_exact": true,
+        "baseline_pdf_sha256": "66c6a221fb3e39b6e165f452361f1573b88def358b66ef0cc151dac29923e728",
+        "label": "supplementary_material",
+        "page_count": 33,
+        "page_inventory_sha256": "9a560a16a20f732bc69ac8b19650eca7ab33bfd2e38e26aeb77997f31b7cd56c",
+        "qualified_pdf_sha256": "e34bfb664b277454fc90a668185f2bf4d8894a8230e6aead986b824ac6d58e55"
+      }
+    ],
+    "historical_source_hashes": {
+      "admin_1_submission_metadata": {
+        "bytes": 6934,
+        "path": "manuscript/versions/medrxiv/submission_metadata.md",
+        "sha256": "5c3e2032f27b698e253232af728dea4232c3ea0d1cfeded0841a8c9a3c5f8cc6"
+      },
+      "figure_captions": {
+        "bytes": 5132,
+        "path": "manuscript/figure_captions.md",
+        "sha256": "cce2dca81cedbfb914f564eb5ff335aa88304b9a347de39dfc1473080c43c5cb"
+      },
+      "main": {
+        "bytes": 32080,
+        "path": "manuscript/versions/medrxiv/main_manuscript.md",
+        "sha256": "1d0281e536dcac71183b3d16442c7cf80271d040374a2de727179a25b41baaf3"
+      },
+      "manifest": {
+        "bytes": 10957,
+        "path": "manuscript/manuscript_manifest.yaml",
+        "sha256": "0285301150fe7cf35049079259a2173e50e0ade9bc9773fb036a0e13b8b3da2c"
+      },
+      "references": {
+        "bytes": 4332,
+        "path": "manuscript/references.bib",
+        "sha256": "84d8a656da8dc62b865a9ebda55dc44dc4ec126504b18df13ef9290217104639"
+      },
+      "supplement": {
+        "bytes": 46594,
+        "path": "manuscript/supplementary/supplementary_material.md",
+        "sha256": "d192e484281fc556078f13aad83adb7b744b21b7bd551604b59616de3d5539c2"
+      }
+    },
+    "pdf_pixel_equivalence": "PASS",
+    "pixel_report_sha256": "0f6d805dd15d3df93724046b79a88db47059c69ba216322886d8462232f306f0",
+    "renderer": {
+      "dpi": 110,
+      "name": "Poppler",
+      "version": "25.06.0"
+    },
+    "reviewed_page_count": 53,
+    "semantic_document_and_style_equivalence": "PASS",
+    "semantic_report_sha256": "1eeace400607472261ef954ac2f7ed311b56633a5704bf911db4b777fe09c62d"
+  },
+  "qualification_status": "PASS",
+  "reference_docx": {
+    "bytes": 10442,
+    "path": "assets/pandoc/historical-reference.docx",
+    "sha256": "262d8f14ea72f79d152a2be3ff73ca608c7101b27a92e8a3418ea6af31415c1f"
+  },
+  "rejected_qualification_reference": {
+    "reason": "Copying final postprocessed section geometry into the Pandoc input enlarged figures from historical 5.833in to 6.5in; rejected before promotion.",
+    "sha256": "5a3b49e49dde81ee46df25dcfbf0aa1b3fc360c6c994e8ee2ffbee3a9b57e43a"
+  },
+  "schema_id": "historical_pandoc_reference_v1"
+}
