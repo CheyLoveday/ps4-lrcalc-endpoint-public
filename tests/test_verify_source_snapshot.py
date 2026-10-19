@@ -50,3 +50,9 @@ def test_duplicate_inventory_rejected(tmp_path):
     manifest.write_text(json.dumps({'files': [record(), record()]}))
     with pytest.raises(ValueError):
         load_records(manifest)
+
+
+def test_directory_junction_rejected(tmp_path, monkeypatch):
+    monkeypatch.setattr(type(tmp_path), 'is_junction', lambda p: p.name == 'source', raising=False)
+    with pytest.raises(ValueError, match='junction'):
+        verify(tmp_path, [record()])

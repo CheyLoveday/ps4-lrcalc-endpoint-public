@@ -283,8 +283,8 @@ def check_receipts(root, entries):
     require(required_documents <= {r['path'] for r in paper['protected_artifacts']}, 'reviewed documents omitted')
 
 
-REPRODUCIBILITY_SOURCE = '3777f13af8ad9d2558c7a28f75d272a257e805b7'
-REPRODUCIBILITY_FILES = {'REPRODUCIBILITY.md': 'd7d5133de5d5488940b10ca3d0e648391e17d79b0f9c5156c321b27be48de7df', 'docs/reproducibility/RESTORE.md': 'b040b8a5eb97395d382200ab7db80a0f7f48f5b34158d9bb028d0df687e8e673', 'release/reproducibility/regeneration-contract.json': '5719cae6c5ff6a31b457801906e5cd9e1cbf3eb15ea2513b83182d6d3fb1c8d5', 'release/reproducibility/display-audit.json': 'f2c2f429028bbf75e533d2cf6db703a63874ad7b32c53479654553a810cf9976', 'release/reproducibility/execution-environment.json': '0f86b105abbd8ba5ce2261fb709e568919b8e675b87d4c00fa84e03b4e36f9fe', 'scripts/release/verify_source_snapshot.py': '968e98dd8e35451e1493dd192860be1942b954517725f1a43252f820315db496', 'tests/test_verify_source_snapshot.py': 'b8ca0ed4ffcd64954c15fa28e425585dc4be0fbd1c0167f6a91435045c85e547'}
+REPRODUCIBILITY_SOURCE = '888799190b932e37dfb355c174572f93d41d1b81'
+REPRODUCIBILITY_FILES = {'REPRODUCIBILITY.md': 'd7d5133de5d5488940b10ca3d0e648391e17d79b0f9c5156c321b27be48de7df', 'docs/reproducibility/RESTORE.md': 'b040b8a5eb97395d382200ab7db80a0f7f48f5b34158d9bb028d0df687e8e673', 'release/reproducibility/regeneration-contract.json': '5719cae6c5ff6a31b457801906e5cd9e1cbf3eb15ea2513b83182d6d3fb1c8d5', 'release/reproducibility/display-audit.json': 'f2c2f429028bbf75e533d2cf6db703a63874ad7b32c53479654553a810cf9976', 'release/reproducibility/execution-environment.json': '0f86b105abbd8ba5ce2261fb709e568919b8e675b87d4c00fa84e03b4e36f9fe', 'scripts/release/verify_source_snapshot.py': '88a931254989238d61a2ee19c993437247077de7de44a7a790c76e699c6a90f1', 'tests/test_verify_source_snapshot.py': '967243b42fd4ab5e020d782d53b5d098738bfe6a2db1abcdd387cea43ec1cd6e'}
 
 
 def check_reproducibility(root):

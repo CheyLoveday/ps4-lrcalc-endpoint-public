@@ -2406,7 +2406,7 @@
     {
       "bytes": 24017,
       "path": "scripts/release/public_formal.py",
-      "sha256": "86a54af8a5f6e5aed55111e023fd2b95f0965a1f5543206a1726fcaf29e74658"
+      "sha256": "d9bffdd000a1253348c4e58a8ffe9f104f3ee838814476171b1714259c99fc3c"
     },
     {
       "bytes": 3700,
@@ -2419,9 +2419,9 @@
       "sha256": "3193caf2b217a963711359a0c76ea11ac2ef0f44dad1b31b9479dec94037670d"
     },
     {
-      "bytes": 4103,
+      "bytes": 4307,
       "path": "scripts/release/verify_source_snapshot.py",
-      "sha256": "968e98dd8e35451e1493dd192860be1942b954517725f1a43252f820315db496"
+      "sha256": "88a931254989238d61a2ee19c993437247077de7de44a7a790c76e699c6a90f1"
     },
     {
       "bytes": 143,
@@ -2929,9 +2929,9 @@
       "sha256": "8317e139e101368ce9fbfffc0c5b2f5da4bc4632d070e1ccb8e2b073e7c2fb27"
     },
     {
-      "bytes": 1672,
+      "bytes": 1926,
       "path": "tests/test_verify_source_snapshot.py",
-      "sha256": "b8ca0ed4ffcd64954c15fa28e425585dc4be0fbd1c0167f6a91435045c85e547"
+      "sha256": "967243b42fd4ab5e020d782d53b5d098738bfe6a2db1abcdd387cea43ec1cd6e"
     },
     {
       "bytes": 8388,
@@ -3048,15 +3048,15 @@
     {
       "bytes": 402972,
       "path": "PUBLIC_SOURCE_MAP.json",
-      "sha256": "f8426b1ba0c5092ac0a3a5c22f01f29612ec8ad9db8b58b92c3dd3e4f5c16deb"
+      "sha256": "f03c27326d88228c582b3c98534d6a6bef833a81d06d813350a7bb7551775548"
     }
   ],
   "repository_name": "ps4-lrcalc-endpoint-public",
   "schema_id": "ps4_lrcalc_public_export_manifest_v1",
   "selection_policy": "standalone-frozen-paper-F6-A3-publication-v1-with-exact-presentation-derivative",
-  "source_bytes": 72069163,
-  "source_commit": "870f1782587006d72bc78d9bca0df772bfaf9c58",
+  "source_bytes": 72069621,
+  "source_commit": "0dd41aa3bb10f9347dec02ed0a5ab4bb4a0efac0",
   "source_file_count": 606,
-  "source_tree_digest": "a66774cc9fc54546f9859d20d889a9f45ac3c41158d60b16206fa6271f7888e1",
+  "source_tree_digest": "7e0b8d710b3fc357256e95a3d0bd57e70e6d3155e4e269dbb46616c719b75e6d",
   "visibility_at_creation": "private"
 }

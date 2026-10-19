@@ -21,8 +21,10 @@ def safe_path(root, value):
     target = root
     for part in path.parts:
         target = target / part
-        if target.is_symlink():
-            raise ValueError('snapshot path contains a symlink')
+        if target.is_symlink() or getattr(target, 'is_junction', lambda: False)():
+            raise ValueError('snapshot path contains a symlink or junction')
+        if not target.resolve().is_relative_to(root.resolve()):
+            raise ValueError('snapshot path resolves outside its data root')
     return target
 
 
