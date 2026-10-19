@@ -1,0 +1,71 @@
+{
+  "author_approval": false,
+  "baseline_candidate": "8a3cc6c5ae8e097e4eec8cd5b20f54b1d621627c",
+  "claim": "No scientific result, equation, figure, table, citation, formal theorem or analysis changed.",
+  "documents": {
+    "manuscript/versions/medrxiv/final/supplementary_material.docx": {
+      "bytes": 1523781,
+      "sha256": "043d78e147d7269c9453c4cbd3a07f11d0888f7634f5bf11ecec0eb7dc851515"
+    },
+    "manuscript/versions/medrxiv/final/supplementary_material.html": {
+      "bytes": 2640729,
+      "sha256": "6130e71bf8dcbfa28217feabe7b49feb1048461c4606b3680d6261a948c324f6"
+    },
+    "manuscript/versions/medrxiv/final/supplementary_material.pdf": {
+      "bytes": 2205328,
+      "pages": 36,
+      "sha256": "498cd26138e33246d5f30cdb7695b6325ca390b3b7423a02b1f2106247043b56"
+    }
+  },
+  "evidence": [
+    {
+      "bytes": 2662,
+      "path": "runs/presentation-polish-w4-20261019/audit/export.json",
+      "sha256": "f1615bdc4372f32dadc633e55f45d9af081bdd80b20189d4b2d673fef640c25c"
+    },
+    {
+      "bytes": 16514,
+      "path": "runs/presentation-polish-w4-20261019/audit/page-review.json",
+      "sha256": "a7a84bd32c142fb1c77d2ed60c519454124aee3834168776c08ba523f43d3b9f"
+    },
+    {
+      "bytes": 43691,
+      "path": "runs/presentation-polish-w4-20261019/audit/preservation.json",
+      "sha256": "09d5d48e1735cd8ccbf2c800de0fb834e35ef110fe2b7173706bf939858743bf"
+    },
+    {
+      "bytes": 1943,
+      "path": "runs/presentation-polish-w4-20261019/audit/reference_audit.json",
+      "sha256": "22db947accfcc6548360084cef42cdb4befa2209542fcd3b90f032c6a4183f55"
+    },
+    {
+      "bytes": 46640,
+      "path": "runs/presentation-polish-w4-20261019/audit/scope.json",
+      "sha256": "4d094392b822d2cc1a589aac25130466573bed5939190ea66a6b27ff187d5d1b"
+    },
+    {
+      "bytes": 9876,
+      "path": "runs/presentation-polish-w4-20261019/audit/structure.json",
+      "sha256": "71f5da5099c5fdb66ed14bbbdb85b8153c78399075c142ebb42b2d7601575880"
+    }
+  ],
+  "existing_source_bytes_preserved": true,
+  "independent_agent_editorial_review": "PASS",
+  "independent_human_mathematical_review": "NOT_RUN",
+  "presentation_sections": [
+    "S2",
+    "S3",
+    "S6",
+    "S8"
+  ],
+  "prior_pages": 34,
+  "publication_approval": false,
+  "reference_audit": "PASS",
+  "reviewed_pages": 36,
+  "schema_id": "ps4lr_presentation_document_qualification_v1",
+  "source_commit": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
+  "status": "PRESENTATION_ONLY_DOCUMENTS_PASS",
+  "unchanged_embedded_figures": 5,
+  "unchanged_math_expressions": 154,
+  "unchanged_table_cells": 1656
+}
