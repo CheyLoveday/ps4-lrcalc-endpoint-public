@@ -1,0 +1,78 @@
+{
+  "audit_interpreter": {
+    "compiler": "Clang 18.1.8 ",
+    "implementation": "CPython",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "version": "3.13.1"
+  },
+  "bindings": [
+    {
+      "bytes": 611709,
+      "path": "uv.lock",
+      "sha256": "1ca41ba7469eff068955b0ed7fecdb47c711517c8e26628b41f5aec41cc5ab3e"
+    },
+    {
+      "bytes": 705,
+      "path": "pyproject.toml",
+      "sha256": "3edd1c9d3aa6f3d041831fd43b2c804a969829294c0b06a0d43f47cd890fe6fe"
+    },
+    {
+      "bytes": 25,
+      "path": "formal/lean/lean-toolchain",
+      "sha256": "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2"
+    },
+    {
+      "bytes": 3121,
+      "path": "formal/lean/lake-manifest.json",
+      "sha256": "59c4606b368f3d9bde269b6d49fed5c53957b204639315c8543a5f2904bee579"
+    }
+  ],
+  "compatibility_requires_python": ">=3.11",
+  "historical_document_qualification_evidence": {
+    "bytes": 139,
+    "path": "runs/formal-assurance-p2-20261018/audit/dependency-environment.log",
+    "sha256": "6daa70b299416951214dae19fef7bb7e8984a555fab706b65a266e02fef6030f"
+  },
+  "historical_document_qualification_python": "3.13.1",
+  "packages": {
+    "matplotlib": {
+      "locked_versions": [
+        "3.10.8"
+      ],
+      "observed_in_audit_interpreter": "3.10.8"
+    },
+    "numpy": {
+      "locked_versions": [
+        "2.4.4"
+      ],
+      "observed_in_audit_interpreter": "2.4.4"
+    },
+    "pandas": {
+      "locked_versions": [
+        "3.0.2"
+      ],
+      "observed_in_audit_interpreter": "3.0.2"
+    },
+    "pytest": {
+      "locked_versions": [
+        "9.0.3"
+      ],
+      "observed_in_audit_interpreter": "9.0.3"
+    },
+    "scipy": {
+      "locked_versions": [
+        "1.17.1"
+      ],
+      "observed_in_audit_interpreter": "1.17.1"
+    },
+    "snakemake": {
+      "locked_versions": [
+        "9.19.0"
+      ],
+      "observed_in_audit_interpreter": "9.19.0"
+    }
+  },
+  "schema_id": "ps4lr_publication_execution_environment_v1",
+  "scope": "Observed static-audit environment plus historical document qualification. Does not reconstruct the original empirical acquisition/analysis environment or claim cross-platform numerical equivalence."
+}

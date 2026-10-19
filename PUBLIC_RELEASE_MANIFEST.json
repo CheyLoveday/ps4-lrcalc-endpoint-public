@@ -79,6 +79,11 @@
       "sha256": "81c360fd1ffe4c955f22cc8a5d10de8c426fa8a8f2e7475c7518b155bfba1abf"
     },
     {
+      "bytes": 3999,
+      "path": "REPRODUCIBILITY.md",
+      "sha256": "d7d5133de5d5488940b10ca3d0e648391e17d79b0f9c5156c321b27be48de7df"
+    },
+    {
       "bytes": 7253,
       "path": "RESULTS.md",
       "sha256": "f1b9c1e8e3155c9cb81a10c6cbda0d66129372af776819b2d45019b038a30dc8"
@@ -387,6 +392,11 @@
       "bytes": 12723,
       "path": "config/stage8/x_g_sources.yaml",
       "sha256": "5aa2d96820a1eb34448c8ab3e8f7ea58c19e86407e97d3fb253c2fb3f596db62"
+    },
+    {
+      "bytes": 6864,
+      "path": "docs/reproducibility/RESTORE.md",
+      "sha256": "b040b8a5eb97395d382200ab7db80a0f7f48f5b34158d9bb028d0df687e8e673"
     },
     {
       "bytes": 2474,
@@ -1494,6 +1504,21 @@
       "sha256": "37f47d61225c7ce724766ae7bd36f29af815f3319f1454a26f2e862e4009efc8"
     },
     {
+      "bytes": 10892,
+      "path": "release/reproducibility/display-audit.json",
+      "sha256": "f2c2f429028bbf75e533d2cf6db703a63874ad7b32c53479654553a810cf9976"
+    },
+    {
+      "bytes": 2211,
+      "path": "release/reproducibility/execution-environment.json",
+      "sha256": "0f86b105abbd8ba5ce2261fb709e568919b8e675b87d4c00fa84e03b4e36f9fe"
+    },
+    {
+      "bytes": 85425,
+      "path": "release/reproducibility/regeneration-contract.json",
+      "sha256": "5719cae6c5ff6a31b457801906e5cd9e1cbf3eb15ea2513b83182d6d3fb1c8d5"
+    },
+    {
       "bytes": 2131,
       "path": "runs/contract-check/reporter/manifests/figure01_clare_check.json",
       "sha256": "437791a58e62f8d675a8408b70c87bfa4a01f035d9d7573747c63fdc07933726"
@@ -2379,9 +2404,9 @@
       "sha256": "cc63cbecd2c199e06b95217970a45ae764ceed02efa00aa68e58c5db1e091651"
     },
     {
-      "bytes": 22047,
+      "bytes": 24017,
       "path": "scripts/release/public_formal.py",
-      "sha256": "0385da9cbdbe6c99c0659e7f1a6f8f95effb7aac3cb0c5ad0c37d4cb6fd04798"
+      "sha256": "86a54af8a5f6e5aed55111e023fd2b95f0965a1f5543206a1726fcaf29e74658"
     },
     {
       "bytes": 3700,
@@ -2392,6 +2417,11 @@
       "bytes": 7703,
       "path": "scripts/release/publication_contract.py",
       "sha256": "3193caf2b217a963711359a0c76ea11ac2ef0f44dad1b31b9479dec94037670d"
+    },
+    {
+      "bytes": 4103,
+      "path": "scripts/release/verify_source_snapshot.py",
+      "sha256": "968e98dd8e35451e1493dd192860be1942b954517725f1a43252f820315db496"
     },
     {
       "bytes": 143,
@@ -2774,6 +2804,11 @@
       "sha256": "ad682d7685dbd0ae46ab05d2d0a18792e21e1478ce1171eef5e435768efbff98"
     },
     {
+      "bytes": 892,
+      "path": "tests/test_reproducibility_public.py",
+      "sha256": "edab91e9194a5747caf89710af531ab9b69e474b757bdb0404ccaf3447232057"
+    },
+    {
       "bytes": 13423,
       "path": "tests/test_result_logic_baseline.py",
       "sha256": "3b9aee74a08b2a5c4287387460d027ab4e710a48558b10cf81c2ccfe516f9561"
@@ -2894,6 +2929,11 @@
       "sha256": "8317e139e101368ce9fbfffc0c5b2f5da4bc4632d070e1ccb8e2b073e7c2fb27"
     },
     {
+      "bytes": 1672,
+      "path": "tests/test_verify_source_snapshot.py",
+      "sha256": "b8ca0ed4ffcd64954c15fa28e425585dc4be0fbd1c0167f6a91435045c85e547"
+    },
+    {
       "bytes": 8388,
       "path": "tests/test_visual_abstract_quantities.py",
       "sha256": "9de44d4cec00875aa2fb0b8dcbb8dd538b8d5f38d25d947925611bc15cd372b8"
@@ -3006,17 +3046,17 @@
       "sha256": "4126ecea46f1a3ded37dc7cda602d78cfcc87893db6dcd008136ed400eb59d5a"
     },
     {
-      "bytes": 397643,
+      "bytes": 402972,
       "path": "PUBLIC_SOURCE_MAP.json",
-      "sha256": "3c29ea434adaae41ad7c6bca777d6ed7490de1f91eee854ab145a73f3df51e38"
+      "sha256": "f8426b1ba0c5092ac0a3a5c22f01f29612ec8ad9db8b58b92c3dd3e4f5c16deb"
     }
   ],
   "repository_name": "ps4-lrcalc-endpoint-public",
   "schema_id": "ps4_lrcalc_public_export_manifest_v1",
   "selection_policy": "standalone-frozen-paper-F6-A3-publication-v1-with-exact-presentation-derivative",
-  "source_bytes": 71951135,
-  "source_commit": "f46535674f961a08f8422acbc1456b53d830dd91",
-  "source_file_count": 598,
-  "source_tree_digest": "a120ed8602097fbebae3a6a2824297b236838c63dcb14acabfa4e49f2d343c0b",
+  "source_bytes": 72069163,
+  "source_commit": "870f1782587006d72bc78d9bca0df772bfaf9c58",
+  "source_file_count": 606,
+  "source_tree_digest": "a66774cc9fc54546f9859d20d889a9f45ac3c41158d60b16206fa6271f7888e1",
   "visibility_at_creation": "private"
 }

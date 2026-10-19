@@ -1,0 +1,1618 @@
+{
+  "access": "Corresponding author; no anonymous source-data archive is currently deposited",
+  "baseline_private_commit": "5a26378fbf9674d1e93baf74cbc5edf7dfab3010",
+  "code_and_config": [
+    {
+      "bytes": 17978,
+      "path": "scripts/acquisition/download_azphewas_genes.py",
+      "sha256": "f60340b5e928225ef75174cf88f808e947e07af706e33442960364b0ad43c71d"
+    },
+    {
+      "bytes": 8524,
+      "path": "scripts/acquisition/fetch_azphewas_collapsing_csv_v2.py",
+      "sha256": "6b09b72d1b7840dbfd59ce4c58731dbe09eb731024b1d494f7a3aa34dc88c6c8"
+    },
+    {
+      "bytes": 22400,
+      "path": "scripts/heavy/stage8/panel32_pipeline.py",
+      "sha256": "19979764c80a240b422ed402c642ec61b20e63b7f82300db4952695b2ef5e6ac"
+    },
+    {
+      "bytes": 12087,
+      "path": "scripts/clinical_analysis/normalize_row_universe.py",
+      "sha256": "6263f6487c28dcd1d07a9d85a6293ae3a7f6bfcab21264dbb0cfe78207c04033"
+    },
+    {
+      "bytes": 25024,
+      "path": "scripts/heavy/stage8/run_stage8_pipeline.py",
+      "sha256": "64f45384960a8616672ea2e8e2b1698251a78d0581a5309c6fa300f26b614f00"
+    },
+    {
+      "bytes": 33440,
+      "path": "scripts/heavy/stage8/score_stage8.py",
+      "sha256": "a3ea348d85596ec0ccce5d5917bc3fe25347ecdb69f915985ecde4fd00120949"
+    },
+    {
+      "bytes": 8180,
+      "path": "scripts/heavy/stage8/build_full_panel_summary.py",
+      "sha256": "266e49e6bec4bd9d636d7185dba16e82ea3229bf51111902c97cc4f481a72544"
+    },
+    {
+      "bytes": 1881,
+      "path": "config/stage8/panel32_analysis.yaml",
+      "sha256": "8667490d6e3e5627cd789cf51403a04826db2fd9344f98f6f3b8172265484794"
+    },
+    {
+      "bytes": 29911,
+      "path": "config/stage8/phenotype_lock.yaml",
+      "sha256": "0a08697e49081d9b17f81650a6ae4de869524036b4e5ba609a2d36eafa54d29a"
+    },
+    {
+      "bytes": 1249,
+      "path": "config/stage8/scoring_policies.yaml",
+      "sha256": "64fce00fbf9d6bbb9503aaa4d3717b2ab5c77acabc2369fe9a68c7e8b631c998"
+    },
+    {
+      "bytes": 6855,
+      "path": "artifacts/source/clinical_analysis_v1/selection_config.yaml",
+      "sha256": "1c0333e9fb96b844f2aea8397dce6bb725755d1cb778be9eb072e8450858a4ec"
+    },
+    {
+      "bytes": 5761,
+      "path": "runs/stage8-panel32/generated_configs/full_panel_stage8/dyads.yaml",
+      "sha256": "717d3ae95dae85b37aae3cb0aa873e2a75aa507b725d0a75efc120ecab1725b3"
+    },
+    {
+      "bytes": 3022,
+      "path": "runs/stage8-panel32/generated_configs/full_panel_stage8/anchor_policy.yaml",
+      "sha256": "ded62a52b8c4998e45f41bfaf1c19943e537eb5e2b6098f2292157a04633d163"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 1580166,
+      "path": "artifacts/source/azphewas_panel32/by_gene/ACTA2/gene_level.csv",
+      "sha256": "a9d004912b0b2a531eeed12287d66a77d9dd4f60e190bd6d59c3979663507f6b"
+    },
+    {
+      "bytes": 221357,
+      "path": "artifacts/source/azphewas_panel32/by_gene/ACTA2/variant_level.csv",
+      "sha256": "68c92189e3c3d47b6eed2b1b80e00a798243492f0607f69b84cc2db26a0d9c11"
+    },
+    {
+      "bytes": 1489540,
+      "path": "artifacts/source/azphewas_panel32/by_gene/ACTC1/gene_level.csv",
+      "sha256": "fc98ca5ab12adced6f87b2939d98a9d41b3a6de7387d94ffd68b126d3daf161b"
+    },
+    {
+      "bytes": 367326,
+      "path": "artifacts/source/azphewas_panel32/by_gene/ACTC1/variant_level.csv",
+      "sha256": "a28b4930dcbb6b09e61b13f4d6fef9351c6316a685d0769dc55277167446a869"
+    },
+    {
+      "bytes": 4167532,
+      "path": "artifacts/source/azphewas_panel32/by_gene/ATM/gene_level.csv",
+      "sha256": "4c5b8dec7fb5d0e4bfa65c71e9d4bb5ace4cda9395f1762ab2aa890320cf88c7"
+    },
+    {
+      "bytes": 9466972,
+      "path": "artifacts/source/azphewas_panel32/by_gene/ATM/variant_level.csv",
+      "sha256": "4c23d9d32006c1a871b95569b6083c7c3c5baffb23b313512f843766366d5361"
+    },
+    {
+      "bytes": 3472083,
+      "path": "artifacts/source/azphewas_panel32/by_gene/BRCA1/gene_level.csv",
+      "sha256": "d81c4e6a8d5d3f39594ea4786d885c229c0ed516116cd12f2ffa4f610d4440e3"
+    },
+    {
+      "bytes": 7515342,
+      "path": "artifacts/source/azphewas_panel32/by_gene/BRCA1/variant_level.csv",
+      "sha256": "5e4661a38387a87fda3d8e97c878cb40adc9d8ce9acb0f64f43dca8fcb467e72"
+    },
+    {
+      "bytes": 3809175,
+      "path": "artifacts/source/azphewas_panel32/by_gene/BRCA2/gene_level.csv",
+      "sha256": "db2178ccf907513c6a646b43468ae8903dee44088d2cbc17c5de7b74ea224263"
+    },
+    {
+      "bytes": 11424329,
+      "path": "artifacts/source/azphewas_panel32/by_gene/BRCA2/variant_level.csv",
+      "sha256": "56b9afc9b6196debc14d5cf9c820ab2d74071c5cf4ea194ec06e5e57a7957b6c"
+    },
+    {
+      "bytes": 2185215,
+      "path": "artifacts/source/azphewas_panel32/by_gene/CDH1/gene_level.csv",
+      "sha256": "fdc01ede4b930dc44b2e581c3598c191dfda3df50fd2ebad3201ebfaaa3211de"
+    },
+    {
+      "bytes": 2530203,
+      "path": "artifacts/source/azphewas_panel32/by_gene/CDH1/variant_level.csv",
+      "sha256": "c454324798b26e20309f30f8bf07b951bcf1a5e3f4341190f695989f7e526086"
+    },
+    {
+      "bytes": 3598618,
+      "path": "artifacts/source/azphewas_panel32/by_gene/CHEK2/gene_level.csv",
+      "sha256": "662ad25985fdc83548cfdfdaa006ca0ce6a9eb0eb2dc940e3442acab0c4ab9c2"
+    },
+    {
+      "bytes": 3085202,
+      "path": "artifacts/source/azphewas_panel32/by_gene/CHEK2/variant_level.csv",
+      "sha256": "b063f670c94794f31a99af7def0647134bfe3e0420ec3ac548c9b3df09c8d956"
+    },
+    {
+      "bytes": 2533301,
+      "path": "artifacts/source/azphewas_panel32/by_gene/DSC2/gene_level.csv",
+      "sha256": "ba02117262706ed868967dfed50a1188cacd841ea1ce2340746bd90d453ca98e"
+    },
+    {
+      "bytes": 2212784,
+      "path": "artifacts/source/azphewas_panel32/by_gene/DSC2/variant_level.csv",
+      "sha256": "f707ee4e4d0639fdba2bec247207194d830b1964209a5413ec20d2e53970e3c4"
+    },
+    {
+      "bytes": 2110347,
+      "path": "artifacts/source/azphewas_panel32/by_gene/DSG2/gene_level.csv",
+      "sha256": "0dc93bfde096e51b2d6160f355909dcb60e8c20cee069027ab59644cec01e1a1"
+    },
+    {
+      "bytes": 2832717,
+      "path": "artifacts/source/azphewas_panel32/by_gene/DSG2/variant_level.csv",
+      "sha256": "8284f393604c220aa0c87a92e9963363fa4879b6301cc1611456e8db32fbd5d8"
+    },
+    {
+      "bytes": 2877054,
+      "path": "artifacts/source/azphewas_panel32/by_gene/DSP/gene_level.csv",
+      "sha256": "777fb4a2632a4ee06ec3834e476d968fc19befff5f42082ac8a69de24934e084"
+    },
+    {
+      "bytes": 8018544,
+      "path": "artifacts/source/azphewas_panel32/by_gene/DSP/variant_level.csv",
+      "sha256": "9e97b0aadf417c10e10bbc965c61396eafb82f2fc46aebb510649114bbe7cdfb"
+    },
+    {
+      "bytes": 3112322,
+      "path": "artifacts/source/azphewas_panel32/by_gene/FBN1/gene_level.csv",
+      "sha256": "c29502cffe06fe7efb8198cfc14f7700de7d4ed1777ae8ed580f62c8abf4ca3a"
+    },
+    {
+      "bytes": 5837044,
+      "path": "artifacts/source/azphewas_panel32/by_gene/FBN1/variant_level.csv",
+      "sha256": "439c9a374a918c57f1813c71f8aa12c1d3f8df636a4fa730e5fbef86d2b60346"
+    },
+    {
+      "bytes": 3211472,
+      "path": "artifacts/source/azphewas_panel32/by_gene/FLNC/gene_level.csv",
+      "sha256": "23f226c744029410cf0e0c3a154e88268df5e3dbadb34125cf697a506e8558a5"
+    },
+    {
+      "bytes": 10774423,
+      "path": "artifacts/source/azphewas_panel32/by_gene/FLNC/variant_level.csv",
+      "sha256": "909daf693e98fee85d0d6c23395cac6aafa7c4c2b819e8f37c9a79fb521966ad"
+    },
+    {
+      "bytes": 208302,
+      "path": "artifacts/source/azphewas_panel32/by_gene/GLA/gene_level.csv",
+      "sha256": "a0e1c799868db74d4fa6ae7b058f3c9be68c287af116763c5faf091f260d64d0"
+    },
+    {
+      "bytes": 583945,
+      "path": "artifacts/source/azphewas_panel32/by_gene/GLA/variant_level.csv",
+      "sha256": "74ac804b63a2cd10b9409dc7ec1f39a59f9ceccb7bb141fe7a2eae0acdcea684"
+    },
+    {
+      "bytes": 1946956,
+      "path": "artifacts/source/azphewas_panel32/by_gene/HNF1A/gene_level.csv",
+      "sha256": "78f6d01e13f8f76115119a47e3964a1daf9431c0e3c5d288af8d68788b82dbb7"
+    },
+    {
+      "bytes": 4346518,
+      "path": "artifacts/source/azphewas_panel32/by_gene/HNF1A/variant_level.csv",
+      "sha256": "0a810c727529813bf78ea30a1e93edc55b0aa2bbcf0d2da0b13b5720d3075ec8"
+    },
+    {
+      "bytes": 936128,
+      "path": "artifacts/source/azphewas_panel32/by_gene/JUP/gene_level.csv",
+      "sha256": "0e0ef451832b63ba77243f446e1f8074ba7404e2be4ed17a219c3ec0a8bc3008"
+    },
+    {
+      "bytes": 2477553,
+      "path": "artifacts/source/azphewas_panel32/by_gene/JUP/variant_level.csv",
+      "sha256": "fbcb32537c0319d437d39f75a3b08327bc1de505aa4e75cc584e3d73f6c34aea"
+    },
+    {
+      "bytes": 2992894,
+      "path": "artifacts/source/azphewas_panel32/by_gene/LDLR/gene_level.csv",
+      "sha256": "05d025f66c8317244ebd970908ce8ce87331fbebc2ccfcefebeb0ca501155380"
+    },
+    {
+      "bytes": 6867087,
+      "path": "artifacts/source/azphewas_panel32/by_gene/LDLR/variant_level.csv",
+      "sha256": "93312e62f658fb52d897de464ed2e3647622645277d873b4ee371978205e468b"
+    },
+    {
+      "bytes": 2422661,
+      "path": "artifacts/source/azphewas_panel32/by_gene/LMNA/gene_level.csv",
+      "sha256": "1b9968b461baa831600611f47fb67e47e42a3dba0232958b8943b88c6539801b"
+    },
+    {
+      "bytes": 2500167,
+      "path": "artifacts/source/azphewas_panel32/by_gene/LMNA/variant_level.csv",
+      "sha256": "ef6c360cd7751054477aaca7a8f7f36123585e7ec150f05e66d6552379d37f2b"
+    },
+    {
+      "bytes": 2827251,
+      "path": "artifacts/source/azphewas_panel32/by_gene/MYBPC3/gene_level.csv",
+      "sha256": "6f3a1021faf749bed3e57fad992aa939c55a0061191abf714629be91379f48af"
+    },
+    {
+      "bytes": 7316187,
+      "path": "artifacts/source/azphewas_panel32/by_gene/MYBPC3/variant_level.csv",
+      "sha256": "fa7cd5cc64cfe4a65552bdb1eaa4ee9af1d91a8a8d03d842a649ac6236ccf1f4"
+    },
+    {
+      "bytes": 2629775,
+      "path": "artifacts/source/azphewas_panel32/by_gene/MYH7/gene_level.csv",
+      "sha256": "846e25e050fa7e34f39ad8d43dd020dfbd2534190422f3bcc1f589d8ffe16a43"
+    },
+    {
+      "bytes": 7197792,
+      "path": "artifacts/source/azphewas_panel32/by_gene/MYH7/variant_level.csv",
+      "sha256": "f59a45c74047933113dacf7b86d56be03b600e60e1e3bf9af2bed4630c862315"
+    },
+    {
+      "bytes": 1871686,
+      "path": "artifacts/source/azphewas_panel32/by_gene/MYL2/gene_level.csv",
+      "sha256": "bfce6ec9f9a3705b4ad5ede7dfb1987b31cbeda3c6a6a38d901523c35e413f8e"
+    },
+    {
+      "bytes": 691943,
+      "path": "artifacts/source/azphewas_panel32/by_gene/MYL2/variant_level.csv",
+      "sha256": "3fb4c5bc08f21039440568776ac832193e00e67cb32edddb0d18a50ef4394e06"
+    },
+    {
+      "bytes": 1545577,
+      "path": "artifacts/source/azphewas_panel32/by_gene/MYL3/gene_level.csv",
+      "sha256": "103446c3c73e123f36375851514d4caf9de90ce8c40a88e2e9dae6ae5c1d250b"
+    },
+    {
+      "bytes": 567445,
+      "path": "artifacts/source/azphewas_panel32/by_gene/MYL3/variant_level.csv",
+      "sha256": "47cb11e5da94ba84ca1a4eacfa04a49a7171962ef4766834a4f3f1a11d6d9d2e"
+    },
+    {
+      "bytes": 1434758,
+      "path": "artifacts/source/azphewas_panel32/by_gene/NF1/gene_level.csv",
+      "sha256": "8e8a16658f165dce01775bc8bacee99ad6b1f26498590ca19313d15e6fe3c407"
+    },
+    {
+      "bytes": 3804473,
+      "path": "artifacts/source/azphewas_panel32/by_gene/NF1/variant_level.csv",
+      "sha256": "38b41efe83b613de1e5089d5d6440d596eab32b5bea83940809de2e6feff15fc"
+    },
+    {
+      "bytes": 3054849,
+      "path": "artifacts/source/azphewas_panel32/by_gene/PALB2/gene_level.csv",
+      "sha256": "04cf076706a9f5a9b251b20f81db3817251873941c036eb90af896bdb042ce50"
+    },
+    {
+      "bytes": 3980341,
+      "path": "artifacts/source/azphewas_panel32/by_gene/PALB2/variant_level.csv",
+      "sha256": "e9296a257d0904991367f05f06989ef4d40bcf1300c75c293737c730f1dc9618"
+    },
+    {
+      "bytes": 10241489,
+      "path": "artifacts/source/azphewas_panel32/by_gene/PKD1/gene_level.csv",
+      "sha256": "0f0453034cacc08393b785d085bcd8693159523f9a7c5ac4e1020715c1f97eb7"
+    },
+    {
+      "bytes": 30630559,
+      "path": "artifacts/source/azphewas_panel32/by_gene/PKD1/variant_level.csv",
+      "sha256": "2d7c7cc4859ab5d1ca5c1d1dea064a57f560e923723c758121f94b7bfdfd8cb7"
+    },
+    {
+      "bytes": 2816969,
+      "path": "artifacts/source/azphewas_panel32/by_gene/PKP2/gene_level.csv",
+      "sha256": "bdaf1e5b548e787c3ac2218afd3f0aa69f0f69aeaf87c2c397c42a8aa9955e38"
+    },
+    {
+      "bytes": 3437104,
+      "path": "artifacts/source/azphewas_panel32/by_gene/PKP2/variant_level.csv",
+      "sha256": "397e116d91eb3f763f9399f92d238d932029886c23b26fad351673d5fc95b504"
+    },
+    {
+      "bytes": 2938564,
+      "path": "artifacts/source/azphewas_panel32/by_gene/PTEN/gene_level.csv",
+      "sha256": "f9a6d3df5949a6c2728651d0e47cb58e7e65246ef9a343e837cf32344d2b2bdb"
+    },
+    {
+      "bytes": 205749,
+      "path": "artifacts/source/azphewas_panel32/by_gene/PTEN/variant_level.csv",
+      "sha256": "58f2f6a756f914dc9e39ab6f2daee30173d262798f4b15f25a86a16d654b6198"
+    },
+    {
+      "bytes": 2560887,
+      "path": "artifacts/source/azphewas_panel32/by_gene/RBM20/gene_level.csv",
+      "sha256": "b7a82b6858107770574ad0581924d73573fa5203c5b1ea2f29ce0826d7a59c3b"
+    },
+    {
+      "bytes": 3902823,
+      "path": "artifacts/source/azphewas_panel32/by_gene/RBM20/variant_level.csv",
+      "sha256": "b18db5f17db322872857e937afd3ee09e11c1667fd2cb0adec2b1dd852f37478"
+    },
+    {
+      "bytes": 2432138,
+      "path": "artifacts/source/azphewas_panel32/by_gene/RET/gene_level.csv",
+      "sha256": "85e75385d53c4c4a45763e72762be451ab71e021d99e38c8e5bf7fef59d685f7"
+    },
+    {
+      "bytes": 3760091,
+      "path": "artifacts/source/azphewas_panel32/by_gene/RET/variant_level.csv",
+      "sha256": "1255c7006975509218b7c185c13c0c5f7bd3e789c752d23076cef96c9e77abab"
+    },
+    {
+      "bytes": 2512928,
+      "path": "artifacts/source/azphewas_panel32/by_gene/SMAD3/gene_level.csv",
+      "sha256": "03ff034d4c6ec9385a0b439501ecbb39282bcc0a9bb0c134809d6e58aa4e6c0a"
+    },
+    {
+      "bytes": 1269286,
+      "path": "artifacts/source/azphewas_panel32/by_gene/SMAD3/variant_level.csv",
+      "sha256": "07bfe2b954038ceee3a10ca5754ff59afad8c740484cbae7874405cdcce3cf74"
+    },
+    {
+      "bytes": 1747032,
+      "path": "artifacts/source/azphewas_panel32/by_gene/STK11/gene_level.csv",
+      "sha256": "7e8f60f0e8df439ea84888d0d8edf1a7521894d8d77d2bd8e8b8c99228e42a74"
+    },
+    {
+      "bytes": 1226423,
+      "path": "artifacts/source/azphewas_panel32/by_gene/STK11/variant_level.csv",
+      "sha256": "a7864c4efb64ab679a41db088cea75472323f3c6ea69ad446fd6b3b134d8c32d"
+    },
+    {
+      "bytes": 2300969,
+      "path": "artifacts/source/azphewas_panel32/by_gene/TGFBR1/gene_level.csv",
+      "sha256": "2e4eeb966bfc253f52cd681f1079d32431324e59758358f5ccdc8953f9e1f8bd"
+    },
+    {
+      "bytes": 530504,
+      "path": "artifacts/source/azphewas_panel32/by_gene/TGFBR1/variant_level.csv",
+      "sha256": "2b9a06ce767b6197f86750aacde77ef03d2b65ccd5b180aed37274952eb68890"
+    },
+    {
+      "bytes": 2136020,
+      "path": "artifacts/source/azphewas_panel32/by_gene/TGFBR2/gene_level.csv",
+      "sha256": "f39cc4a04fd1d49e0eb3f2db9a79999bb2642fed09fceb3dff992fd086766142"
+    },
+    {
+      "bytes": 1451084,
+      "path": "artifacts/source/azphewas_panel32/by_gene/TGFBR2/variant_level.csv",
+      "sha256": "acb7d98be4c5112d2ab4b98e22034c378e044e03e7ca3d185db64fbd165338ec"
+    },
+    {
+      "bytes": 78847040,
+      "path": "runs/stage8-panel32/inputs/az_row_universe_panel32_glr.csv",
+      "sha256": "cfc5f6d2ca68865f64ad88ff968c84091d2e3923bab4ed61ccdbb7b0aff34b3d"
+    },
+    {
+      "bytes": 167111978,
+      "path": "runs/stage8-panel32/inputs/panel32_variant_level.csv",
+      "sha256": "eb0ff314de01d9b65b64460666cd657fb936f146695c058753f11b0e03d14620"
+    }
+  ],
+  "frozen_full_panel_configuration_text": {
+    "runs/stage8-panel32/generated_configs/full_panel_stage8/anchor_policy.yaml": "K_canonical_anchor: 10\nK_clinvar_anchor: 10\nK_gene_pooled_anchor: 10\nanchor_key:\n- gene\n- ancestry\n- phenotype_id\n- dyad\nanchor_pool_classes:\n  ACTA2:\n  - raredmg\n  ACTC1:\n  - raredmg\n  ATM:\n  - ptv\n  BRCA1:\n  - ptv\n  BRCA2:\n  - ptv\n  CDH1:\n  - ptv\n  CHEK2:\n  - ptv\n  DSC2:\n  - ptv\n  DSG2:\n  - ptv\n  DSP:\n  - ptv\n  FBN1:\n  - flexdmg\n  FLNC:\n  - raredmg\n  - ptv\n  HNF1A:\n  - ptv\n  LDLR:\n  - ptv\n  LMNA:\n  - ptv\n  MYBPC3:\n  - ptv\n  MYH7:\n  - raredmg\n  MYL2:\n  - raredmg\n  MYL3:\n  - raredmg\n  PALB2:\n  - ptv\n  PKP2:\n  - ptv\n  PTEN:\n  - ptv\n  RBM20:\n  - raredmg\n  RET:\n  - raredmg\n  SMAD3:\n  - flexdmg\n  STK11:\n  - ptv\n  TGFBR1:\n  - flexdmg\n  TGFBR2:\n  - flexdmg\ncanonical_anchor_classes:\n  ACTA2:\n    thoracic_aortic_aneurysm:\n    - raredmg\n  ACTC1:\n    HCM:\n    - raredmg\n  ATM:\n    HBOC_breast: &id001\n    - ptv\n    pancreatic: *id001\n  BRCA1:\n    HBOC_breast: &id002\n    - ptv\n    HBOC_ovarian: *id002\n  BRCA2:\n    HBOC_breast: &id003\n    - ptv\n    HBOC_ovarian: *id003\n    pancreatic: *id003\n    prostate: *id003\n  CDH1:\n    gastric: &id004\n    - ptv\n    lobular_breast: *id004\n  CHEK2:\n    HBOC_breast: &id005\n    - ptv\n    colorectal: *id005\n    prostate: *id005\n  DSC2:\n    ACM_ARVC:\n    - ptv\n  DSG2:\n    ACM_ARVC:\n    - ptv\n  DSP:\n    ACM_ARVC:\n    - ptv\n  FBN1:\n    marfan: &id006\n    - flexdmg\n    thoracic_aortic_aneurysm: *id006\n  FLNC:\n    DCM: &id007\n    - raredmg\n    - ptv\n    HCM: *id007\n  HNF1A:\n    MODY_T2DM:\n    - ptv\n  LDLR:\n    coronary_artery_disease: &id008\n    - ptv\n    hyperlipidaemia: *id008\n    myocardial_infarction: *id008\n  LMNA:\n    DCM: &id009\n    - ptv\n    conduction: *id009\n  MYBPC3:\n    HCM:\n    - ptv\n  MYH7:\n    HCM:\n    - raredmg\n  MYL2:\n    HCM:\n    - raredmg\n  MYL3:\n    HCM:\n    - raredmg\n  PALB2:\n    HBOC_breast: &id010\n    - ptv\n    pancreatic: *id010\n  PKP2:\n    ACM_ARVC:\n    - ptv\n  PTEN:\n    breast: &id011\n    - ptv\n    endometrial: *id011\n    thyroid: *id011\n  RBM20:\n    DCM:\n    - raredmg\n  RET:\n    medullary_thyroid: &id012\n    - raredmg\n    pheochromocytoma: *id012\n  SMAD3:\n    thoracic_aortic_aneurysm:\n    - flexdmg\n  STK11:\n    breast: &id013\n    - ptv\n    colon: *id013\n    gastric: *id013\n    ovarian: *id013\n    pancreatic: *id013\n  TGFBR1:\n    thoracic_aortic_aneurysm:\n    - flexdmg\n  TGFBR2:\n    thoracic_aortic_aneurysm:\n    - flexdmg\nexclude_from_anchor_pool:\n  clinvar_status:\n  - B\n  - LB\n  variant_class:\n  - syn\nfallback_order:\n- clinvar\n- canonical\n- gene_pooled\nfallback_rule: data_unavailable_only\ngene_caveats:\n  PKP2:\n    appendix_only: true\n    note: ukb_arvc_ascertainment_depletion_produces_population_deflated_canonical_anchor\n    scope_leakage_demonstrator: true\n  RET:\n    manuscript_caveat_row: true\n    note: activating_missense_gain_of_function_pooled_with_raredmg\ngenerated_from:\n  base_policy: config/stage8/anchor_policy.yaml\n  class_aliases:\n    ptv5pcnt: ptv\n  note: Generated candidate policy for rerunnable Stage 8 scoring; review before promoting\n    to a manuscript lock.\n  panel_analysis: config/stage8/panel32_analysis.yaml\n",
+    "runs/stage8-panel32/generated_configs/full_panel_stage8/dyads.yaml": "ACTA2:\n  thoracic_aortic_aneurysm:\n    icd_patterns:\n    - I711\n    - I712\n    - I71\n    self_report_codes:\n    - 20002#1492\nACTC1:\n  HCM:\n    icd_patterns:\n    - I421\n    - I422\n    - I42\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1588\n    - 20002#1079\nATM:\n  HBOC_breast:\n    icd_patterns:\n    - C50\n    - D05\n    - Z853\n    - Block C50-C50\n    self_report_codes:\n    - 20001#1002\n  pancreatic:\n    icd_patterns:\n    - C25\n    self_report_codes:\n    - 20001#1026\nBRCA1:\n  HBOC_breast:\n    icd_patterns:\n    - C50\n    - D05\n    - Z853\n    - Block C50-C50\n    self_report_codes:\n    - 20001#1002\n  HBOC_ovarian:\n    icd_patterns:\n    - C56\n    - C57\n    - Block C56-C56\n    self_report_codes:\n    - 20001#1039\nBRCA2:\n  HBOC_breast:\n    icd_patterns:\n    - C50\n    - D05\n    - Z853\n    - Block C50-C50\n    self_report_codes:\n    - 20001#1002\n  HBOC_ovarian:\n    icd_patterns:\n    - C56\n    - C57\n    - Block C56-C56\n    self_report_codes:\n    - 20001#1039\n  pancreatic:\n    icd_patterns:\n    - C25\n    self_report_codes:\n    - 20001#1026\n  prostate:\n    icd_patterns:\n    - C61\n    - D075\n    self_report_codes:\n    - 20001#1044\nCDH1:\n  gastric:\n    icd_patterns:\n    - C16\n    - D00\n    self_report_codes:\n    - 20001#1018\n  lobular_breast:\n    icd_patterns:\n    - C501\n    - C504\n    self_report_codes: []\nCHEK2:\n  HBOC_breast:\n    icd_patterns:\n    - C50\n    - D05\n    - Z853\n    - Block C50-C50\n    self_report_codes:\n    - 20001#1002\n  colorectal:\n    icd_patterns:\n    - C18\n    - C19\n    - C20\n    self_report_codes:\n    - 20001#1020\n    - 20001#1022\n  prostate:\n    icd_patterns:\n    - C61\n    - D075\n    self_report_codes:\n    - 20001#1044\nDSC2:\n  ACM_ARVC:\n    icd_patterns:\n    - I428\n    - I42\n    - I429\n    - I472\n    - I46\n    - I49\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1079\nDSG2:\n  ACM_ARVC:\n    icd_patterns:\n    - I428\n    - I42\n    - I429\n    - I472\n    - I46\n    - I49\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1079\nDSP:\n  ACM_ARVC:\n    icd_patterns:\n    - I428\n    - I42\n    - I429\n    - I472\n    - I46\n    - I49\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1079\nFBN1:\n  marfan:\n    icd_patterns:\n    - Q874\n    self_report_codes: []\n  thoracic_aortic_aneurysm:\n    icd_patterns:\n    - I711\n    - I712\n    - I71\n    self_report_codes:\n    - 20002#1492\nFLNC:\n  DCM:\n    icd_patterns:\n    - I420\n    - I429\n    self_report_codes: []\n  HCM:\n    icd_patterns:\n    - I421\n    - I422\n    self_report_codes:\n    - 20002#1588\nHNF1A:\n  MODY_T2DM:\n    icd_patterns:\n    - E11\n    - E13\n    - Block E10-E14\n    self_report_codes:\n    - 20002#1220\n    - 20002#1223\n    - 120007#120007\n    - 2443#2443\nLDLR:\n  coronary_artery_disease:\n    exclude_icd_patterns:\n    - I252\n    icd_patterns:\n    - I20\n    - I24\n    - I25\n    self_report_codes:\n    - 20002#1074\n    - 6150#2\n  hyperlipidaemia:\n    icd_patterns:\n    - E780\n    - E78\n    self_report_codes:\n    - 20002#1473\n  myocardial_infarction:\n    icd_patterns:\n    - I21\n    - I22\n    - I23\n    - I252\n    self_report_codes:\n    - 20002#1075\n    - 6150#1\nLMNA:\n  DCM:\n    icd_patterns:\n    - I420\n    - I42\n    - I429\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1079\n  conduction:\n    icd_patterns:\n    - I44\n    - I45\n    - I47\n    self_report_codes: []\nMYBPC3:\n  HCM:\n    icd_patterns:\n    - I421\n    - I422\n    - I42\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1588\n    - 20002#1079\nMYH7:\n  HCM:\n    icd_patterns:\n    - I421\n    - I422\n    - I42\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1588\n    - 20002#1079\nMYL2:\n  HCM:\n    icd_patterns:\n    - I421\n    - I422\n    - I42\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1588\n    - 20002#1079\nMYL3:\n  HCM:\n    icd_patterns:\n    - I421\n    - I422\n    - I42\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1588\n    - 20002#1079\nPALB2:\n  HBOC_breast:\n    icd_patterns:\n    - C50\n    - D05\n    - Z853\n    - Block C50-C50\n    self_report_codes:\n    - 20001#1002\n  pancreatic:\n    icd_patterns:\n    - C25\n    self_report_codes:\n    - 20001#1026\nPKP2:\n  ACM_ARVC:\n    icd_patterns:\n    - I428\n    - I42\n    - I429\n    - I472\n    - I46\n    - I49\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1079\nPTEN:\n  breast:\n    icd_patterns:\n    - C50\n    - D05\n    - Z853\n    - Block C50-C50\n    self_report_codes:\n    - 20001#1002\n  endometrial:\n    icd_patterns:\n    - C54\n    - C55\n    self_report_codes:\n    - 20001#1040\n  thyroid:\n    icd_patterns:\n    - C73\n    self_report_codes:\n    - 20001#1065\nRBM20:\n  DCM:\n    icd_patterns:\n    - I420\n    - I42\n    - I429\n    - Block I30-I52\n    self_report_codes:\n    - 20002#1079\nRET:\n  medullary_thyroid:\n    icd_patterns:\n    - C73\n    self_report_codes:\n    - 20001#1065\n  pheochromocytoma:\n    icd_patterns:\n    - D350\n    - D35\n    - C74\n    - E27\n    self_report_codes:\n    - 20002#1232\n    - 20002#1233\nSMAD3:\n  thoracic_aortic_aneurysm:\n    icd_patterns:\n    - I711\n    - I712\n    - I71\n    self_report_codes:\n    - 20002#1492\nSTK11:\n  breast:\n    icd_patterns:\n    - C50\n    - D05\n    - Z853\n    - Block C50-C50\n    self_report_codes:\n    - 20001#1002\n  colon:\n    icd_patterns:\n    - C18\n    - C19\n    - C20\n    self_report_codes:\n    - 20001#1020\n    - 20001#1022\n  gastric:\n    icd_patterns:\n    - C16\n    - D00\n    self_report_codes:\n    - 20001#1018\n  ovarian:\n    icd_patterns:\n    - C56\n    - C57\n    - Block C56-C56\n    self_report_codes:\n    - 20001#1039\n  pancreatic:\n    icd_patterns:\n    - C25\n    self_report_codes:\n    - 20001#1026\nTGFBR1:\n  thoracic_aortic_aneurysm:\n    icd_patterns:\n    - I711\n    - I712\n    - I71\n    self_report_codes:\n    - 20002#1492\nTGFBR2:\n  thoracic_aortic_aneurysm:\n    icd_patterns:\n    - I711\n    - I712\n    - I71\n    self_report_codes:\n    - 20002#1492\n"
+  },
+  "gene_lineage": [
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/BRCA1/gene_level.csv",
+      "canonical_sha256": "d81c4e6a8d5d3f39594ea4786d885c229c0ed516116cd12f2ffa4f610d4440e3",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/BRCA1_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "7d55da4ae78a2913ab6527a9dbfd802a67362bf75d9c13e461a8a10637b291a3",
+      "gene": "BRCA1",
+      "level": "gene_level",
+      "rows": 12725,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/BRCA1/variant_level.csv",
+      "canonical_sha256": "5e4661a38387a87fda3d8e97c878cb40adc9d8ce9acb0f64f43dca8fcb467e72",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/variant_level.csv",
+      "earlier_source_sha256": "44dc9adc067f95964902b8edbf1e022ee14cefbd6b45ed52fb1d777efd3b7d12",
+      "gene": "BRCA1",
+      "level": "variant_level",
+      "rows": 6197,
+      "source_label": "clinical_analysis_v1_filtered",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/BRCA2/gene_level.csv",
+      "canonical_sha256": "db2178ccf907513c6a646b43468ae8903dee44088d2cbc17c5de7b74ea224263",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/BRCA2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "23272c8450c7dcf56190df92a895c1a7c4c81c908a6a1395f981a862c05520a7",
+      "gene": "BRCA2",
+      "level": "gene_level",
+      "rows": 13965,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/BRCA2/variant_level.csv",
+      "canonical_sha256": "56b9afc9b6196debc14d5cf9c820ab2d74071c5cf4ea194ec06e5e57a7957b6c",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/variant_level.csv",
+      "earlier_source_sha256": "44dc9adc067f95964902b8edbf1e022ee14cefbd6b45ed52fb1d777efd3b7d12",
+      "gene": "BRCA2",
+      "level": "variant_level",
+      "rows": 9433,
+      "source_label": "clinical_analysis_v1_filtered",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/PALB2/gene_level.csv",
+      "canonical_sha256": "04cf076706a9f5a9b251b20f81db3817251873941c036eb90af896bdb042ce50",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/PALB2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "5456f60f6c4b04f2ced0920b2ba1ada6b2f4f370d31df6f76017c162e959e731",
+      "gene": "PALB2",
+      "level": "gene_level",
+      "rows": 11219,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/PALB2/variant_level.csv",
+      "canonical_sha256": "e9296a257d0904991367f05f06989ef4d40bcf1300c75c293737c730f1dc9618",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/variant_level.csv",
+      "earlier_source_sha256": "44dc9adc067f95964902b8edbf1e022ee14cefbd6b45ed52fb1d777efd3b7d12",
+      "gene": "PALB2",
+      "level": "variant_level",
+      "rows": 3302,
+      "source_label": "clinical_analysis_v1_filtered",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/LDLR/gene_level.csv",
+      "canonical_sha256": "05d025f66c8317244ebd970908ce8ce87331fbebc2ccfcefebeb0ca501155380",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/LDLR_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "19d4796004aa83bb048cc6f6358cb4a5bb4513e873e437e468f8cf5aa2d739fb",
+      "gene": "LDLR",
+      "level": "gene_level",
+      "rows": 10944,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/LDLR/variant_level.csv",
+      "canonical_sha256": "93312e62f658fb52d897de464ed2e3647622645277d873b4ee371978205e468b",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/variant_level.csv",
+      "earlier_source_sha256": "44dc9adc067f95964902b8edbf1e022ee14cefbd6b45ed52fb1d777efd3b7d12",
+      "gene": "LDLR",
+      "level": "variant_level",
+      "rows": 5684,
+      "source_label": "clinical_analysis_v1_filtered",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/MYBPC3/gene_level.csv",
+      "canonical_sha256": "6f3a1021faf749bed3e57fad992aa939c55a0061191abf714629be91379f48af",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/MYBPC3_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "d94e66b29bdd0fa1c6109e0d60f7d07af70a1b3dd1eb83feab68da8fc518e855",
+      "gene": "MYBPC3",
+      "level": "gene_level",
+      "rows": 10263,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/MYBPC3/variant_level.csv",
+      "canonical_sha256": "fa7cd5cc64cfe4a65552bdb1eaa4ee9af1d91a8a8d03d842a649ac6236ccf1f4",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/variant_level.csv",
+      "earlier_source_sha256": "44dc9adc067f95964902b8edbf1e022ee14cefbd6b45ed52fb1d777efd3b7d12",
+      "gene": "MYBPC3",
+      "level": "variant_level",
+      "rows": 6024,
+      "source_label": "clinical_analysis_v1_filtered",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/MYH7/gene_level.csv",
+      "canonical_sha256": "846e25e050fa7e34f39ad8d43dd020dfbd2534190422f3bcc1f589d8ffe16a43",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/MYH7_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "2e6ae4c3e61eb0686434f369c4560db882523a175c0d8e24b96797a85af9a8a2",
+      "gene": "MYH7",
+      "level": "gene_level",
+      "rows": 9692,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/MYH7/variant_level.csv",
+      "canonical_sha256": "f59a45c74047933113dacf7b86d56be03b600e60e1e3bf9af2bed4630c862315",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/clinical_analysis_v1/azphewas/clinical_analysis_v1_analysis_subset_probe/variant_level.csv",
+      "earlier_source_sha256": "44dc9adc067f95964902b8edbf1e022ee14cefbd6b45ed52fb1d777efd3b7d12",
+      "gene": "MYH7",
+      "level": "variant_level",
+      "rows": 5969,
+      "source_label": "clinical_analysis_v1_filtered",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/HNF1A/gene_level.csv",
+      "canonical_sha256": "78f6d01e13f8f76115119a47e3964a1daf9431c0e3c5d288af8d68788b82dbb7",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/HNF1A_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "83cd0933cea339f8f7a342edda605ff9a04596484a2e2f501d497849e787182b",
+      "gene": "HNF1A",
+      "level": "gene_level",
+      "rows": 7143,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/HNF1A/variant_level.csv",
+      "canonical_sha256": "0a810c727529813bf78ea30a1e93edc55b0aa2bbcf0d2da0b13b5720d3075ec8",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/variant_level/genes/HNF1A.csv",
+      "earlier_source_sha256": "88be59173b3b3db101cb5821c64e17b31fbf9c057673636224caaa1bceddd960",
+      "gene": "HNF1A",
+      "level": "variant_level",
+      "rows": 4890,
+      "source_label": "ad_panel_variant_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/ATM/gene_level.csv",
+      "canonical_sha256": "4c5b8dec7fb5d0e4bfa65c71e9d4bb5ace4cda9395f1762ab2aa890320cf88c7",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/ATM_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "81420d362fa43516c65929cdea0796ae1ca753f92fad92db93ded55fa3a591d8",
+      "gene": "ATM",
+      "level": "gene_level",
+      "rows": 15546,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/ATM/variant_level.csv",
+      "canonical_sha256": "4c23d9d32006c1a871b95569b6083c7c3c5baffb23b313512f843766366d5361",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/ATM.csv",
+      "earlier_source_sha256": null,
+      "gene": "ATM",
+      "level": "variant_level",
+      "rows": 9293,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/CHEK2/gene_level.csv",
+      "canonical_sha256": "662ad25985fdc83548cfdfdaa006ca0ce6a9eb0eb2dc940e3442acab0c4ab9c2",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/CHEK2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "88b59bc4844effcfce4ee178df45fed5ede07bfe9a0a904416d3baf0c1a3cb9c",
+      "gene": "CHEK2",
+      "level": "gene_level",
+      "rows": 13188,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/CHEK2/variant_level.csv",
+      "canonical_sha256": "b063f670c94794f31a99af7def0647134bfe3e0420ec3ac548c9b3df09c8d956",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/CHEK2.csv",
+      "earlier_source_sha256": null,
+      "gene": "CHEK2",
+      "level": "variant_level",
+      "rows": 3169,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/CDH1/gene_level.csv",
+      "canonical_sha256": "fdc01ede4b930dc44b2e581c3598c191dfda3df50fd2ebad3201ebfaaa3211de",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/CDH1_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "5ada75a9469380123da292da93c3861e895451a5aa103523442676d70adf9e30",
+      "gene": "CDH1",
+      "level": "gene_level",
+      "rows": 8056,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/CDH1/variant_level.csv",
+      "canonical_sha256": "c454324798b26e20309f30f8bf07b951bcf1a5e3f4341190f695989f7e526086",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/CDH1.csv",
+      "earlier_source_sha256": null,
+      "gene": "CDH1",
+      "level": "variant_level",
+      "rows": 2894,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/PTEN/gene_level.csv",
+      "canonical_sha256": "f9a6d3df5949a6c2728651d0e47cb58e7e65246ef9a343e837cf32344d2b2bdb",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/PTEN_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "6352668224109926d4ea315ad561d653c1e8940faf4853b16e3a0db42ec5d379",
+      "gene": "PTEN",
+      "level": "gene_level",
+      "rows": 10744,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/PTEN/variant_level.csv",
+      "canonical_sha256": "58f2f6a756f914dc9e39ab6f2daee30173d262798f4b15f25a86a16d654b6198",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/PTEN.csv",
+      "earlier_source_sha256": null,
+      "gene": "PTEN",
+      "level": "variant_level",
+      "rows": 236,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/STK11/gene_level.csv",
+      "canonical_sha256": "7e8f60f0e8df439ea84888d0d8edf1a7521894d8d77d2bd8e8b8c99228e42a74",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/STK11_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "909e1f7b435dd9b84074a31baea54924cab70b03d3eb2ec3c8b2a2528c782920",
+      "gene": "STK11",
+      "level": "gene_level",
+      "rows": 6395,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/STK11/variant_level.csv",
+      "canonical_sha256": "a7864c4efb64ab679a41db088cea75472323f3c6ea69ad446fd6b3b134d8c32d",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/STK11.csv",
+      "earlier_source_sha256": null,
+      "gene": "STK11",
+      "level": "variant_level",
+      "rows": 1404,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/RET/gene_level.csv",
+      "canonical_sha256": "85e75385d53c4c4a45763e72762be451ab71e021d99e38c8e5bf7fef59d685f7",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/RET_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "a6456f0560e74e303c4353bd332c190b6f15b85d4d1f048f9cde2b7bf7cf32f0",
+      "gene": "RET",
+      "level": "gene_level",
+      "rows": 8970,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/RET/variant_level.csv",
+      "canonical_sha256": "1255c7006975509218b7c185c13c0c5f7bd3e789c752d23076cef96c9e77abab",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/RET.csv",
+      "earlier_source_sha256": null,
+      "gene": "RET",
+      "level": "variant_level",
+      "rows": 4181,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/NF1/gene_level.csv",
+      "canonical_sha256": "8e8a16658f165dce01775bc8bacee99ad6b1f26498590ca19313d15e6fe3c407",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_gene_downloads/azphewas_all_genes_full.csv",
+      "earlier_source_sha256": "1c14f507e2a6950ff14fb572723ee48a322d2bc2447ab08a6ff4d0057e720425",
+      "gene": "NF1",
+      "level": "gene_level",
+      "rows": 4381,
+      "source_label": "wide_export_extracted",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/NF1/variant_level.csv",
+      "canonical_sha256": "38b41efe83b613de1e5089d5d6440d596eab32b5bea83940809de2e6feff15fc",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/NF1.csv",
+      "earlier_source_sha256": null,
+      "gene": "NF1",
+      "level": "variant_level",
+      "rows": 4381,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/ACTC1/gene_level.csv",
+      "canonical_sha256": "fc98ca5ab12adced6f87b2939d98a9d41b3a6de7387d94ffd68b126d3daf161b",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/ACTC1_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "94392830ae8507c36145539764d4307101e11f74e89f3a794e7d10c7cda77325",
+      "gene": "ACTC1",
+      "level": "gene_level",
+      "rows": 5431,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/ACTC1/variant_level.csv",
+      "canonical_sha256": "a28b4930dcbb6b09e61b13f4d6fef9351c6316a685d0769dc55277167446a869",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/ACTC1.csv",
+      "earlier_source_sha256": null,
+      "gene": "ACTC1",
+      "level": "variant_level",
+      "rows": 420,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/MYL2/gene_level.csv",
+      "canonical_sha256": "bfce6ec9f9a3705b4ad5ede7dfb1987b31cbeda3c6a6a38d901523c35e413f8e",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/MYL2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "574bc3853d2fbfbcda6ecf0b6548c30f1a22f4de0e68c56ecd53e30bcca829a0",
+      "gene": "MYL2",
+      "level": "gene_level",
+      "rows": 6941,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/MYL2/variant_level.csv",
+      "canonical_sha256": "3fb4c5bc08f21039440568776ac832193e00e67cb32edddb0d18a50ef4394e06",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/MYL2.csv",
+      "earlier_source_sha256": null,
+      "gene": "MYL2",
+      "level": "variant_level",
+      "rows": 791,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/MYL3/gene_level.csv",
+      "canonical_sha256": "103446c3c73e123f36375851514d4caf9de90ce8c40a88e2e9dae6ae5c1d250b",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/MYL3_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "da1766854365b5bff349d3360eb766fac84b5029347ffc6b1ac5a5b684cabe74",
+      "gene": "MYL3",
+      "level": "gene_level",
+      "rows": 5701,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/MYL3/variant_level.csv",
+      "canonical_sha256": "47cb11e5da94ba84ca1a4eacfa04a49a7171962ef4766834a4f3f1a11d6d9d2e",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/MYL3.csv",
+      "earlier_source_sha256": null,
+      "gene": "MYL3",
+      "level": "variant_level",
+      "rows": 657,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/FLNC/gene_level.csv",
+      "canonical_sha256": "23f226c744029410cf0e0c3a154e88268df5e3dbadb34125cf697a506e8558a5",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/FLNC_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "0f3732b56416936a71d89a325725a29de02c1103317b399d8f242c2b46814391",
+      "gene": "FLNC",
+      "level": "gene_level",
+      "rows": 11818,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/FLNC/variant_level.csv",
+      "canonical_sha256": "909daf693e98fee85d0d6c23395cac6aafa7c4c2b819e8f37c9a79fb521966ad",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/FLNC.csv",
+      "earlier_source_sha256": null,
+      "gene": "FLNC",
+      "level": "variant_level",
+      "rows": 10963,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/LMNA/gene_level.csv",
+      "canonical_sha256": "1b9968b461baa831600611f47fb67e47e42a3dba0232958b8943b88c6539801b",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/LMNA_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "8e7e602a3f6e5b187b41cf45058e0dc50eb42e09e5faa3f6eca4c913d3afee43",
+      "gene": "LMNA",
+      "level": "gene_level",
+      "rows": 8935,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/LMNA/variant_level.csv",
+      "canonical_sha256": "ef6c360cd7751054477aaca7a8f7f36123585e7ec150f05e66d6552379d37f2b",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/LMNA.csv",
+      "earlier_source_sha256": null,
+      "gene": "LMNA",
+      "level": "variant_level",
+      "rows": 2601,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/RBM20/gene_level.csv",
+      "canonical_sha256": "b7a82b6858107770574ad0581924d73573fa5203c5b1ea2f29ce0826d7a59c3b",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/RBM20_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "a32e2712ee7d774095f80890a45db391d9fcb38132c009aab15c2c5728e39e64",
+      "gene": "RBM20",
+      "level": "gene_level",
+      "rows": 9365,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/RBM20/variant_level.csv",
+      "canonical_sha256": "b18db5f17db322872857e937afd3ee09e11c1667fd2cb0adec2b1dd852f37478",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/RBM20.csv",
+      "earlier_source_sha256": null,
+      "gene": "RBM20",
+      "level": "variant_level",
+      "rows": 3957,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/DSP/gene_level.csv",
+      "canonical_sha256": "777fb4a2632a4ee06ec3834e476d968fc19befff5f42082ac8a69de24934e084",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/DSP_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "e5292513f53db5ebfc8f864b802959b12b519b1d19cfb8a5ed4a9e3e19783c86",
+      "gene": "DSP",
+      "level": "gene_level",
+      "rows": 10589,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/DSP/variant_level.csv",
+      "canonical_sha256": "9e97b0aadf417c10e10bbc965c61396eafb82f2fc46aebb510649114bbe7cdfb",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/DSP.csv",
+      "earlier_source_sha256": null,
+      "gene": "DSP",
+      "level": "variant_level",
+      "rows": 8346,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/PKP2/gene_level.csv",
+      "canonical_sha256": "bdaf1e5b548e787c3ac2218afd3f0aa69f0f69aeaf87c2c397c42a8aa9955e38",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_collapsing_csv/PKP2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "816d4d403ea3acaccaa5b07a6263de8569e7db1be192e667ee24513d1d442a22",
+      "gene": "PKP2",
+      "level": "gene_level",
+      "rows": 10286,
+      "source_label": "collapsing",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/PKP2/variant_level.csv",
+      "canonical_sha256": "397e116d91eb3f763f9399f92d238d932029886c23b26fad351673d5fc95b504",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/PKP2.csv",
+      "earlier_source_sha256": null,
+      "gene": "PKP2",
+      "level": "variant_level",
+      "rows": 3661,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/DSC2/gene_level.csv",
+      "canonical_sha256": "ba02117262706ed868967dfed50a1188cacd841ea1ce2340746bd90d453ca98e",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/DSC2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "789a4f018fed4c82eca13966bcd418d0242eff822b32cde803f0a55cb9f1372f",
+      "gene": "DSC2",
+      "level": "gene_level",
+      "rows": 9255,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/DSC2/variant_level.csv",
+      "canonical_sha256": "f707ee4e4d0639fdba2bec247207194d830b1964209a5413ec20d2e53970e3c4",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/DSC2.csv",
+      "earlier_source_sha256": null,
+      "gene": "DSC2",
+      "level": "variant_level",
+      "rows": 2535,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/DSG2/gene_level.csv",
+      "canonical_sha256": "0dc93bfde096e51b2d6160f355909dcb60e8c20cee069027ab59644cec01e1a1",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/DSG2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "fc18b076154ebcfe2886afdfa16cbc16047e62c1a65ae9be70f6fae957834372",
+      "gene": "DSG2",
+      "level": "gene_level",
+      "rows": 7756,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/DSG2/variant_level.csv",
+      "canonical_sha256": "8284f393604c220aa0c87a92e9963363fa4879b6301cc1611456e8db32fbd5d8",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/DSG2.csv",
+      "earlier_source_sha256": null,
+      "gene": "DSG2",
+      "level": "variant_level",
+      "rows": 3233,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/JUP/gene_level.csv",
+      "canonical_sha256": "0e0ef451832b63ba77243f446e1f8074ba7404e2be4ed17a219c3ec0a8bc3008",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_gene_downloads/azphewas_all_genes_full.csv",
+      "earlier_source_sha256": "1c14f507e2a6950ff14fb572723ee48a322d2bc2447ab08a6ff4d0057e720425",
+      "gene": "JUP",
+      "level": "gene_level",
+      "rows": 2858,
+      "source_label": "wide_export_extracted",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/JUP/variant_level.csv",
+      "canonical_sha256": "fbcb32537c0319d437d39f75a3b08327bc1de505aa4e75cc584e3d73f6c34aea",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/JUP.csv",
+      "earlier_source_sha256": null,
+      "gene": "JUP",
+      "level": "variant_level",
+      "rows": 2858,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/FBN1/gene_level.csv",
+      "canonical_sha256": "c29502cffe06fe7efb8198cfc14f7700de7d4ed1777ae8ed580f62c8abf4ca3a",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/FBN1_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "8a95086dd067d0a1b1979fd1d2486a60ecef19a58daefe8e38ea0378872200ec",
+      "gene": "FBN1",
+      "level": "gene_level",
+      "rows": 11388,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/FBN1/variant_level.csv",
+      "canonical_sha256": "439c9a374a918c57f1813c71f8aa12c1d3f8df636a4fa730e5fbef86d2b60346",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/FBN1.csv",
+      "earlier_source_sha256": null,
+      "gene": "FBN1",
+      "level": "variant_level",
+      "rows": 6556,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/ACTA2/gene_level.csv",
+      "canonical_sha256": "a9d004912b0b2a531eeed12287d66a77d9dd4f60e190bd6d59c3979663507f6b",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/ACTA2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "31098ede71a3bf01caa5559deea048a5ebd22ae7ccbb106310c83629af9e8cac",
+      "gene": "ACTA2",
+      "level": "gene_level",
+      "rows": 5774,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/ACTA2/variant_level.csv",
+      "canonical_sha256": "68c92189e3c3d47b6eed2b1b80e00a798243492f0607f69b84cc2db26a0d9c11",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/ACTA2.csv",
+      "earlier_source_sha256": null,
+      "gene": "ACTA2",
+      "level": "variant_level",
+      "rows": 253,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/SMAD3/gene_level.csv",
+      "canonical_sha256": "03ff034d4c6ec9385a0b439501ecbb39282bcc0a9bb0c134809d6e58aa4e6c0a",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/SMAD3_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "a544aef7b37df06ec72a35125790782b9913b5bbc49ee9809eca061eeb208a33",
+      "gene": "SMAD3",
+      "level": "gene_level",
+      "rows": 9166,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/SMAD3/variant_level.csv",
+      "canonical_sha256": "07bfe2b954038ceee3a10ca5754ff59afad8c740484cbae7874405cdcce3cf74",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/SMAD3.csv",
+      "earlier_source_sha256": null,
+      "gene": "SMAD3",
+      "level": "variant_level",
+      "rows": 1436,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/TGFBR1/gene_level.csv",
+      "canonical_sha256": "2e4eeb966bfc253f52cd681f1079d32431324e59758358f5ccdc8953f9e1f8bd",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/TGFBR1_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "fcbbb7541ddd561f7f7ea71b3638daee1a2a64af36b1256572cb054ad0651394",
+      "gene": "TGFBR1",
+      "level": "gene_level",
+      "rows": 8354,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/TGFBR1/variant_level.csv",
+      "canonical_sha256": "2b9a06ce767b6197f86750aacde77ef03d2b65ccd5b180aed37274952eb68890",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/TGFBR1.csv",
+      "earlier_source_sha256": null,
+      "gene": "TGFBR1",
+      "level": "variant_level",
+      "rows": 606,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/TGFBR2/gene_level.csv",
+      "canonical_sha256": "f39cc4a04fd1d49e0eb3f2db9a79999bb2642fed09fceb3dff992fd086766142",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_ad_panel/gene_level/TGFBR2_binary_500kWGS_AZPheWAS.csv",
+      "earlier_source_sha256": "17a0531c2014a5b6ed89687519be1eef2eb81c0d9641e2caaae39f10e2869fae",
+      "gene": "TGFBR2",
+      "level": "gene_level",
+      "rows": 7711,
+      "source_label": "ad_panel_gene_level",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/TGFBR2/variant_level.csv",
+      "canonical_sha256": "acb7d98be4c5112d2ab4b98e22034c378e044e03e7ca3d185db64fbd165338ec",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/TGFBR2.csv",
+      "earlier_source_sha256": null,
+      "gene": "TGFBR2",
+      "level": "variant_level",
+      "rows": 1640,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/PKD1/gene_level.csv",
+      "canonical_sha256": "0f0453034cacc08393b785d085bcd8693159523f9a7c5ac4e1020715c1f97eb7",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_gene_downloads/azphewas_all_genes_full.csv",
+      "earlier_source_sha256": "1c14f507e2a6950ff14fb572723ee48a322d2bc2447ab08a6ff4d0057e720425",
+      "gene": "PKD1",
+      "level": "gene_level",
+      "rows": 31167,
+      "source_label": "wide_export_extracted",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/PKD1/variant_level.csv",
+      "canonical_sha256": "2d7c7cc4859ab5d1ca5c1d1dea064a57f560e923723c758121f94b7bfdfd8cb7",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/PKD1.csv",
+      "earlier_source_sha256": null,
+      "gene": "PKD1",
+      "level": "variant_level",
+      "rows": 31167,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/GLA/gene_level.csv",
+      "canonical_sha256": "a0e1c799868db74d4fa6ae7b058f3c9be68c287af116763c5faf091f260d64d0",
+      "earlier_source_in_archive": true,
+      "earlier_source_path": "artifacts/source/azphewas_gene_downloads/azphewas_all_genes_full.csv",
+      "earlier_source_sha256": "1c14f507e2a6950ff14fb572723ee48a322d2bc2447ab08a6ff4d0057e720425",
+      "gene": "GLA",
+      "level": "gene_level",
+      "rows": 640,
+      "source_label": "wide_export_extracted",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    },
+    {
+      "canonical_path": "artifacts/source/azphewas_panel32/by_gene/GLA/variant_level.csv",
+      "canonical_sha256": "74ac804b63a2cd10b9409dc7ec1f39a59f9ceccb7bb141fe7a2eae0acdcea684",
+      "earlier_source_in_archive": false,
+      "earlier_source_path": "artifacts/source/azphewas_panel32/variant_level/genes/GLA.csv",
+      "earlier_source_sha256": null,
+      "gene": "GLA",
+      "level": "variant_level",
+      "rows": 640,
+      "source_label": "panel32_fetch",
+      "transformation_evidence": "original per-gene manifest; no new transformation replay"
+    }
+  ],
+  "licence": {
+    "name": "AZ PheWAS v1.2 Research Use Only with conditional CC BY 4.0",
+    "scope": "AZ data candidate only; private collection not cleared wholesale",
+    "snapshot": {
+      "bytes": 12792,
+      "path": "artifacts/raw/legal/AZ_PHEWAS_DATA_LICENSE_v1.2.txt",
+      "sha256": "85a604154063e31b0f159a002c88ff43541245e6eb9b0cf7aa31625438ee42a7"
+    },
+    "url": "https://public.cgr.astrazeneca.com/BULK-DOWNLOAD/V01/LICENSE.html"
+  },
+  "nonclaims": [
+    "No new end-to-end scientific regeneration",
+    "No public data deposition",
+    "No author signoff",
+    "No new mathematical assurance"
+  ],
+  "original_panel_manifest": {
+    "bytes": 26721,
+    "path": "artifacts/source/azphewas_panel32/panel_manifest.json",
+    "sha256": "ac21e4263e362a70992e33b772ee69ad5a4b4f70d42b5f0577f98303123cf6a8"
+  },
+  "public_archive_accession": null,
+  "raw_response_completeness": "NOT_ESTABLISHED",
+  "schema_id": "ps4lr_public_regeneration_contract_v1",
+  "scientific_recomputation": false,
+  "source_snapshot": "panel32 freeze 2026-04-29",
+  "stage8_preparation": [
+    {
+      "binding": {
+        "bytes": 7201,
+        "path": "runs/stage8-panel32/inputs/az_row_universe_panel32_glr.manifest.json",
+        "sha256": "0173a00ae13089151c98aab8dcb3b9bdadec411b4aa139e442f1ca01aaef508a"
+      },
+      "parameters": {
+        "extraction_date": "2026-04-29",
+        "glr_compatible_gene_count": 28,
+        "primary_ancestry": "all",
+        "row_mode": "all-rows",
+        "row_source_type": "registry_dyad",
+        "source_version": "azphewas_wgs_500k_panel32_2026_04_29"
+      },
+      "rows": 190910,
+      "sources": [
+        {
+          "bytes": 6855,
+          "path": "artifacts/source/clinical_analysis_v1/selection_config.yaml",
+          "sha256": "1c0333e9fb96b844f2aea8397dce6bb725755d1cb778be9eb072e8450858a4ec"
+        },
+        {
+          "bytes": 3472083,
+          "path": "artifacts/source/azphewas_panel32/by_gene/BRCA1/gene_level.csv",
+          "sha256": "d81c4e6a8d5d3f39594ea4786d885c229c0ed516116cd12f2ffa4f610d4440e3"
+        },
+        {
+          "bytes": 3809175,
+          "path": "artifacts/source/azphewas_panel32/by_gene/BRCA2/gene_level.csv",
+          "sha256": "db2178ccf907513c6a646b43468ae8903dee44088d2cbc17c5de7b74ea224263"
+        },
+        {
+          "bytes": 3054849,
+          "path": "artifacts/source/azphewas_panel32/by_gene/PALB2/gene_level.csv",
+          "sha256": "04cf076706a9f5a9b251b20f81db3817251873941c036eb90af896bdb042ce50"
+        },
+        {
+          "bytes": 2992894,
+          "path": "artifacts/source/azphewas_panel32/by_gene/LDLR/gene_level.csv",
+          "sha256": "05d025f66c8317244ebd970908ce8ce87331fbebc2ccfcefebeb0ca501155380"
+        },
+        {
+          "bytes": 2827251,
+          "path": "artifacts/source/azphewas_panel32/by_gene/MYBPC3/gene_level.csv",
+          "sha256": "6f3a1021faf749bed3e57fad992aa939c55a0061191abf714629be91379f48af"
+        },
+        {
+          "bytes": 2629775,
+          "path": "artifacts/source/azphewas_panel32/by_gene/MYH7/gene_level.csv",
+          "sha256": "846e25e050fa7e34f39ad8d43dd020dfbd2534190422f3bcc1f589d8ffe16a43"
+        },
+        {
+          "bytes": 1946956,
+          "path": "artifacts/source/azphewas_panel32/by_gene/HNF1A/gene_level.csv",
+          "sha256": "78f6d01e13f8f76115119a47e3964a1daf9431c0e3c5d288af8d68788b82dbb7"
+        },
+        {
+          "bytes": 4167532,
+          "path": "artifacts/source/azphewas_panel32/by_gene/ATM/gene_level.csv",
+          "sha256": "4c5b8dec7fb5d0e4bfa65c71e9d4bb5ace4cda9395f1762ab2aa890320cf88c7"
+        },
+        {
+          "bytes": 3598618,
+          "path": "artifacts/source/azphewas_panel32/by_gene/CHEK2/gene_level.csv",
+          "sha256": "662ad25985fdc83548cfdfdaa006ca0ce6a9eb0eb2dc940e3442acab0c4ab9c2"
+        },
+        {
+          "bytes": 2185215,
+          "path": "artifacts/source/azphewas_panel32/by_gene/CDH1/gene_level.csv",
+          "sha256": "fdc01ede4b930dc44b2e581c3598c191dfda3df50fd2ebad3201ebfaaa3211de"
+        },
+        {
+          "bytes": 2938564,
+          "path": "artifacts/source/azphewas_panel32/by_gene/PTEN/gene_level.csv",
+          "sha256": "f9a6d3df5949a6c2728651d0e47cb58e7e65246ef9a343e837cf32344d2b2bdb"
+        },
+        {
+          "bytes": 1747032,
+          "path": "artifacts/source/azphewas_panel32/by_gene/STK11/gene_level.csv",
+          "sha256": "7e8f60f0e8df439ea84888d0d8edf1a7521894d8d77d2bd8e8b8c99228e42a74"
+        },
+        {
+          "bytes": 2432138,
+          "path": "artifacts/source/azphewas_panel32/by_gene/RET/gene_level.csv",
+          "sha256": "85e75385d53c4c4a45763e72762be451ab71e021d99e38c8e5bf7fef59d685f7"
+        },
+        {
+          "bytes": 1489540,
+          "path": "artifacts/source/azphewas_panel32/by_gene/ACTC1/gene_level.csv",
+          "sha256": "fc98ca5ab12adced6f87b2939d98a9d41b3a6de7387d94ffd68b126d3daf161b"
+        },
+        {
+          "bytes": 1871686,
+          "path": "artifacts/source/azphewas_panel32/by_gene/MYL2/gene_level.csv",
+          "sha256": "bfce6ec9f9a3705b4ad5ede7dfb1987b31cbeda3c6a6a38d901523c35e413f8e"
+        },
+        {
+          "bytes": 1545577,
+          "path": "artifacts/source/azphewas_panel32/by_gene/MYL3/gene_level.csv",
+          "sha256": "103446c3c73e123f36375851514d4caf9de90ce8c40a88e2e9dae6ae5c1d250b"
+        },
+        {
+          "bytes": 3211472,
+          "path": "artifacts/source/azphewas_panel32/by_gene/FLNC/gene_level.csv",
+          "sha256": "23f226c744029410cf0e0c3a154e88268df5e3dbadb34125cf697a506e8558a5"
+        },
+        {
+          "bytes": 2422661,
+          "path": "artifacts/source/azphewas_panel32/by_gene/LMNA/gene_level.csv",
+          "sha256": "1b9968b461baa831600611f47fb67e47e42a3dba0232958b8943b88c6539801b"
+        },
+        {
+          "bytes": 2560887,
+          "path": "artifacts/source/azphewas_panel32/by_gene/RBM20/gene_level.csv",
+          "sha256": "b7a82b6858107770574ad0581924d73573fa5203c5b1ea2f29ce0826d7a59c3b"
+        },
+        {
+          "bytes": 2877054,
+          "path": "artifacts/source/azphewas_panel32/by_gene/DSP/gene_level.csv",
+          "sha256": "777fb4a2632a4ee06ec3834e476d968fc19befff5f42082ac8a69de24934e084"
+        },
+        {
+          "bytes": 2816969,
+          "path": "artifacts/source/azphewas_panel32/by_gene/PKP2/gene_level.csv",
+          "sha256": "bdaf1e5b548e787c3ac2218afd3f0aa69f0f69aeaf87c2c397c42a8aa9955e38"
+        },
+        {
+          "bytes": 2533301,
+          "path": "artifacts/source/azphewas_panel32/by_gene/DSC2/gene_level.csv",
+          "sha256": "ba02117262706ed868967dfed50a1188cacd841ea1ce2340746bd90d453ca98e"
+        },
+        {
+          "bytes": 2110347,
+          "path": "artifacts/source/azphewas_panel32/by_gene/DSG2/gene_level.csv",
+          "sha256": "0dc93bfde096e51b2d6160f355909dcb60e8c20cee069027ab59644cec01e1a1"
+        },
+        {
+          "bytes": 3112322,
+          "path": "artifacts/source/azphewas_panel32/by_gene/FBN1/gene_level.csv",
+          "sha256": "c29502cffe06fe7efb8198cfc14f7700de7d4ed1777ae8ed580f62c8abf4ca3a"
+        },
+        {
+          "bytes": 1580166,
+          "path": "artifacts/source/azphewas_panel32/by_gene/ACTA2/gene_level.csv",
+          "sha256": "a9d004912b0b2a531eeed12287d66a77d9dd4f60e190bd6d59c3979663507f6b"
+        },
+        {
+          "bytes": 2512928,
+          "path": "artifacts/source/azphewas_panel32/by_gene/SMAD3/gene_level.csv",
+          "sha256": "03ff034d4c6ec9385a0b439501ecbb39282bcc0a9bb0c134809d6e58aa4e6c0a"
+        },
+        {
+          "bytes": 2300969,
+          "path": "artifacts/source/azphewas_panel32/by_gene/TGFBR1/gene_level.csv",
+          "sha256": "2e4eeb966bfc253f52cd681f1079d32431324e59758358f5ccdc8953f9e1f8bd"
+        },
+        {
+          "bytes": 2136020,
+          "path": "artifacts/source/azphewas_panel32/by_gene/TGFBR2/gene_level.csv",
+          "sha256": "f39cc4a04fd1d49e0eb3f2db9a79999bb2642fed09fceb3dff992fd086766142"
+        }
+      ],
+      "table": {
+        "bytes": 78847040,
+        "path": "runs/stage8-panel32/inputs/az_row_universe_panel32_glr.csv",
+        "sha256": "cfc5f6d2ca68865f64ad88ff968c84091d2e3923bab4ed61ccdbb7b0aff34b3d"
+      }
+    },
+    {
+      "binding": {
+        "bytes": 9040,
+        "path": "runs/stage8-panel32/inputs/panel32_variant_level.manifest.json",
+        "sha256": "8df750f496fd0c773b10a60e585af8e6a1d549699c73fbb76edcfd640750e8d0"
+      },
+      "parameters": {
+        "source": "artifacts/source/azphewas_panel32/by_gene/*/variant_level.csv"
+      },
+      "rows": 149377,
+      "sources": [
+        {
+          "bytes": 7515342,
+          "path": "artifacts/source/azphewas_panel32/by_gene/BRCA1/variant_level.csv",
+          "sha256": "5e4661a38387a87fda3d8e97c878cb40adc9d8ce9acb0f64f43dca8fcb467e72"
+        },
+        {
+          "bytes": 11424329,
+          "path": "artifacts/source/azphewas_panel32/by_gene/BRCA2/variant_level.csv",
+          "sha256": "56b9afc9b6196debc14d5cf9c820ab2d74071c5cf4ea194ec06e5e57a7957b6c"
+        },
+        {
+          "bytes": 3980341,
+          "path": "artifacts/source/azphewas_panel32/by_gene/PALB2/variant_level.csv",
+          "sha256": "e9296a257d0904991367f05f06989ef4d40bcf1300c75c293737c730f1dc9618"
+        },
+        {
+          "bytes": 6867087,
+          "path": "artifacts/source/azphewas_panel32/by_gene/LDLR/variant_level.csv",
+          "sha256": "93312e62f658fb52d897de464ed2e3647622645277d873b4ee371978205e468b"
+        },
+        {
+          "bytes": 7316187,
+          "path": "artifacts/source/azphewas_panel32/by_gene/MYBPC3/variant_level.csv",
+          "sha256": "fa7cd5cc64cfe4a65552bdb1eaa4ee9af1d91a8a8d03d842a649ac6236ccf1f4"
+        },
+        {
+          "bytes": 7197792,
+          "path": "artifacts/source/azphewas_panel32/by_gene/MYH7/variant_level.csv",
+          "sha256": "f59a45c74047933113dacf7b86d56be03b600e60e1e3bf9af2bed4630c862315"
+        },
+        {
+          "bytes": 4346518,
+          "path": "artifacts/source/azphewas_panel32/by_gene/HNF1A/variant_level.csv",
+          "sha256": "0a810c727529813bf78ea30a1e93edc55b0aa2bbcf0d2da0b13b5720d3075ec8"
+        },
+        {
+          "bytes": 9466972,
+          "path": "artifacts/source/azphewas_panel32/by_gene/ATM/variant_level.csv",
+          "sha256": "4c23d9d32006c1a871b95569b6083c7c3c5baffb23b313512f843766366d5361"
+        },
+        {
+          "bytes": 3085202,
+          "path": "artifacts/source/azphewas_panel32/by_gene/CHEK2/variant_level.csv",
+          "sha256": "b063f670c94794f31a99af7def0647134bfe3e0420ec3ac548c9b3df09c8d956"
+        },
+        {
+          "bytes": 2530203,
+          "path": "artifacts/source/azphewas_panel32/by_gene/CDH1/variant_level.csv",
+          "sha256": "c454324798b26e20309f30f8bf07b951bcf1a5e3f4341190f695989f7e526086"
+        },
+        {
+          "bytes": 205749,
+          "path": "artifacts/source/azphewas_panel32/by_gene/PTEN/variant_level.csv",
+          "sha256": "58f2f6a756f914dc9e39ab6f2daee30173d262798f4b15f25a86a16d654b6198"
+        },
+        {
+          "bytes": 1226423,
+          "path": "artifacts/source/azphewas_panel32/by_gene/STK11/variant_level.csv",
+          "sha256": "a7864c4efb64ab679a41db088cea75472323f3c6ea69ad446fd6b3b134d8c32d"
+        },
+        {
+          "bytes": 3760091,
+          "path": "artifacts/source/azphewas_panel32/by_gene/RET/variant_level.csv",
+          "sha256": "1255c7006975509218b7c185c13c0c5f7bd3e789c752d23076cef96c9e77abab"
+        },
+        {
+          "bytes": 3804473,
+          "path": "artifacts/source/azphewas_panel32/by_gene/NF1/variant_level.csv",
+          "sha256": "38b41efe83b613de1e5089d5d6440d596eab32b5bea83940809de2e6feff15fc"
+        },
+        {
+          "bytes": 367326,
+          "path": "artifacts/source/azphewas_panel32/by_gene/ACTC1/variant_level.csv",
+          "sha256": "a28b4930dcbb6b09e61b13f4d6fef9351c6316a685d0769dc55277167446a869"
+        },
+        {
+          "bytes": 691943,
+          "path": "artifacts/source/azphewas_panel32/by_gene/MYL2/variant_level.csv",
+          "sha256": "3fb4c5bc08f21039440568776ac832193e00e67cb32edddb0d18a50ef4394e06"
+        },
+        {
+          "bytes": 567445,
+          "path": "artifacts/source/azphewas_panel32/by_gene/MYL3/variant_level.csv",
+          "sha256": "47cb11e5da94ba84ca1a4eacfa04a49a7171962ef4766834a4f3f1a11d6d9d2e"
+        },
+        {
+          "bytes": 10774423,
+          "path": "artifacts/source/azphewas_panel32/by_gene/FLNC/variant_level.csv",
+          "sha256": "909daf693e98fee85d0d6c23395cac6aafa7c4c2b819e8f37c9a79fb521966ad"
+        },
+        {
+          "bytes": 2500167,
+          "path": "artifacts/source/azphewas_panel32/by_gene/LMNA/variant_level.csv",
+          "sha256": "ef6c360cd7751054477aaca7a8f7f36123585e7ec150f05e66d6552379d37f2b"
+        },
+        {
+          "bytes": 3902823,
+          "path": "artifacts/source/azphewas_panel32/by_gene/RBM20/variant_level.csv",
+          "sha256": "b18db5f17db322872857e937afd3ee09e11c1667fd2cb0adec2b1dd852f37478"
+        },
+        {
+          "bytes": 8018544,
+          "path": "artifacts/source/azphewas_panel32/by_gene/DSP/variant_level.csv",
+          "sha256": "9e97b0aadf417c10e10bbc965c61396eafb82f2fc46aebb510649114bbe7cdfb"
+        },
+        {
+          "bytes": 3437104,
+          "path": "artifacts/source/azphewas_panel32/by_gene/PKP2/variant_level.csv",
+          "sha256": "397e116d91eb3f763f9399f92d238d932029886c23b26fad351673d5fc95b504"
+        },
+        {
+          "bytes": 2212784,
+          "path": "artifacts/source/azphewas_panel32/by_gene/DSC2/variant_level.csv",
+          "sha256": "f707ee4e4d0639fdba2bec247207194d830b1964209a5413ec20d2e53970e3c4"
+        },
+        {
+          "bytes": 2832717,
+          "path": "artifacts/source/azphewas_panel32/by_gene/DSG2/variant_level.csv",
+          "sha256": "8284f393604c220aa0c87a92e9963363fa4879b6301cc1611456e8db32fbd5d8"
+        },
+        {
+          "bytes": 2477553,
+          "path": "artifacts/source/azphewas_panel32/by_gene/JUP/variant_level.csv",
+          "sha256": "fbcb32537c0319d437d39f75a3b08327bc1de505aa4e75cc584e3d73f6c34aea"
+        },
+        {
+          "bytes": 5837044,
+          "path": "artifacts/source/azphewas_panel32/by_gene/FBN1/variant_level.csv",
+          "sha256": "439c9a374a918c57f1813c71f8aa12c1d3f8df636a4fa730e5fbef86d2b60346"
+        },
+        {
+          "bytes": 221357,
+          "path": "artifacts/source/azphewas_panel32/by_gene/ACTA2/variant_level.csv",
+          "sha256": "68c92189e3c3d47b6eed2b1b80e00a798243492f0607f69b84cc2db26a0d9c11"
+        },
+        {
+          "bytes": 1269286,
+          "path": "artifacts/source/azphewas_panel32/by_gene/SMAD3/variant_level.csv",
+          "sha256": "07bfe2b954038ceee3a10ca5754ff59afad8c740484cbae7874405cdcce3cf74"
+        },
+        {
+          "bytes": 530504,
+          "path": "artifacts/source/azphewas_panel32/by_gene/TGFBR1/variant_level.csv",
+          "sha256": "2b9a06ce767b6197f86750aacde77ef03d2b65ccd5b180aed37274952eb68890"
+        },
+        {
+          "bytes": 1451084,
+          "path": "artifacts/source/azphewas_panel32/by_gene/TGFBR2/variant_level.csv",
+          "sha256": "acb7d98be4c5112d2ab4b98e22034c378e044e03e7ca3d185db64fbd165338ec"
+        },
+        {
+          "bytes": 30630559,
+          "path": "artifacts/source/azphewas_panel32/by_gene/PKD1/variant_level.csv",
+          "sha256": "2d7c7cc4859ab5d1ca5c1d1dea064a57f560e923723c758121f94b7bfdfd8cb7"
+        },
+        {
+          "bytes": 583945,
+          "path": "artifacts/source/azphewas_panel32/by_gene/GLA/variant_level.csv",
+          "sha256": "74ac804b63a2cd10b9409dc7ec1f39a59f9ceccb7bb141fe7a2eae0acdcea684"
+        }
+      ],
+      "table": {
+        "bytes": 167111978,
+        "path": "runs/stage8-panel32/inputs/panel32_variant_level.csv",
+        "sha256": "eb0ff314de01d9b65b64460666cd657fb936f146695c058753f11b0e03d14620"
+      }
+    }
+  ],
+  "stage8_scoring_run": {
+    "allowed_use": "manuscript_facing_empirical_assay",
+    "analysis_status": "locked_full_panel_manuscript_assay",
+    "anchor_policy": "runs/stage8-panel32/generated_configs/full_panel_stage8/anchor_policy.yaml",
+    "clinical_assay_tables": "runs/stage8-panel32/full_panel_stage8/summary/clinical_assay_tables",
+    "clinvar_status_tsv": "",
+    "dyads": "runs/stage8-panel32/generated_configs/full_panel_stage8/dyads.yaml",
+    "generated_config_manifest": "runs/stage8-panel32/full_panel_stage8/generated_config_manifest.json",
+    "inputs": {
+      "clinvar_anchor_carriers": null,
+      "clinvar_status_tsv": null,
+      "row_universe": {
+        "path": "runs/stage8-panel32/inputs/az_row_universe_panel32_glr.csv",
+        "rows": 190910,
+        "sha256": "cfc5f6d2ca68865f64ad88ff968c84091d2e3923bab4ed61ccdbb7b0aff34b3d"
+      },
+      "scoring_policies": {
+        "path": "config/stage8/scoring_policies.yaml",
+        "sha256": "d44091505064fd210a90764a30d8fc13fbb80fc9ada5cb904798c25c4527b7a0"
+      },
+      "variant_level": {
+        "path": "runs/stage8-panel32/inputs/panel32_variant_level.csv",
+        "rows": 149377,
+        "sha256": "eb0ff314de01d9b65b64460666cd657fb936f146695c058753f11b0e03d14620"
+      }
+    },
+    "output_dir": "runs/stage8-panel32/full_panel_stage8",
+    "panel_scope": "panel32_A_B_C_integrated_burden_and_variant_where_available",
+    "panel_summary": {
+      "domain_rollup": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_domain_rollup.csv",
+      "manifest": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_manifest.json",
+      "summary_table": "runs/stage8-panel32/full_panel_stage8/summary/full_panel_summary_table.csv"
+    },
+    "parent_run": "candidate_ab_stage8",
+    "row_universe": "runs/stage8-panel32/inputs/az_row_universe_panel32_glr.csv",
+    "run_name": "full_panel_stage8",
+    "scoring_policies": "config/stage8/scoring_policies.yaml",
+    "variant_level": "runs/stage8-panel32/inputs/panel32_variant_level.csv"
+  },
+  "status": "CANONICAL_FREEZE_CHAIN_DOCUMENTED_REGENERATION_NOT_EXECUTED",
+  "unresolved_earlier_source_paths": [
+    "artifacts/source/azphewas_panel32/variant_level/genes/ACTA2.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/ACTC1.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/ATM.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/CDH1.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/CHEK2.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/DSC2.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/DSG2.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/DSP.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/FBN1.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/FLNC.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/GLA.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/JUP.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/LMNA.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/MYL2.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/MYL3.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/NF1.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/PKD1.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/PKP2.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/PTEN.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/RBM20.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/RET.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/SMAD3.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/STK11.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/TGFBR1.csv",
+    "artifacts/source/azphewas_panel32/variant_level/genes/TGFBR2.csv"
+  ]
+}

@@ -283,6 +283,20 @@ def check_receipts(root, entries):
     require(required_documents <= {r['path'] for r in paper['protected_artifacts']}, 'reviewed documents omitted')
 
 
+REPRODUCIBILITY_SOURCE = '3777f13af8ad9d2558c7a28f75d272a257e805b7'
+REPRODUCIBILITY_FILES = {'REPRODUCIBILITY.md': 'd7d5133de5d5488940b10ca3d0e648391e17d79b0f9c5156c321b27be48de7df', 'docs/reproducibility/RESTORE.md': 'b040b8a5eb97395d382200ab7db80a0f7f48f5b34158d9bb028d0df687e8e673', 'release/reproducibility/regeneration-contract.json': '5719cae6c5ff6a31b457801906e5cd9e1cbf3eb15ea2513b83182d6d3fb1c8d5', 'release/reproducibility/display-audit.json': 'f2c2f429028bbf75e533d2cf6db703a63874ad7b32c53479654553a810cf9976', 'release/reproducibility/execution-environment.json': '0f86b105abbd8ba5ce2261fb709e568919b8e675b87d4c00fa84e03b4e36f9fe', 'scripts/release/verify_source_snapshot.py': '968e98dd8e35451e1493dd192860be1942b954517725f1a43252f820315db496', 'tests/test_verify_source_snapshot.py': 'b8ca0ed4ffcd64954c15fa28e425585dc4be0fbd1c0167f6a91435045c85e547'}
+
+
+def check_reproducibility(root):
+    for path, expected in REPRODUCIBILITY_FILES.items():
+        require(digest(read_bytes(root, path)) == expected,
+                'reviewed reproducibility material differs: ' + path)
+    contract = read_json(root, 'release/reproducibility/regeneration-contract.json')
+    require(contract['scientific_recomputation'] is False and
+            contract['public_archive_accession'] is None and
+            contract['raw_response_completeness'] == 'NOT_ESTABLISHED',
+            'reproducibility scope falsely promoted')
+
 def verify(root):
     root = root.resolve()
     manifest = read_json(root, 'PUBLIC_RELEASE_MANIFEST.json')
@@ -307,6 +321,12 @@ def verify(root):
     for r in mapped:
         require(r['private_repository'] == PRIVATE_REPO and re.fullmatch('[0-9a-f]{40}', r['private_source_sha']) and
                 (r['private_source_sha'] in {BASELINE, FORMAL, source_map['publication_tooling_source']} or
+                 (r['private_source_sha'] == REPRODUCIBILITY_SOURCE and
+                  source_map.get('reproducibility_source') == REPRODUCIBILITY_SOURCE and
+                  r['public_destination_path'] in REPRODUCIBILITY_FILES) or
+                 (r['private_source_sha'] == source_map.get('reproducibility_tooling_source') and
+                  r['public_destination_path'] in {'scripts/release/public_formal.py',
+                                                  'tests/test_reproducibility_public.py'}) or
                  (r['private_source_sha'] == source_map.get('presentation_polish_source') and
                   r['public_destination_path'] in PRESENTATION_FILES) or
                  (r['private_source_sha'] == source_map.get('presentation_tooling_source') and
@@ -355,6 +375,7 @@ def verify(root):
         actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and
                   not set(p.relative_to(root).parts) & {'.pytest_cache', '__pycache__'}}
         require(actual == set(paths), 'publication archive tree differs')
+    check_reproducibility(root)
     entries = check_registry(root)
     check_receipts(root, entries)
     return {'status': 'PUBLIC_FORMAL_INTEGRITY_PASS', 'files': len(paths), 'theorems': 51, 'definitions': 20,
