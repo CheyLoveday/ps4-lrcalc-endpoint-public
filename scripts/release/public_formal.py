@@ -39,6 +39,31 @@ A3_EVIDENCE = {'manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf'
     'formal/public-assurance/historical-provenance-applicability.json'}
 
 
+# Exact reviewed presentation derivative; historical receipts remain immutable.
+PRESENTATION_QA = 'release/presentation-polish/qa.json'
+PRESENTATION_QA_SHA256 = '37f47d61225c7ce724766ae7bd36f29af815f3319f1454a26f2e862e4009efc8'
+PRESENTATION_FILES = {'README.md', 'manuscript/versions/medrxiv/final/supplementary_material.pdf', 'manuscript/versions/medrxiv/final/supplementary_material.docx', 'manuscript/supplementary/supplementary_material.md', 'manuscript/versions/medrxiv/final/supplementary_material.html', 'PUBLIC_FORMAL_ASSURANCE.md', 'MATHEMATICAL_MAP.md', 'manuscript/theorem_to_figure_map.md', 'PUBLICATION_COMPANION.md'}
+PRESENTATION_OLD = {'manuscript/versions/medrxiv/final/supplementary_material.docx': {'bytes': 1519455, 'sha256': '9d416468808765d5518deb35d7906284bd2c87362529e134682f569660987afd'}, 'manuscript/versions/medrxiv/final/supplementary_material.pdf': {'bytes': 2098992, 'sha256': 'd61fd3c9d5ee4c2cf3019c2bee0cdea88f8a2653da51809442fd53ea7b4a9464'}}
+PRESENTATION_DOCUMENTS = {'manuscript/versions/medrxiv/final/supplementary_material.pdf': {'bytes': 2205328, 'sha256': '498cd26138e33246d5f30cdb7695b6325ca390b3b7423a02b1f2106247043b56', 'pages': 36}, 'manuscript/versions/medrxiv/final/supplementary_material.docx': {'bytes': 1523781, 'sha256': '043d78e147d7269c9453c4cbd3a07f11d0888f7634f5bf11ecec0eb7dc851515'}, 'manuscript/versions/medrxiv/final/supplementary_material.html': {'bytes': 2640729, 'sha256': '6130e71bf8dcbfa28217feabe7b49feb1048461c4606b3680d6261a948c324f6'}}
+
+
+def presentation_documents(root):
+    if root is None or not (root / PRESENTATION_QA).exists():
+        return {}
+    raw = read_bytes(root, PRESENTATION_QA)
+    require(digest(raw) == PRESENTATION_QA_SHA256, 'presentation qualification differs')
+    review = loads(raw)
+    require(review['status'] == 'PRESENTATION_ONLY_DOCUMENTS_PASS' and
+            review['documents'] == PRESENTATION_DOCUMENTS and
+            review['author_approval'] is False and review['publication_approval'] is False,
+            'presentation authority/identity differs')
+    for path, expected in PRESENTATION_DOCUMENTS.items():
+        content = read_bytes(root, path)
+        require(len(content) == expected['bytes'] and digest(content) == expected['sha256'],
+                'reviewed presentation document differs: ' + path)
+    return PRESENTATION_DOCUMENTS
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -243,9 +268,16 @@ def check_receipts(root, entries):
         'nanoda': 'f67473ba5f9397266f89c7852082c9c914b5d219'}, 'checker pins differ')
     paper = report('paper-preservation')
     require(paper['status'] == 'PASS' and paper['baseline_commit'] == BASELINE, 'paper preservation differs')
+    presentation = presentation_documents(root)
     for r in paper['protected_artifacts'] + paper['specifications']:
+        expected = r
+        if r['path'] in presentation:
+            require({k:r[k] for k in ('bytes','sha256')} == PRESENTATION_OLD[r['path']],
+                    'historical paper receipt changed')
+            expected = presentation[r['path']]
         raw = read_bytes(root, r['path'])
-        require(len(raw) == r['bytes'] and digest(raw) == r['sha256'], 'protected public paper differs')
+        require(len(raw) == expected['bytes'] and digest(raw) == expected['sha256'],
+                'protected public paper differs')
     required_documents = {'manuscript/versions/medrxiv/final/' + stem + ext
         for stem in ('main_manuscript', 'supplementary_material') for ext in ('.pdf', '.docx')}
     require(required_documents <= {r['path'] for r in paper['protected_artifacts']}, 'reviewed documents omitted')
@@ -275,6 +307,14 @@ def verify(root):
     for r in mapped:
         require(r['private_repository'] == PRIVATE_REPO and re.fullmatch('[0-9a-f]{40}', r['private_source_sha']) and
                 (r['private_source_sha'] in {BASELINE, FORMAL, source_map['publication_tooling_source']} or
+                 (r['private_source_sha'] == source_map.get('presentation_polish_source') and
+                  r['public_destination_path'] in PRESENTATION_FILES) or
+                 (r['private_source_sha'] == source_map.get('presentation_tooling_source') and
+                  r['public_destination_path'] in {'scripts/release/public_formal.py',
+                                                  'scripts/release/public_package.py',
+                                                  'tests/test_presentation_polish.py'}) or
+                 (r['private_source_sha'] == source_map.get('presentation_evidence_source') and
+                  r['public_destination_path'] == PRESENTATION_QA) or
                  (r['private_source_sha'] == source_map.get('a3_tooling_source') and
                   r['public_destination_path'] in A3_TOOLING) or
                  (r['private_source_sha'] == source_map.get('a3_evidence_source') and

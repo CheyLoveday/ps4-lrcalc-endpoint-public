@@ -21,7 +21,11 @@ DOCUMENTS = {
 
 
 def check_identities(root):
-    for name, record in DOCUMENTS.items():
+    presentation = gate.presentation_documents(root)
+    documents = {name: dict(row) for name, row in DOCUMENTS.items()}
+    if presentation:
+        documents['supplementary_material.pdf'] = presentation[HOME + 'supplementary_material.pdf']
+    for name, record in documents.items():
         raw = gate.read_bytes(root, HOME + name)
         gate.require(len(raw) == record['bytes'] and gate.digest(raw) == record['sha256'], 'PDF identity differs')
     review = gate.read_json(root, 'formal/public-assurance/formal-report-review.json')
@@ -31,7 +35,7 @@ def check_identities(root):
                  'false report approval')
     gate.require([p['page'] for p in review['pages']] == list(range(1, 23)) and
                  all(p['result'] == 'PASS' for p in review['pages']), 'incomplete P1 page review')
-    return {'status': 'EXACT_THREE_PDF_IDENTITIES_PASS', 'documents': DOCUMENTS,
+    return {'status': 'EXACT_THREE_PDF_IDENTITIES_PASS', 'documents': documents,
             'report_page_review': 'A3_DERIVATIVE_ALL_PAGES_AND_P1_RASTER_IDENTITY_CHECKED', 'author_approval': False}
 
 
@@ -42,7 +46,7 @@ def verify(root):
         expected_title='Formal-assurance report v1', expected_author='Codex',
         required_headings=('Scope and conclusion',))
     reports = [pair['main_pdf'], pair['supplement_pdf'], formal]
-    gate.require(all(report['pages'] == DOCUMENTS[name]['pages'] for name, report in zip(DOCUMENTS, reports)),
+    gate.require(all(report['pages'] == identities['documents'][name]['pages'] for name, report in zip(identities['documents'], reports)),
                  'PDF page count differs')
     failures = pair['hard_fail_count'] + formal['hard_fail_count']
     return {'schema_id': 'ps4lr_public_package_check_v1', 'status': 'PASS' if not failures else 'FAIL',
