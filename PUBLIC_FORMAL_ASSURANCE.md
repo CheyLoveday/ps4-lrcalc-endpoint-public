@@ -1,13 +1,13 @@
 # Standalone PS4-LR publication-source candidate
 
-This is a curated clean-history repository, not a public copy of the private
-development checkout. Scientific source/documents are frozen at private source
-`95d7b0ea53b1557b40fd9aee74d0898b88611644`; formal source and assurance closeout
-are frozen at `64ef51474451fd72dc166a978bee43c5c97dc2d0`. Every transferred file's
-exact origin, licence class, eligibility, original/exported hash and any
-transformation is in `PUBLIC_SOURCE_MAP.json`. Private history, working plans,
-agent instructions, operational logs, credentials, restricted rows, cloud caches
-and compiled Lean/tool outputs are not included.
+This standalone publication companion contains the frozen mathematical source
+and scoped assurance projections. The [public source map](PUBLIC_SOURCE_MAP.json)
+binds exact source identities, licence classes, eligibility and transformations.
+The [mathematical map](MATHEMATICAL_MAP.md) connects reader-facing names with
+claim IDs, exact declarations, hypotheses and source modules. The
+[formal-assurance PDF](manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf)
+is the successor exposition; source and receipt verification remain distinct
+from independent review and author approval.
 
 ## Verify without rebuilding
 
@@ -63,13 +63,19 @@ this export does not grant new rights or include individual-level/source rows.
 
 ## Publication state
 
-The reviewed main/supplement PDF/DOCX and scientific source are not regenerated.
+The reviewed main-manuscript and formal-assurance PDFs remain byte-identical.
+The scientific supplement is a bounded presentation derivative in S2/S3/S6/S8;
+its equations, existing scientific prose, citations, tables and figures are
+preserved. Document qualification is separate from formal assurance.
 The human appendix is preserved as historical, including its earlier human-only
 A11.5/B2 labels; the separate later evidence supersedes those assurance labels,
 not the scientific statements. Historical appendix documents are under
 `manuscript/appendices/historical/`. They are not the successor formal report.
 
-P0 prepares this source candidate. P1's successor formal-assurance PDF and P2's
-exact-document/public-clone gates remain outstanding. Final author approval,
-release locking/tagging, submission, posting and public visibility are P3/P4.
-No tag, DOI, publication acceptance or public availability is asserted here.
+P1's successor formal-assurance report and P2 qualification are complete for
+their recorded exact baseline. The presentation-only derivative has focused
+scope/document/package checks; no fresh full P2 run is claimed. P3 package
+preparation and final author approval are separate; author review remains
+pending. Upload, portal readback, proof inspection, tagging, submission,
+posting and public visibility remain pending. No tag, DOI, publication
+acceptance or public availability is asserted here.

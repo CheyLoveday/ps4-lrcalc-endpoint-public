@@ -1,0 +1,294 @@
+{
+  "exact_table_zero_displays": [
+    {
+      "block": "supplementary_table_1",
+      "display": "0.0000",
+      "field": "pr_tier_plug_lt_fixed",
+      "positive_hidden": false,
+      "raw_value": 0.0,
+      "row": 3
+    },
+    {
+      "block": "supplementary_table_1",
+      "display": "0.0000",
+      "field": "pr_tier_plug_lt_fixed",
+      "positive_hidden": false,
+      "raw_value": 0.0,
+      "row": 4
+    },
+    {
+      "block": "supplementary_table_1",
+      "display": "0.0000",
+      "field": "pr_tier_plug_lt_fixed",
+      "positive_hidden": false,
+      "raw_value": 0.0,
+      "row": 5
+    },
+    {
+      "block": "supplementary_table_2",
+      "display": "0.0000",
+      "field": "pr_tier_plug_gt_fixed",
+      "positive_hidden": false,
+      "raw_value": 0.0,
+      "row": 2
+    },
+    {
+      "block": "supplementary_table_3",
+      "display": "0.0000",
+      "field": "pr_tier_plug_gt_fixed",
+      "positive_hidden": false,
+      "raw_value": 0.0,
+      "row": 4
+    },
+    {
+      "block": "supplementary_table_3",
+      "display": "0.0000",
+      "field": "pr_tier_plug_lt_fixed",
+      "positive_hidden": false,
+      "raw_value": 0.0,
+      "row": 6
+    },
+    {
+      "block": "supplementary_table_3",
+      "display": "0.0000",
+      "field": "pr_tier_plug_lt_fixed",
+      "positive_hidden": false,
+      "raw_value": 0.0,
+      "row": 7
+    },
+    {
+      "block": "supplementary_table_3",
+      "display": "0.0000",
+      "field": "pr_tier_plug_lt_fixed",
+      "positive_hidden": false,
+      "raw_value": 0.0,
+      "row": 8
+    }
+  ],
+  "failures": [],
+  "figure_legends": [
+    {
+      "body_words_whitespace_rule": 113,
+      "figure": 1,
+      "journal_format_advisory_ge_250": false,
+      "journal_format_advisory_ge_300": false,
+      "medrxiv_blocker": false,
+      "title": "Observed-count-dependent shift in PS4 evidence cutoffs."
+    },
+    {
+      "body_words_whitespace_rule": 111,
+      "figure": 2,
+      "journal_format_advisory_ge_250": false,
+      "journal_format_advisory_ge_300": false,
+      "medrxiv_blocker": false,
+      "title": "Finite-sample conditions where cutoff shifts change PS4 evidence strength."
+    },
+    {
+      "body_words_whitespace_rule": 124,
+      "figure": 3,
+      "journal_format_advisory_ge_250": false,
+      "journal_format_advisory_ge_300": false,
+      "medrxiv_blocker": false,
+      "title": "PS4 evidence disagreement by target OR placement and Tavtigian cutpoint proximity."
+    },
+    {
+      "body_words_whitespace_rule": 99,
+      "figure": 4,
+      "journal_format_advisory_ge_250": false,
+      "journal_format_advisory_ge_300": false,
+      "medrxiv_blocker": false,
+      "title": "Lower-OR-comparator versus pathogenic-enrichment cutoff drivers of PS4 evidence disagreement."
+    },
+    {
+      "body_words_whitespace_rule": 305,
+      "figure": 5,
+      "journal_format_advisory_ge_250": true,
+      "journal_format_advisory_ge_300": true,
+      "medrxiv_blocker": false,
+      "title": "Clinical PS4 evidence-cutoff shift grid on a shared LR scale."
+    }
+  ],
+  "frozen_documents_changed": false,
+  "generated_table_embeds": [
+    {
+      "block": "main_table_2",
+      "manuscript": "manuscript/versions/medrxiv/main_manuscript.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.md"
+    },
+    {
+      "block": "main_table_3",
+      "manuscript": "manuscript/versions/medrxiv/main_manuscript.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.md"
+    },
+    {
+      "block": "supplementary_table_1",
+      "manuscript": "manuscript/supplementary/supplementary_material.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/exact_target_top_cells.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/exact_target_top_cells.md"
+    },
+    {
+      "block": "supplementary_table_2",
+      "manuscript": "manuscript/supplementary/supplementary_material.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/exact_neutral_top_cells.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/exact_neutral_top_cells.md"
+    },
+    {
+      "block": "supplementary_table_3",
+      "manuscript": "manuscript/supplementary/supplementary_material.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/exact_ranked_cells.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/exact_ranked_cells.md"
+    },
+    {
+      "block": "supplementary_table_4",
+      "manuscript": "manuscript/supplementary/supplementary_material.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.md"
+    },
+    {
+      "block": "supplementary_table_5",
+      "manuscript": "manuscript/supplementary/supplementary_material.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/full_endpoint_component_decomposition.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/full_endpoint_component_decomposition.md"
+    },
+    {
+      "block": "supplementary_table_6",
+      "manuscript": "manuscript/supplementary/supplementary_material.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/numerical_stability_validation.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/numerical_stability_validation.md"
+    },
+    {
+      "block": "supplementary_table_9",
+      "manuscript": "manuscript/supplementary/supplementary_material.md",
+      "match": true,
+      "source_json": "runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.json",
+      "source_markdown": "runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.md"
+    }
+  ],
+  "input_bindings": [
+    {
+      "bytes": 35237,
+      "path": "manuscript/versions/medrxiv/main_manuscript.md",
+      "sha256": "1fbd6007ec917d2a58c9bdedc67a5a30e900518321839296aa71e1902155979d"
+    },
+    {
+      "bytes": 1293,
+      "path": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.md",
+      "sha256": "4301e347a544c9a77cd7c250485b6b5de2759689f1711cc7ff788832276bdc61"
+    },
+    {
+      "bytes": 11978,
+      "path": "runs/stage9-manuscript-checks/tables/target_rule_sensitivity.json",
+      "sha256": "6ef20eb8ac2bc025cc87ad4f9183b36b07dd736e906dc63ac9befb60ac3f09bc"
+    },
+    {
+      "bytes": 906,
+      "path": "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.md",
+      "sha256": "235802df284598a71f3c471fb3e2d04513d87fbb5d48b5e56547d780c93ac36d"
+    },
+    {
+      "bytes": 8681,
+      "path": "runs/stage9-manuscript-checks/tables/endpoint_component_decomposition.json",
+      "sha256": "ebbc15edf1d6d424b8e73244f1b6ac526dc0afca9ce7032477efe0e69544cb3a"
+    },
+    {
+      "bytes": 61182,
+      "path": "manuscript/supplementary/supplementary_material.md",
+      "sha256": "03600be768185d0a0f09071e29e23d499ef5dfd97c45653595ff96fbf14c402b"
+    },
+    {
+      "bytes": 1644,
+      "path": "runs/stage9-manuscript-checks/tables/exact_target_top_cells.md",
+      "sha256": "e69c97120a2b92b9f021f5db85f115c2d3e2dcae59399c62dbdfe36da586707b"
+    },
+    {
+      "bytes": 4495,
+      "path": "runs/stage9-manuscript-checks/tables/exact_target_top_cells.json",
+      "sha256": "ff2ccfdb13b82ef60213b0042b57878063c2599ab3c9acd0a726d017349562a0"
+    },
+    {
+      "bytes": 1610,
+      "path": "runs/stage9-manuscript-checks/tables/exact_neutral_top_cells.md",
+      "sha256": "c932d9503618108c4d4bb7ce3607fce700b48e1f5a63e24522534fe7831c29f5"
+    },
+    {
+      "bytes": 4526,
+      "path": "runs/stage9-manuscript-checks/tables/exact_neutral_top_cells.json",
+      "sha256": "9b9fe6616ba815bb1a28922daf35bae9678d4ab06e8a5d5dae75d9502ccd3784"
+    },
+    {
+      "bytes": 2085,
+      "path": "runs/stage9-manuscript-checks/tables/exact_ranked_cells.md",
+      "sha256": "dc574e86049367241e7299ff5086a9788302f2139b24183c6764389187aa89bd"
+    },
+    {
+      "bytes": 5904,
+      "path": "runs/stage9-manuscript-checks/tables/exact_ranked_cells.json",
+      "sha256": "a1ce2eb6925785bcfdc0cb126b052005da7762c1fe5f4013c1993dc8fb65d61f"
+    },
+    {
+      "bytes": 2368,
+      "path": "runs/stage9-manuscript-checks/tables/full_endpoint_component_decomposition.md",
+      "sha256": "a787bd29ab8f826028620f55413659cd99b8733ae878983ce73fbef6f9ab348c"
+    },
+    {
+      "bytes": 5105,
+      "path": "runs/stage9-manuscript-checks/tables/full_endpoint_component_decomposition.json",
+      "sha256": "b6103581af8a90f2a44c76cb8cad82c802a09df5352f0a80c632c163f4394cd1"
+    },
+    {
+      "bytes": 312,
+      "path": "runs/stage9-manuscript-checks/tables/numerical_stability_validation.md",
+      "sha256": "b3923519fd88d23ee63e0db061535747cbfdb8ba5ead84d6d70c842a5d1cbd99"
+    },
+    {
+      "bytes": 680,
+      "path": "runs/stage9-manuscript-checks/tables/numerical_stability_validation.json",
+      "sha256": "e0baa6bf1cf64381b05782a2380086df56998d7abf835aaeddaf82694a986ab4"
+    },
+    {
+      "bytes": 11164,
+      "path": "runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.md",
+      "sha256": "fa68256e273cd90d97078541d52f865c1f4303fbc81c4f716974fcbac1a694f0"
+    },
+    {
+      "bytes": 113629,
+      "path": "runs/stage9-manuscript-checks/tables/clinical_endpoint_grid.json",
+      "sha256": "7773d050e3c73794b5ac2ad44af0e7f7718a1501b7648995ecd8566675d18404"
+    },
+    {
+      "bytes": 28297,
+      "path": "runs/contract-check/quantities/quantities.json",
+      "sha256": "1c1e950e8fda25827ae22dffb883a7d76c2f3264db71584235b4fbd9f147df9b"
+    },
+    {
+      "bytes": 28297,
+      "path": "runs/stage7-analysis-package/quantities/quantities.json",
+      "sha256": "1c1e950e8fda25827ae22dffb883a7d76c2f3264db71584235b4fbd9f147df9b"
+    },
+    {
+      "bytes": 5883,
+      "path": "manuscript/figure_captions.md",
+      "sha256": "c7982f9e497bf14d59df59fe63b2dafb9255dd23fec87d4a5eebca50ebc40862"
+    }
+  ],
+  "schema_id": "ps4lr_static_publication_display_audit_v1",
+  "scientific_recomputation": false,
+  "scope_limit": "Checks every generated table block, exact-table displayed result and primary quantity zero display. Prose numbers, mathematical constants and figure pixels retain their prior reviewed provenance; this static check is not an exhaustive rederivation of every visible number or a new visual review.",
+  "status": "PASS_FOR_CHECKED_SURFACES",
+  "tiny_probability_edge": {
+    "detected_by_audit": true,
+    "existing_four_dp_display": "0.0000",
+    "frozen_documents_changed": false,
+    "input": 1e-08
+  }
+}

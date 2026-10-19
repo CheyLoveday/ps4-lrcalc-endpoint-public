@@ -1,23 +1,36 @@
 # PS4-LRCalc Endpoint Analysis
 
-This repository is a deterministic publication workspace for the PS4-LR
-observed-count-dependent cutoff analysis. The current build produces a reviewable
-analytical evidence package: ordered methods/results/discussion units, figure
-generation, theorem crosswalks, and reproducibility metadata from a single
-run-centric Snakemake pipeline.
+Observed-count-dependent cutoffs can change criterion-level PS4 evidence
+strength relative to the fixed-cutoff reference under the same likelihood.
+This publication companion separates conditional algebra, finite statistical
+computation, empirical sensitivity and numerical audit evidence. It does not
+estimate final variant classifications, patient outcomes or population harm.
+
+## Start here
+
+| Route | Read |
+| --- | --- |
+| Paper and supplements | [Main PDF](manuscript/versions/medrxiv/final/main_manuscript.pdf), [scientific supplement PDF](manuscript/versions/medrxiv/final/supplementary_material.pdf), [formal-assurance PDF](manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf) |
+| Reader guide and limitations | [Publication companion](PUBLICATION_COMPANION.md) |
+| Mathematical names and exact source | [Mathematical map](MATHEMATICAL_MAP.md) |
+| Results | [Results locator](RESULTS.md) |
+| Reproduction | [Reproduction guide](REPRODUCE.md) |
+| Scoped formal assurance | [Formal assurance](PUBLIC_FORMAL_ASSURANCE.md) |
+| Variables and data boundary | [Data dictionary](DATA_DICTIONARY.md) |
+
 
 Scope: the target is the observed-noncarrier endpoint formulation described in
 [Rowlands et al. (2024)](https://doi.org/10.1136/jmg-2024-110034). It does not
 analyse the public updated-thresholds implementation documented by the later
 [Allen et al. (2026)](https://doi.org/10.64898/2026.05.13.26353095) application.
 
-Status: private medRxiv release candidate. The generated baseline is not stored
-in the clean release repository; `make reproduce` rebuilds it under
-`runs/contract-check/`. Release readiness is gated by `make reproduce`,
-`make verify-integrity`, `make test`, `make release-hygiene`, the manuscript
-checks, and the author's final scientific and declaration review. Stage 6 atlas
-quantities and the permitted aggregate Stage 8 empirical summaries feed the
-same canonical numeric registry as the Stage 5 sweep.
+Status: **private candidate; P2-qualified baseline; P3 author review pending**.
+The presentation-only derivative receives focused scope/document/package checks;
+historical P2 qualification remains attached to the exact baseline candidate.
+No tag, DOI, public release or submission exists. See the
+[publication companion](PUBLICATION_COMPANION.md#publication-state) for the
+current boundary. The generated analytical baseline is rebuilt separately under
+`runs/contract-check/`; it is not required for reading the reviewed PDFs.
 
 Author: Dr Chey Loveday, Overdog.AI LTD
 ([ORCID 0000-0002-2291-372X](https://orcid.org/0000-0002-2291-372X)).

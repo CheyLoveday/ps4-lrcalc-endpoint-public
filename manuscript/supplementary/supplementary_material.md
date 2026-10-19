@@ -56,6 +56,16 @@ Here \(p_x\) is the lower cutoff of the pathogenic-enrichment region \(OR\ge x\)
 
 ## Supplementary Methods S2. Fixed-cutoff derivation
 
+<!-- BEGIN PRESENTATION S2:neutral-name -->
+**Neutral expected-table identity** (`LEAN_CHECKED`; `PS4LR-NULL-001`).
+**ASSUME** the total, carrier count, both study-group totals and noncarrier
+total are nonzero for the rational identity; the statistical table domain
+below is stronger. **PROVE** that the neutral expected table recovers the
+neutral odds ratio.
+
+1. Substitute the neutral expected cells.
+
+<!-- END PRESENTATION S2:neutral-name -->
 At the neutral boundary, the carrier-case probability in a fully expected table is
 
 \[
@@ -73,6 +83,19 @@ d_0=N_2-n(1-\pi).
 
 Substitution into \(OR=a_0d_0/(b_0c_0)\) gives \(OR=1\). The fixed lower-OR cutoff is therefore \(p_0^\ast=\pi\).
 
+<!-- BEGIN PRESENTATION S2:quadratic-name -->
+**QED** for the neutral identity (`expected_null_or_one` in
+[NullBoundary.lean](../../formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean)).
+
+**Fixed-cutoff quadratic equivalence** (`LEAN_CHECKED`;
+`PS4LR-QUADRATIC-001`). **ASSUME** the expected-table denominator factors
+are nonzero. This algebraic equivalence needs no ordering conclusion.
+**PROVE** the displayed equivalence by clearing that denominator; the following
+paragraph retains the stronger valid-table domain used for score comparison.
+
+2. Construct the expected table and clear its denominator.
+
+<!-- END PRESENTATION S2:quadratic-name -->
 For the score comparison, assume a valid nondegenerate table: \(N_1,N_2>0\), \(0<n<N=N_1+N_2\), \(0\leq a\leq N_1\), and \(0\leq b\leq N_2\). For target odds ratio \(x>1\), the fully expected table at carrier-case probability \(p\) is
 
 \[
@@ -98,12 +121,47 @@ n(x-1)p^2-
 xN_1=0.
 \]
 
+<!-- BEGIN PRESENTATION S2:root-name -->
+**QED** for the equivalence (`fixed_boundary_quadratic` in
+[FixedBoundary.lean](../../formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean)).
+
+**Admissible-root result** (`LEAN_CHECKED`). **ASSUME** the separate domains
+stated in the next paragraph: positive study totals and positive target for
+polynomial existence; the stated stronger conditions for uniqueness and
+second-root ordering. **PROVE** the respective root conclusions.
+
+3. Separate the neutral linear specialisation from polynomial existence,
+uniqueness and ordering.
+
+<!-- END PRESENTATION S2:root-name -->
 At \(x=1\), the equation reduces to \(Np-N_1=0\), so \(p=\pi\). For the quadratic itself, positive study totals and \(x>0\) give a root strictly inside \((0,1)\). Under the stated valid-table conditions and \(x>1\), that root is unique in \((0,1)\). A distinct second real root is greater than 1, making the interior root the smaller root and the only admissible probability cutoff.
 
+<!-- BEGIN PRESENTATION S2:root-qed -->
+**QED.** The neutral specialisation is `quadratic_at_one_eq_pi`;
+`root_exists_in_unit_interval`, `root_unique_in_unit_interval` and
+`root_other_gt_one` are in
+[RootProperties.lean](../../formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean)
+(`PS4LR-ROOT-EXISTS-001`, `PS4LR-ROOT-UNIQUE-001`, `PS4LR-ROOT-ORDER-001`).
+Polynomial existence does not itself require a positive carrier count or a
+positive noncarrier total. Positive cells and target recovery have their own
+conditions, retained in S8. These are exact algebraic results, not a guarantee
+for floating-point root selection or an independent target-selection rule.
+
+<!-- END PRESENTATION S2:root-qed -->
 The fixed-cutoff property is conditional. For fixed \((N_1,N_2,n,x)\), the cutoff contains neither \(a\) nor \(b\), although the scored allocation varies in the carrier-conditional likelihood. If \(x\) is estimated from the same row, target selection remains data-derived even though the cutoff equation no longer contains the scored allocation once \(x\) is held fixed. An observation-dependent region therefore requires a separately specified selection and calibration rule; this analysis does not reinterpret the published integrated score as a simple-hypothesis likelihood ratio or as a Bayes factor with normalized regional priors.
 
 ## Supplementary Methods S3. Mixed-table validation argument
 
+<!-- BEGIN PRESENTATION S3:mixed-name -->
+**Mixed-table cancellation identity** (`LEAN_CHECKED`; `PS4LR-MIXED-001`).
+**ASSUME** the local positive domain in the next paragraph; the rational
+theorem itself needs only the stated cancellation factors to be nonzero.
+**PROVE** recovery of the target inside the mixed construction.
+
+1. Construct the carrier cells from the implemented cutoff and retain the
+observed noncarrier cells.
+
+<!-- END PRESENTATION S3:mixed-name -->
 For the cancellation below, assume \(n>0\), \(c>0\), \(d>0\), and \(x>0\). These local conditions ensure that the implemented cutoff lies in \((0,1)\) and the mixed-table odds-ratio denominator is nonzero. The Rowlands et al. (2024) validation check constructs expected carrier cells from the implemented target cutoff while retaining the observed non-carrier cells:
 
 \[
@@ -113,6 +171,11 @@ c_{\mathrm{mix}}=c,\qquad
 d_{\mathrm{mix}}=d.
 \]
 
+<!-- BEGIN PRESENTATION S3:mixed-substitute -->
+2. Substitute the same cutoff in the mixed odds ratio and cancel the
+nonzero factors.
+
+<!-- END PRESENTATION S3:mixed-substitute -->
 Because
 
 \[
@@ -127,6 +190,13 @@ the mixed-table odds ratio simplifies to
 =x.
 \]
 
+<!-- BEGIN PRESENTATION S3:mixed-qed -->
+**QED** (`mixed_table_or_eq_x` in
+[MixedValidation.lean](../../formal/lean/CarfProofs/Projects/PS4LR/MixedValidation.lean)).
+This establishes algebraic recovery within the mixed construction only. It
+does not establish independent cutoff specification, calibration or coverage.
+
+<!-- END PRESENTATION S3:mixed-qed -->
 The recovery follows by algebraic cancellation because the same observed \(c,d\) values define the cutoff and appear in the validation table. It confirms internal consistency of that mixed construction but cannot establish that the cutoff represents a parameter region fixed independently of the observed table. Supplementary Figure S1 contrasts the fully expected table with the mixed construction in its neutral-anchored form.
 
 ## Supplementary Methods S4. Exact finite-sum atlas and parity analysis
@@ -253,6 +323,18 @@ Supplementary Table S4 is generated from the full-panel publication audit and re
 
 Controlled-target replay supplied the same selected \(x\) to implemented and fixed-cutoff scoring. It recomputed 49,023 evaluations across four empirical source tables. Stored fixed and implemented values matched, and no method-specific target-OR column was used.
 
+<!-- BEGIN PRESENTATION S6:score-name -->
+**Order-independent log-score decomposition** (`ELEMENTARY_UNREGISTERED`).
+**ASSUME** finite, unclipped evidence-point scores. **PROVE** that each
+cutoff component is unchanged by replacement order. In words, each score is
+the log numerator for its first index minus the log denominator for its
+second index, with both terms scaled by the same evidence-point base.
+This is elementary algebra with a retained numerical witness, not a registered
+Lean theorem.
+
+1. Express each score using its numerator and denominator terms.
+
+<!-- END PRESENTATION S6:score-name -->
 For decomposition, the four integrated scores from Supplementary Methods S1 are calculated:
 
 \[
@@ -266,6 +348,11 @@ EP_{ij}=\frac{\log(S_{ij})}{\log(2.08)},
 \qquad i,j\in\{I,F\}.
 \]
 
+<!-- BEGIN PRESENTATION S6:score-cancel -->
+2. Holding the comparator cutoff fixed cancels the denominator terms;
+holding the target cutoff fixed cancels the numerator terms.
+
+<!-- END PRESENTATION S6:score-cancel -->
 On the finite, unclipped evidence-point scale, the score is a difference of log integrals: the numerator depends only on the pathogenic-enrichment cutoff and the denominator only on the lower-OR cutoff. Thus
 
 \[
@@ -281,6 +368,13 @@ EP_{II}-EP_{FF}
 =(EP_{IF}-EP_{FF})+(EP_{II}-EP_{IF}).
 \]
 
+<!-- BEGIN PRESENTATION S6:score-qed -->
+3. Add the two cutoff differences to recover the total difference.
+
+**QED** on the stated finite, unclipped scale. The following retained audit
+and attribution rules supply the numerical witness and its limits.
+
+<!-- END PRESENTATION S6:score-qed -->
 The first component changes the pathogenic-enrichment cutoff and the second changes the lower-OR cutoff. Each is the same difference in either replacement order; order independence is an algebraic identity of the log score. The retained audit evaluates both orders and the total identity with zero failures, providing the numerical witness. Component attribution compares absolute **unclipped** evidence-point differences only among comparisons with an actual Tavtigian-tier change. Clipping to \(\pm8\) would not preserve this identity and is used only for the separate secondary diagnostic. Non-finite rows are unassigned; tolerance ties form a separate category. The upper-bound variant-level counts, 69 and 58, sum to all 127 changes, leaving no ties for that rule. Supplementary Table S5 reports all seven manuscript-facing rules at both analysis levels.
 
 ## Supplementary Methods S7. Numerical stability and OR-bound validation
@@ -304,6 +398,44 @@ The empirical row-quality gate uses conservative odds-ratio bounds derived by co
 
 Lean 4 is used as a formal validation layer for algebraic statements. It is not a source of derivation and does not establish empirical, simulation, numerical, or clinical claims.
 
+<!-- BEGIN PRESENTATION S8:navigation -->
+**Navigation to registered mathematics.** The table links the existing
+statement families and the additional assurance-report results A11.5 and B2.
+The original statement details and domain qualifications follow unchanged.
+Module links refer to repository source; the fully qualified theorem names are recorded in the declaration inventory. Read the separate
+[formal-assurance supplement](../versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf)
+for the proof exposition and assurance boundary.
+
+| Result | Location | Claim ID | Principal theorem | Module | Class |
+| --- | --- | --- | --- | --- | --- |
+| Neutral identity | S2 | `PS4LR-NULL-001` | `expected_null_or_one` | [NullBoundary.lean](../../formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean) | `LEAN_CHECKED` |
+| Lower-OR displacement | S8 | `PS4LR-DISPLACEMENT-001` | `plug_minus_pi_identity` | [NullBoundary.lean](../../formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean) | `LEAN_CHECKED` |
+| Difference and antitonicity | S8 | `PS4LR-MONOTONICITY-001` | `p_plug_x_strict_antitone` | [DirectionalBias.lean](../../formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean) | `LEAN_CHECKED` |
+| Mixed cancellation | S3 | `PS4LR-MIXED-001` | `mixed_table_or_eq_x` | [MixedValidation.lean](../../formal/lean/CarfProofs/Projects/PS4LR/MixedValidation.lean) | `LEAN_CHECKED` |
+| Quadratic equivalence | S2 | `PS4LR-QUADRATIC-001` | `fixed_boundary_quadratic` | [FixedBoundary.lean](../../formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean) | `LEAN_CHECKED` |
+| Root existence | S2 | `PS4LR-ROOT-EXISTS-001` | `root_exists_in_unit_interval` | [RootProperties.lean](../../formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean) | `LEAN_CHECKED` |
+| Root uniqueness | S2 | `PS4LR-ROOT-UNIQUE-001` | `root_unique_in_unit_interval` | [RootProperties.lean](../../formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean) | `LEAN_CHECKED` |
+| Second-root ordering | S2 | `PS4LR-ROOT-ORDER-001` | `root_other_gt_one` | [RootProperties.lean](../../formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean) | `LEAN_CHECKED` |
+| Positive cells and OR recovery | S8 | `PS4LR-CELLS-001` | `root_expected_table_or` | [FixedBoundaryReal.lean](../../formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean) | `LEAN_CHECKED` |
+| Anchor equivalence | S8 | `PS4LR-ANCHOR-001` | `anchor_iff` | [AnchorRecovery.lean](../../formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean) | `LEAN_CHECKED` |
+| Exact bracket soundness | A11 | `PS4LR-ROOT-CERT-001` | `rootBracketCheck_sound` | [RootCertificate.lean](../../formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean) | `LEAN_CHECKED` |
+| Candidate-error enclosure | A11.5 | `PS4LR-ROOT-ERROR-001` | `rootBracketCheck_candidate_error_sound` | [CandidateError.lean](../../formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean) | `LEAN_CHECKED` |
+| Binomial weights | B1 | `PS4LR-PROBABILITY-001` | `binomialMass_sum` | [FiniteBinomial.lean](../../formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean) | `LEAN_CHECKED` |
+| Integer beta-binomial tails | B2 | `PS4LR-TAIL-001` | `regularizedIncompleteBeta_eq_upperTail` | [BetaBinomial.lean](../../formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean) | `LEAN_CHECKED` |
+
+The difference identity supporting antitonicity is
+`p_plug_x_difference_identity`; the lower-tail complement is
+`one_sub_regularizedIncompleteBeta_eq_lowerTail`. S6 remains
+`ELEMENTARY_UNREGISTERED`; the atlas is `EXACT_FINITE_SUM`, empirical and
+numerical evidence is `AUDIT_BACKED`, and clinical interpretation is
+`INTERPRETIVE`. None is promoted into a formal theorem by this table.
+
+Formal validation does not verify simulation, empirical or numerical execution,
+floating-point behaviour, implementation correctness, calibration, coverage or
+clinical claims. A12 independent human mathematical review remains `NOT_RUN`;
+the construction agent's correspondence review is not independent human review.
+
+<!-- END PRESENTATION S8:navigation -->
 The checked statements include:
 
 1. the fully expected neutral table has \(OR=1\);

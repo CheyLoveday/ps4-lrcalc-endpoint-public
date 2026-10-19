@@ -75,6 +75,18 @@
       "transformation": "identity"
     },
     {
+      "bytes": 18088,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "fd97dfd1871d36675d26b4e2ffc9cef160257d25840c2ae1ccfc21b3161dc4fd",
+      "private_source_path": "manuscript/presentation_polish/MATHEMATICAL_MAP.md",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
+      "public_destination_path": "MATHEMATICAL_MAP.md",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "fd97dfd1871d36675d26b4e2ffc9cef160257d25840c2ae1ccfc21b3161dc4fd",
+      "transformation": "identity"
+    },
+    {
       "bytes": 22892,
       "licence_class": "MIT",
       "private_repository": "CheyLoveday/ps4lr-refutation",
@@ -99,15 +111,27 @@
       "transformation": "identity"
     },
     {
-      "bytes": 4485,
+      "bytes": 5534,
       "licence_class": "CC-BY-4.0",
       "private_repository": "CheyLoveday/ps4lr-refutation",
-      "private_sha256": "6d8f3e904d94f81a99fcc65fee6cfd6d6af5bd8ee16cbca1b8ddee3e47b139fe",
-      "private_source_path": "scripts/release/p0_assets/PUBLIC_FORMAL_ASSURANCE.md",
-      "private_source_sha": "2d5a9258259478b9b1533ce643bd40506bda347a",
+      "private_sha256": "d017fa21406db1d80c9246c8f41510bfd32a45984672a506a05239320d70c3c4",
+      "private_source_path": "manuscript/presentation_polish/PUBLICATION_COMPANION.md",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
+      "public_destination_path": "PUBLICATION_COMPANION.md",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "d017fa21406db1d80c9246c8f41510bfd32a45984672a506a05239320d70c3c4",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 4885,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "7a7cd3c2330f512ae373486277c37859e9143a941261cc8f46542ee441044226",
+      "private_source_path": "manuscript/presentation_polish/PUBLIC_FORMAL_ASSURANCE.md",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
       "public_destination_path": "PUBLIC_FORMAL_ASSURANCE.md",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
-      "sha256": "6d8f3e904d94f81a99fcc65fee6cfd6d6af5bd8ee16cbca1b8ddee3e47b139fe",
+      "sha256": "7a7cd3c2330f512ae373486277c37859e9143a941261cc8f46542ee441044226",
       "transformation": "identity"
     },
     {
@@ -123,16 +147,16 @@
       "transformation": "identity"
     },
     {
-      "bytes": 12248,
+      "bytes": 13044,
       "licence_class": "CC-BY-4.0",
       "private_repository": "CheyLoveday/ps4lr-refutation",
-      "private_sha256": "d9e23de6c976623adbca58c1e0fe602222a6de54968ed802313db882a19ddca4",
-      "private_source_path": "README.md",
-      "private_source_sha": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+      "private_sha256": "020197f071b41b0799a9998abf956efc68a25f7e83d0a067269e002d5ca0d86c",
+      "private_source_path": "manuscript/presentation_polish/README.md",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
       "public_destination_path": "README.md",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
-      "sha256": "c9454a7e69635eea874886b886e0daf09c700ab989d727b2f41ed40ec6bb99c1",
-      "transformation": "append-public-assurance-link-v1"
+      "sha256": "020197f071b41b0799a9998abf956efc68a25f7e83d0a067269e002d5ca0d86c",
+      "transformation": "identity"
     },
     {
       "bytes": 13114,
@@ -144,6 +168,18 @@
       "public_destination_path": "REPRODUCE.md",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
       "sha256": "81c360fd1ffe4c955f22cc8a5d10de8c426fa8a8f2e7475c7518b155bfba1abf",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 3999,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "d7d5133de5d5488940b10ca3d0e648391e17d79b0f9c5156c321b27be48de7df",
+      "private_source_path": "REPRODUCIBILITY.md",
+      "private_source_sha": "888799190b932e37dfb355c174572f93d41d1b81",
+      "public_destination_path": "REPRODUCIBILITY.md",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "d7d5133de5d5488940b10ca3d0e648391e17d79b0f9c5156c321b27be48de7df",
       "transformation": "identity"
     },
     {
@@ -888,6 +924,18 @@
       "public_destination_path": "config/stage8/x_g_sources.yaml",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
       "sha256": "5aa2d96820a1eb34448c8ab3e8f7ea58c19e86407e97d3fb253c2fb3f596db62",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 6864,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "b040b8a5eb97395d382200ab7db80a0f7f48f5b34158d9bb028d0df687e8e673",
+      "private_source_path": "docs/reproducibility/RESTORE.md",
+      "private_source_sha": "888799190b932e37dfb355c174572f93d41d1b81",
+      "public_destination_path": "docs/reproducibility/RESTORE.md",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "b040b8a5eb97395d382200ab7db80a0f7f48f5b34158d9bb028d0df687e8e673",
       "transformation": "identity"
     },
     {
@@ -2955,27 +3003,27 @@
       "transformation": "identity"
     },
     {
-      "bytes": 52595,
+      "bytes": 61182,
       "licence_class": "CC-BY-4.0",
       "private_repository": "CheyLoveday/ps4lr-refutation",
-      "private_sha256": "d9fa1fb96266e3d87b0547e3db51237f263afa516e5cdb5e1b9d97736e5e11db",
+      "private_sha256": "03600be768185d0a0f09071e29e23d499ef5dfd97c45653595ff96fbf14c402b",
       "private_source_path": "manuscript/supplementary/supplementary_material.md",
-      "private_source_sha": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
       "public_destination_path": "manuscript/supplementary/supplementary_material.md",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
-      "sha256": "d9fa1fb96266e3d87b0547e3db51237f263afa516e5cdb5e1b9d97736e5e11db",
+      "sha256": "03600be768185d0a0f09071e29e23d499ef5dfd97c45653595ff96fbf14c402b",
       "transformation": "identity"
     },
     {
-      "bytes": 922,
+      "bytes": 4496,
       "licence_class": "CC-BY-4.0",
       "private_repository": "CheyLoveday/ps4lr-refutation",
-      "private_sha256": "c0457666ab34c9c2ca274412f42556de51d490414556500566ebe9e49e1e749d",
-      "private_source_path": "manuscript/theorem_to_figure_map.md",
-      "private_source_sha": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+      "private_sha256": "a07007104d90e85ff579c9e042f177be1f7975bc782a9440bcc3b6a9681afb77",
+      "private_source_path": "manuscript/presentation_polish/theorem_to_figure_map.md",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
       "public_destination_path": "manuscript/theorem_to_figure_map.md",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
-      "sha256": "c0457666ab34c9c2ca274412f42556de51d490414556500566ebe9e49e1e749d",
+      "sha256": "a07007104d90e85ff579c9e042f177be1f7975bc782a9440bcc3b6a9681afb77",
       "transformation": "identity"
     },
     {
@@ -3099,27 +3147,39 @@
       "transformation": "identity"
     },
     {
-      "bytes": 1519455,
+      "bytes": 1523781,
       "licence_class": "CC-BY-4.0",
       "private_repository": "CheyLoveday/ps4lr-refutation",
-      "private_sha256": "9d416468808765d5518deb35d7906284bd2c87362529e134682f569660987afd",
-      "private_source_path": "manuscript/versions/medrxiv/final/supplementary_material.docx",
-      "private_source_sha": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+      "private_sha256": "043d78e147d7269c9453c4cbd3a07f11d0888f7634f5bf11ecec0eb7dc851515",
+      "private_source_path": "runs/presentation-polish-w4-20261019/document/supplementary_material.docx",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
       "public_destination_path": "manuscript/versions/medrxiv/final/supplementary_material.docx",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
-      "sha256": "9d416468808765d5518deb35d7906284bd2c87362529e134682f569660987afd",
+      "sha256": "043d78e147d7269c9453c4cbd3a07f11d0888f7634f5bf11ecec0eb7dc851515",
       "transformation": "identity"
     },
     {
-      "bytes": 2098992,
+      "bytes": 2640729,
       "licence_class": "CC-BY-4.0",
       "private_repository": "CheyLoveday/ps4lr-refutation",
-      "private_sha256": "d61fd3c9d5ee4c2cf3019c2bee0cdea88f8a2653da51809442fd53ea7b4a9464",
-      "private_source_path": "manuscript/versions/medrxiv/final/supplementary_material.pdf",
-      "private_source_sha": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+      "private_sha256": "6130e71bf8dcbfa28217feabe7b49feb1048461c4606b3680d6261a948c324f6",
+      "private_source_path": "runs/presentation-polish-w4-20261019/document/supplementary_material.html",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
+      "public_destination_path": "manuscript/versions/medrxiv/final/supplementary_material.html",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "6130e71bf8dcbfa28217feabe7b49feb1048461c4606b3680d6261a948c324f6",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 2205328,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "498cd26138e33246d5f30cdb7695b6325ca390b3b7423a02b1f2106247043b56",
+      "private_source_path": "runs/presentation-polish-w4-20261019/document/supplementary_material.pdf",
+      "private_source_sha": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
       "public_destination_path": "manuscript/versions/medrxiv/final/supplementary_material.pdf",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
-      "sha256": "d61fd3c9d5ee4c2cf3019c2bee0cdea88f8a2653da51809442fd53ea7b4a9464",
+      "sha256": "498cd26138e33246d5f30cdb7695b6325ca390b3b7423a02b1f2106247043b56",
       "transformation": "identity"
     },
     {
@@ -3516,6 +3576,54 @@
       "public_destination_path": "release/medrxiv/pdf_export_manifest.json",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
       "sha256": "55b682a12f852c3f44cfcee4d6d85381ebfb6d034840985ced8ccc26093706e7",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 2583,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "37f47d61225c7ce724766ae7bd36f29af815f3319f1454a26f2e862e4009efc8",
+      "private_source_path": "runs/presentation-polish-w5-20261019/audit/integration.json",
+      "private_source_sha": "f46535674f961a08f8422acbc1456b53d830dd91",
+      "public_destination_path": "release/presentation-polish/qa.json",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "37f47d61225c7ce724766ae7bd36f29af815f3319f1454a26f2e862e4009efc8",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 10892,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "f2c2f429028bbf75e533d2cf6db703a63874ad7b32c53479654553a810cf9976",
+      "private_source_path": "release/reproducibility/display-audit.json",
+      "private_source_sha": "888799190b932e37dfb355c174572f93d41d1b81",
+      "public_destination_path": "release/reproducibility/display-audit.json",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "f2c2f429028bbf75e533d2cf6db703a63874ad7b32c53479654553a810cf9976",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 2211,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "0f86b105abbd8ba5ce2261fb709e568919b8e675b87d4c00fa84e03b4e36f9fe",
+      "private_source_path": "release/reproducibility/execution-environment.json",
+      "private_source_sha": "888799190b932e37dfb355c174572f93d41d1b81",
+      "public_destination_path": "release/reproducibility/execution-environment.json",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "0f86b105abbd8ba5ce2261fb709e568919b8e675b87d4c00fa84e03b4e36f9fe",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 85425,
+      "licence_class": "CC-BY-4.0",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "5719cae6c5ff6a31b457801906e5cd9e1cbf3eb15ea2513b83182d6d3fb1c8d5",
+      "private_source_path": "release/reproducibility/regeneration-contract.json",
+      "private_source_sha": "888799190b932e37dfb355c174572f93d41d1b81",
+      "public_destination_path": "release/reproducibility/regeneration-contract.json",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "5719cae6c5ff6a31b457801906e5cd9e1cbf3eb15ea2513b83182d6d3fb1c8d5",
       "transformation": "identity"
     },
     {
@@ -5643,28 +5751,28 @@
       "transformation": "identity"
     },
     {
-      "bytes": 18674,
+      "bytes": 24017,
       "licence_class": "MIT",
       "private_repository": "CheyLoveday/ps4lr-refutation",
-      "private_sha256": "78997dcf72e40a933abdf50ca7e3cc4a7ab0fea6837c6a113887dcfa776dadd5",
-      "private_source_path": "scripts/release/p2_a3_assets/public_formal.py",
-      "private_source_sha": "ee6a77f32f210b295847b007219a0336ce152e86",
+      "private_sha256": "550fe6ded805c3585d9ee93ee309085fc3c0dede68cc511d555a617a8146629f",
+      "private_source_path": "scripts/release/reproducibility_public.py",
+      "private_source_sha": "0dd41aa3bb10f9347dec02ed0a5ab4bb4a0efac0",
       "public_destination_path": "scripts/release/public_formal.py",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
-      "sha256": "78997dcf72e40a933abdf50ca7e3cc4a7ab0fea6837c6a113887dcfa776dadd5",
-      "transformation": "identity"
+      "sha256": "d9bffdd000a1253348c4e58a8ffe9f104f3ee838814476171b1714259c99fc3c",
+      "transformation": "literal projection derived from integration helper"
     },
     {
-      "bytes": 3429,
+      "bytes": 3700,
       "licence_class": "MIT",
       "private_repository": "CheyLoveday/ps4lr-refutation",
-      "private_sha256": "01954844c748fde836d6e24c15b2bbb22cdfbbff8a9140765eab879bbfffca75",
-      "private_source_path": "scripts/release/p2_a3_assets/public_package.py",
-      "private_source_sha": "ee6a77f32f210b295847b007219a0336ce152e86",
+      "private_sha256": "3d785b23e2a1d89f02c284bdfa287cdadad232cbc7b6ee25b3563468e7894995",
+      "private_source_path": "scripts/release/presentation_polish_integrate.py",
+      "private_source_sha": "f46535674f961a08f8422acbc1456b53d830dd91",
       "public_destination_path": "scripts/release/public_package.py",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
-      "sha256": "01954844c748fde836d6e24c15b2bbb22cdfbbff8a9140765eab879bbfffca75",
-      "transformation": "identity"
+      "sha256": "c724c2fc0775f925c30a15e407057f4a3c8769ce91e5a500240122fab4802a9f",
+      "transformation": "literal public projection embedded in integration helper"
     },
     {
       "bytes": 7703,
@@ -5676,6 +5784,18 @@
       "public_destination_path": "scripts/release/publication_contract.py",
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
       "sha256": "3193caf2b217a963711359a0c76ea11ac2ef0f44dad1b31b9479dec94037670d",
+      "transformation": "identity"
+    },
+    {
+      "bytes": 4307,
+      "licence_class": "MIT",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "88a931254989238d61a2ee19c993437247077de7de44a7a790c76e699c6a90f1",
+      "private_source_path": "scripts/release/verify_source_snapshot.py",
+      "private_source_sha": "888799190b932e37dfb355c174572f93d41d1b81",
+      "public_destination_path": "scripts/release/verify_source_snapshot.py",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "88a931254989238d61a2ee19c993437247077de7de44a7a790c76e699c6a90f1",
       "transformation": "identity"
     },
     {
@@ -6447,6 +6567,18 @@
       "transformation": "identity"
     },
     {
+      "bytes": 1971,
+      "licence_class": "MIT",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "3d785b23e2a1d89f02c284bdfa287cdadad232cbc7b6ee25b3563468e7894995",
+      "private_source_path": "scripts/release/presentation_polish_integrate.py",
+      "private_source_sha": "f46535674f961a08f8422acbc1456b53d830dd91",
+      "public_destination_path": "tests/test_presentation_polish.py",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "5eb462816147827dc2c04ec8c497ee32452e4d596142caff7d230f2347b608a5",
+      "transformation": "literal public projection embedded in integration helper"
+    },
+    {
       "bytes": 11121,
       "licence_class": "MIT",
       "private_repository": "CheyLoveday/ps4lr-refutation",
@@ -6577,6 +6709,18 @@
       "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
       "sha256": "ad682d7685dbd0ae46ab05d2d0a18792e21e1478ce1171eef5e435768efbff98",
       "transformation": "identity"
+    },
+    {
+      "bytes": 892,
+      "licence_class": "MIT",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "550fe6ded805c3585d9ee93ee309085fc3c0dede68cc511d555a617a8146629f",
+      "private_source_path": "scripts/release/reproducibility_public.py",
+      "private_source_sha": "0dd41aa3bb10f9347dec02ed0a5ab4bb4a0efac0",
+      "public_destination_path": "tests/test_reproducibility_public.py",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "edab91e9194a5747caf89710af531ab9b69e474b757bdb0404ccaf3447232057",
+      "transformation": "literal projection derived from integration helper"
     },
     {
       "bytes": 13423,
@@ -6867,6 +7011,18 @@
       "transformation": "identity"
     },
     {
+      "bytes": 1926,
+      "licence_class": "MIT",
+      "private_repository": "CheyLoveday/ps4lr-refutation",
+      "private_sha256": "967243b42fd4ab5e020d782d53b5d098738bfe6a2db1abcdd387cea43ec1cd6e",
+      "private_source_path": "tests/test_verify_source_snapshot.py",
+      "private_source_sha": "888799190b932e37dfb355c174572f93d41d1b81",
+      "public_destination_path": "tests/test_verify_source_snapshot.py",
+      "release_eligibility": "ELIGIBLE_FOR_REVIEWED_EXPORT_NOT_PUBLICATION_APPROVAL",
+      "sha256": "967243b42fd4ab5e020d782d53b5d098738bfe6a2db1abcdd387cea43ec1cd6e",
+      "transformation": "identity"
+    },
+    {
       "bytes": 8388,
       "licence_class": "MIT",
       "private_repository": "CheyLoveday/ps4lr-refutation",
@@ -7130,9 +7286,15 @@
   "licence_basis": "Existing LICENSE, LICENSE-MANUSCRIPT.md and THIRD_PARTY_NOTICES.md; classification grants no new rights.",
   "package_tooling_source": "ed1b18cd5533923ea51ef3a341b2e884c50ebad3",
   "paper_baseline": "95d7b0ea53b1557b40fd9aee74d0898b88611644",
+  "presentation_boundary": "Exact W4 presentation derivative; original F6/P2 receipts retained with their original scope. No new science/proof execution or author approval.",
+  "presentation_evidence_source": "f46535674f961a08f8422acbc1456b53d830dd91",
+  "presentation_polish_source": "68cfd9c3ab33758069a76c548ce6ac5cf764ad82",
+  "presentation_tooling_source": "f46535674f961a08f8422acbc1456b53d830dd91",
   "publication_tooling_source": "2d5a9258259478b9b1533ce643bd40506bda347a",
   "reconciled_public_base": "a7d008d701c468cf4f9eea19c081d560d65e1294",
   "report_integration": "A3 tagged derivative, unchanged P1 text/layout; qualification is a separate exact-commit result.",
   "report_source_commit": "45b8af6d3a7f74ae05932b162653092197fc1097",
+  "reproducibility_source": "888799190b932e37dfb355c174572f93d41d1b81",
+  "reproducibility_tooling_source": "0dd41aa3bb10f9347dec02ed0a5ab4bb4a0efac0",
   "schema_id": "ps4lr_public_source_map_v1"
 }

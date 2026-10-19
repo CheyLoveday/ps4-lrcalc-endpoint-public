@@ -39,6 +39,31 @@ A3_EVIDENCE = {'manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf'
     'formal/public-assurance/historical-provenance-applicability.json'}
 
 
+# Exact reviewed presentation derivative; historical receipts remain immutable.
+PRESENTATION_QA = 'release/presentation-polish/qa.json'
+PRESENTATION_QA_SHA256 = '37f47d61225c7ce724766ae7bd36f29af815f3319f1454a26f2e862e4009efc8'
+PRESENTATION_FILES = {'README.md', 'manuscript/versions/medrxiv/final/supplementary_material.pdf', 'manuscript/versions/medrxiv/final/supplementary_material.docx', 'manuscript/supplementary/supplementary_material.md', 'manuscript/versions/medrxiv/final/supplementary_material.html', 'PUBLIC_FORMAL_ASSURANCE.md', 'MATHEMATICAL_MAP.md', 'manuscript/theorem_to_figure_map.md', 'PUBLICATION_COMPANION.md'}
+PRESENTATION_OLD = {'manuscript/versions/medrxiv/final/supplementary_material.docx': {'bytes': 1519455, 'sha256': '9d416468808765d5518deb35d7906284bd2c87362529e134682f569660987afd'}, 'manuscript/versions/medrxiv/final/supplementary_material.pdf': {'bytes': 2098992, 'sha256': 'd61fd3c9d5ee4c2cf3019c2bee0cdea88f8a2653da51809442fd53ea7b4a9464'}}
+PRESENTATION_DOCUMENTS = {'manuscript/versions/medrxiv/final/supplementary_material.pdf': {'bytes': 2205328, 'sha256': '498cd26138e33246d5f30cdb7695b6325ca390b3b7423a02b1f2106247043b56', 'pages': 36}, 'manuscript/versions/medrxiv/final/supplementary_material.docx': {'bytes': 1523781, 'sha256': '043d78e147d7269c9453c4cbd3a07f11d0888f7634f5bf11ecec0eb7dc851515'}, 'manuscript/versions/medrxiv/final/supplementary_material.html': {'bytes': 2640729, 'sha256': '6130e71bf8dcbfa28217feabe7b49feb1048461c4606b3680d6261a948c324f6'}}
+
+
+def presentation_documents(root):
+    if root is None or not (root / PRESENTATION_QA).exists():
+        return {}
+    raw = read_bytes(root, PRESENTATION_QA)
+    require(digest(raw) == PRESENTATION_QA_SHA256, 'presentation qualification differs')
+    review = loads(raw)
+    require(review['status'] == 'PRESENTATION_ONLY_DOCUMENTS_PASS' and
+            review['documents'] == PRESENTATION_DOCUMENTS and
+            review['author_approval'] is False and review['publication_approval'] is False,
+            'presentation authority/identity differs')
+    for path, expected in PRESENTATION_DOCUMENTS.items():
+        content = read_bytes(root, path)
+        require(len(content) == expected['bytes'] and digest(content) == expected['sha256'],
+                'reviewed presentation document differs: ' + path)
+    return PRESENTATION_DOCUMENTS
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -243,13 +268,34 @@ def check_receipts(root, entries):
         'nanoda': 'f67473ba5f9397266f89c7852082c9c914b5d219'}, 'checker pins differ')
     paper = report('paper-preservation')
     require(paper['status'] == 'PASS' and paper['baseline_commit'] == BASELINE, 'paper preservation differs')
+    presentation = presentation_documents(root)
     for r in paper['protected_artifacts'] + paper['specifications']:
+        expected = r
+        if r['path'] in presentation:
+            require({k:r[k] for k in ('bytes','sha256')} == PRESENTATION_OLD[r['path']],
+                    'historical paper receipt changed')
+            expected = presentation[r['path']]
         raw = read_bytes(root, r['path'])
-        require(len(raw) == r['bytes'] and digest(raw) == r['sha256'], 'protected public paper differs')
+        require(len(raw) == expected['bytes'] and digest(raw) == expected['sha256'],
+                'protected public paper differs')
     required_documents = {'manuscript/versions/medrxiv/final/' + stem + ext
         for stem in ('main_manuscript', 'supplementary_material') for ext in ('.pdf', '.docx')}
     require(required_documents <= {r['path'] for r in paper['protected_artifacts']}, 'reviewed documents omitted')
 
+
+REPRODUCIBILITY_SOURCE = '888799190b932e37dfb355c174572f93d41d1b81'
+REPRODUCIBILITY_FILES = {'REPRODUCIBILITY.md': 'd7d5133de5d5488940b10ca3d0e648391e17d79b0f9c5156c321b27be48de7df', 'docs/reproducibility/RESTORE.md': 'b040b8a5eb97395d382200ab7db80a0f7f48f5b34158d9bb028d0df687e8e673', 'release/reproducibility/regeneration-contract.json': '5719cae6c5ff6a31b457801906e5cd9e1cbf3eb15ea2513b83182d6d3fb1c8d5', 'release/reproducibility/display-audit.json': 'f2c2f429028bbf75e533d2cf6db703a63874ad7b32c53479654553a810cf9976', 'release/reproducibility/execution-environment.json': '0f86b105abbd8ba5ce2261fb709e568919b8e675b87d4c00fa84e03b4e36f9fe', 'scripts/release/verify_source_snapshot.py': '88a931254989238d61a2ee19c993437247077de7de44a7a790c76e699c6a90f1', 'tests/test_verify_source_snapshot.py': '967243b42fd4ab5e020d782d53b5d098738bfe6a2db1abcdd387cea43ec1cd6e'}
+
+
+def check_reproducibility(root):
+    for path, expected in REPRODUCIBILITY_FILES.items():
+        require(digest(read_bytes(root, path)) == expected,
+                'reviewed reproducibility material differs: ' + path)
+    contract = read_json(root, 'release/reproducibility/regeneration-contract.json')
+    require(contract['scientific_recomputation'] is False and
+            contract['public_archive_accession'] is None and
+            contract['raw_response_completeness'] == 'NOT_ESTABLISHED',
+            'reproducibility scope falsely promoted')
 
 def verify(root):
     root = root.resolve()
@@ -275,6 +321,20 @@ def verify(root):
     for r in mapped:
         require(r['private_repository'] == PRIVATE_REPO and re.fullmatch('[0-9a-f]{40}', r['private_source_sha']) and
                 (r['private_source_sha'] in {BASELINE, FORMAL, source_map['publication_tooling_source']} or
+                 (r['private_source_sha'] == REPRODUCIBILITY_SOURCE and
+                  source_map.get('reproducibility_source') == REPRODUCIBILITY_SOURCE and
+                  r['public_destination_path'] in REPRODUCIBILITY_FILES) or
+                 (r['private_source_sha'] == source_map.get('reproducibility_tooling_source') and
+                  r['public_destination_path'] in {'scripts/release/public_formal.py',
+                                                  'tests/test_reproducibility_public.py'}) or
+                 (r['private_source_sha'] == source_map.get('presentation_polish_source') and
+                  r['public_destination_path'] in PRESENTATION_FILES) or
+                 (r['private_source_sha'] == source_map.get('presentation_tooling_source') and
+                  r['public_destination_path'] in {'scripts/release/public_formal.py',
+                                                  'scripts/release/public_package.py',
+                                                  'tests/test_presentation_polish.py'}) or
+                 (r['private_source_sha'] == source_map.get('presentation_evidence_source') and
+                  r['public_destination_path'] == PRESENTATION_QA) or
                  (r['private_source_sha'] == source_map.get('a3_tooling_source') and
                   r['public_destination_path'] in A3_TOOLING) or
                  (r['private_source_sha'] == source_map.get('a3_evidence_source') and
@@ -315,6 +375,7 @@ def verify(root):
         actual = {p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file() and
                   not set(p.relative_to(root).parts) & {'.pytest_cache', '__pycache__'}}
         require(actual == set(paths), 'publication archive tree differs')
+    check_reproducibility(root)
     entries = check_registry(root)
     check_receipts(root, entries)
     return {'status': 'PUBLIC_FORMAL_INTEGRITY_PASS', 'files': len(paths), 'theorems': 51, 'definitions': 20,
