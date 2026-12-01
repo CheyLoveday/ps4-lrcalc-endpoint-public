@@ -108,8 +108,20 @@ def test_frozen_gate_runs_regressions_and_checks_artifacts_after_all_commands(tm
     policy.write_text("schema_id: ps4lr_release_expected_skips_v1\nprivate: []\npublic: []\n")
     output = tmp_path / "gate-report.json"
     calls = []
+    parent_make_options = {
+        "MAKEFLAGS": " -- FORCE=1 PROMOTE=1",
+        "MAKEOVERRIDES": "FORCE=1 PROMOTE=1",
+        "MAKELEVEL": "1",
+        "FORCE": "1",
+        "PROMOTE": "1",
+        "PROOFS": "1",
+    }
+    for name, value in parent_make_options.items():
+        monkeypatch.setenv(name, value)
+
     def run(command, *, repo_root, environment, label):
         assert environment["UV_FROZEN"] == "1"
+        assert parent_make_options.keys().isdisjoint(environment)
         calls.append(label)
         if label == "manuscript_release":
             check_root = Path(command[command.index("--out-root") + 1])

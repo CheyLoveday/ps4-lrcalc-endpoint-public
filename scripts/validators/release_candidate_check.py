@@ -348,6 +348,12 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix=f"ps4lr-release-{args.profile}-") as temp_dir:
         temp_root = Path(temp_dir)
         environment = os.environ.copy()
+        # The gate's FORCE=1 acknowledges this invocation. GNU Make exports it
+        # in both the environment and override flags. Each guarded child target
+        # must receive its own explicit opt-in from the command plan.
+        for name in ("MAKEFLAGS", "MFLAGS", "GNUMAKEFLAGS", "MAKEOVERRIDES", "MAKELEVEL",
+                     "FORCE", "PROMOTE", "PROOFS"):
+            environment.pop(name, None)
         environment.update(
             {
                 "MPLCONFIGDIR": str(temp_root / "matplotlib"),
