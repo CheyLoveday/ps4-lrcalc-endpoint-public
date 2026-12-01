@@ -18,7 +18,7 @@ import pytest
 # Baseline constants -- update these ONLY when a deliberate scientific change
 # is made, never during a structural migration phase.
 # ---------------------------------------------------------------------------
-EXPECTED_QUANTITY_COUNT = 89
+EXPECTED_QUANTITY_COUNT = 93
 EXPECTED_ASSERTION_COUNT = 129
 EXPECTED_VALIDATION_CHECK_COUNT = 292
 EXPECTED_FIGURE_COUNT = 9
@@ -43,6 +43,10 @@ EXPECTED_SECTION_KEYS = sorted([
     "worst_regimes",
 ])
 EXPECTED_QUANTITY_KEYS = sorted([
+    "stage9_exact_atlas_provenance",
+    "stage9_exact_positive_only_discordance_cells",
+    "stage9_exact_signed_cells_ge_10_percent",
+    "stage9_exact_signed_cells_ge_5_percent",
     "example_alt_gridA_n103_x2",
     "gridA_N1",
     "gridA_N2",
