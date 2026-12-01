@@ -442,6 +442,7 @@ def source_hash_paths(
         Path("config/reporting_contract.yaml"),
         RESULT_REGISTRY,
         Path("formal/lean_module_map.md"),
+        Path("formal/migration435/source-fingerprint.json"),
         Path("formal/lean_fingerprint.json"),
         Path("formal/lean_olean_fingerprint.json"),
         stage5_root / "audit" / "signoff.json",

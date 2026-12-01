@@ -191,6 +191,7 @@ def test_historical_stage7_review_is_deterministic_nonmutating_and_language_bloc
     assert signoff["content_findings"]["bytes"] == content_findings_path.stat().st_size
     assert signoff["content_findings"]["finding_ids"] == sorted(item["id"] for item in content_findings["findings"])
     assert "formal/lean_module_map.md" in source_hashes
+    assert "formal/migration435/source-fingerprint.json" in source_hashes
     assert "formal/lean_fingerprint.json" in source_hashes
     assert "formal/lean_olean_fingerprint.json" in source_hashes
     assert "manuscript/walkthrough_config.yaml" in source_hashes
