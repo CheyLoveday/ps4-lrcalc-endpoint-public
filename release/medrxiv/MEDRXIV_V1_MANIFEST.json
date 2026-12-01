@@ -1,0 +1,135 @@
+{
+  "author_approved": false,
+  "citation_and_submission_metadata": {
+    ".zenodo.json": {
+      "bytes": 659,
+      "sha256": "babf762dc68b7c909303c7cabad910618d589a14fb8561729bbe31f042c5da01"
+    },
+    "CITATION.cff": {
+      "bytes": 997,
+      "sha256": "caae8de75c3f8ac8fcff46a6afd4697d274b679dd9523088b9e073d143525cec"
+    },
+    "manuscript/versions/medrxiv/november/submission_metadata.md": {
+      "bytes": 7063,
+      "sha256": "eb51cd9267691d536eafffa9f3f3bc873cd5a467b4a158f47281d811e60aa046"
+    }
+  },
+  "document_verification": {
+    "bytes": 4661,
+    "sha256": "5f7056f9cd006bad905c647008b13eaa73171db99d4b2010d5b55bc256b8de61"
+  },
+  "edition": "November 2026",
+  "pdfs": [
+    {
+      "bytes": 2135674,
+      "pages": 25,
+      "path": "manuscript/versions/medrxiv/november/main_manuscript.pdf",
+      "sha256": "fe5479c9655884a452b7b0e5da0de22e9465fee7a3584d80518afa1bfe60b5e6"
+    },
+    {
+      "bytes": 2191581,
+      "pages": 42,
+      "path": "manuscript/versions/medrxiv/november/supplementary_material.pdf",
+      "sha256": "f87ad80dd2f86c48ee962fbbe40f29fdc98abcf020bb273c7c4d6546de50adbf"
+    },
+    {
+      "bytes": 260098,
+      "pages": 22,
+      "path": "manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf",
+      "sha256": "4dd778291935f1d75b7a59557760fb3d0546282a2c8ec8d103a985dc40b90094"
+    }
+  ],
+  "proof_inventory": {
+    "bytes": 137584,
+    "sha256": "369b16a96824466957474ff937e0e3ffbc51a4105918e7880523fcc9b7ab4c68"
+  },
+  "proof_snapshot_commit": "653951ad597944a09ec02fb5c8e3d96df50068f0",
+  "proof_source_fingerprint": {
+    "bytes": 5090,
+    "sha256": "5426d5f23882a006e61d37b8e5f9b673b7b052d3ec953c14891d5f5e1b30c843"
+  },
+  "publication_sources": {
+    "manuscript/versions/medrxiv/november/figure_captions.md": {
+      "bytes": 5883,
+      "sha256": "c7982f9e497bf14d59df59fe63b2dafb9255dd23fec87d4a5eebca50ebc40862"
+    },
+    "manuscript/versions/medrxiv/november/figures/figure1_endpoint_identity_displacement.png": {
+      "bytes": 553453,
+      "sha256": "f52385e0ce6efe6f511c249b37bb63811d3fda86af3eb5cb16268530dc869263"
+    },
+    "manuscript/versions/medrxiv/november/figures/figure2_simulation_failure_space_geometry.png": {
+      "bytes": 458089,
+      "sha256": "93f373386c8103a6cddd8f52d9dba4448c554450ad8c1517ea71592172b53d87"
+    },
+    "manuscript/versions/medrxiv/november/figures/figure3_empirical_vulnerability_landscape.png": {
+      "bytes": 999940,
+      "sha256": "75b1b2d3f1f400e910ff2911118c4a2d4a1707468ac8912ea50803846bd0dc34"
+    },
+    "manuscript/versions/medrxiv/november/figures/figure4_endpoint_decomposition_phase_plane.png": {
+      "bytes": 495216,
+      "sha256": "c21b8fad10a819f8e9d5e1cc55329a7dd298bd73f28834f91de7c828b02eb03b"
+    },
+    "manuscript/versions/medrxiv/november/figures/figure5_lr_axis_clinical_endpoint_grid.png": {
+      "bytes": 455200,
+      "sha256": "4de0b59bebef4841b6b0665e279f6ee541ca5f5d564bf6f22a35f393e5a37bc5"
+    },
+    "manuscript/versions/medrxiv/november/figures/supplementary_figure_s1_mixed_table_validation.png": {
+      "bytes": 114845,
+      "sha256": "e5fb6befef004821fd035c0b34d248ad482eab8627bbe724ee704b5341a224c1"
+    },
+    "manuscript/versions/medrxiv/november/figures/supplementary_figure_s2_median_lr_geometry.png": {
+      "bytes": 481043,
+      "sha256": "54eff87c2e27198633c5165279ca27f64478428534759aebb5f1e9b9aef4d464"
+    },
+    "manuscript/versions/medrxiv/november/figures/supplementary_figure_s3_replicate_exemplars.png": {
+      "bytes": 832668,
+      "sha256": "0fa5984b7faf35a71f4f715ad1df168b9e3c1d5f08394e1a9b396763f1cde94c"
+    },
+    "manuscript/versions/medrxiv/november/figures/supplementary_figure_s4_net_distortion.png": {
+      "bytes": 406956,
+      "sha256": "85e6e54c393ba2badea9cf2177ee4eab0f84cdce20de65945c0e736612b44a96"
+    },
+    "manuscript/versions/medrxiv/november/figures/supplementary_figure_s5_leak_identity_residual.png": {
+      "bytes": 45450,
+      "sha256": "25d674abe922b4fb833e3fd0bcb335ba4b6d6a94058cc72f1ad0bb3e7806e50b"
+    },
+    "manuscript/versions/medrxiv/november/historical-reference.docx": {
+      "bytes": 10442,
+      "sha256": "262d8f14ea72f79d152a2be3ff73ca608c7101b27a92e8a3418ea6af31415c1f"
+    },
+    "manuscript/versions/medrxiv/november/main_manuscript.docx": {
+      "bytes": 2865852,
+      "sha256": "920171e5fded45c5d1370002f363456609574b76897b0dcc41ec017510e42aa4"
+    },
+    "manuscript/versions/medrxiv/november/main_manuscript.md": {
+      "bytes": 35220,
+      "sha256": "7ef0ccef2f629a510ae0422a276469c4cb2339bbc918a9356f08e125d3e99832"
+    },
+    "manuscript/versions/medrxiv/november/references.bib": {
+      "bytes": 4332,
+      "sha256": "84d8a656da8dc62b865a9ebda55dc44dc4ec126504b18df13ef9290217104639"
+    },
+    "manuscript/versions/medrxiv/november/submission_metadata.md": {
+      "bytes": 7063,
+      "sha256": "eb51cd9267691d536eafffa9f3f3bc873cd5a467b4a158f47281d811e60aa046"
+    },
+    "manuscript/versions/medrxiv/november/supplementary_material.docx": {
+      "bytes": 1525087,
+      "sha256": "251e538ff78b1b9b7ea3962d606cc3b29aec5068391c9e9e2c49489e8ae13947"
+    },
+    "manuscript/versions/medrxiv/november/supplementary_material.md": {
+      "bytes": 62988,
+      "sha256": "94192883d50567cb53238c80c13cb0e9744a4e941cc72b592a24dd2380e1382b"
+    }
+  },
+  "retained_evidence_sha256": {
+    "closeout.json": "776e13b6626564ebf2a2bb2dd9804195634c1a21b615627b3d7e7699da05391e",
+    "eu-manuscript-review-attempt-2.json": "c644017811bc4f81efee3c3dcde02a04f9f40835fc4bb35aa963e62e4ecf7660",
+    "private-author-review.json": "74ef6edf50bde220d16cf8b963a3b1f3f2b4075639c3207345d36ab805f4ebd5",
+    "private-supplement-layout.json": "7188bd4abe3577d43b65df84f5573cfc7d9143f9ff44abf18d67ca2690ffafca"
+  },
+  "schema_id": "ps4lr_november_medrxiv_v1_candidate",
+  "scientific_source_commit": "f373e125d384a30cc5b7ffb2fb86f2859d6b22e4",
+  "status": "PREPARED_FOR_AUTHOR_REVIEW",
+  "tag": "v1.0.0"
+}

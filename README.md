@@ -23,14 +23,18 @@ Author: Dr Chey Loveday, Overdog.AI LTD
 ([ORCID 0000-0002-2291-372X](https://orcid.org/0000-0002-2291-372X)).
 Correspondence: [chey@overdog.ai](mailto:chey@overdog.ai).
 
-The clean-history release repository is
-[`CheyLoveday/ps4-lrcalc-endpoint-public`](https://github.com/CheyLoveday/ps4-lrcalc-endpoint-public).
-It remains private through final review and medRxiv screening. It is intended
-to become public immediately after the initial medRxiv version is visibly
-posted. The immutable `v1.0.0` tag is planned pending final author
-approval and will be created privately from the exact reviewed commit before
-deposit; its GitHub release, titled “medRxiv v1”, and archive DOI will
-be published only after posting. The tag and archive DOI do not exist yet.
+## Start here
+
+- [November manuscript PDF](manuscript/versions/medrxiv/november/main_manuscript.pdf)
+- [November scientific supplement PDF](manuscript/versions/medrxiv/november/supplementary_material.pdf)
+- [Historical formal appendix PDF](manuscript/versions/medrxiv/final/ps4lr_formal_assurance_v1.pdf)
+- [Lean 4.35 verification and scope](formal/LEAN_435_VERIFICATION.md)
+- [Release checklist and candidate manifest](release/medrxiv/NOVEMBER_RELEASE.md)
+
+The release commit will be frozen as `v1.0.0` after approval of the exact
+candidate. After medRxiv v1 is visibly posted, the public repository will be
+enabled in Zenodo before the GitHub release is published. Zenodo will assign
+the archive DOI from that release event.
 
 ## Where to start, by who you are
 
@@ -76,7 +80,7 @@ reintroduced into the rebuild — see [`REPRODUCE.md`](REPRODUCE.md).
 
 - Frozen or staged publication inputs: the released subsets of
   `artifacts/source/`,
-  `formal/lean_fingerprint*.json`, `formal/lean/`, and the source
+  `formal/migration435/source-fingerprint.json`, `formal/lean/`, and the source
   analytical-package source/config files.
 - Recomputed by the target `make reproduce` contract: staged run inputs,
   metrics, quantities, figures, section payloads, rendered section-review

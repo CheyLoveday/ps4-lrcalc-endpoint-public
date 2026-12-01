@@ -76,7 +76,7 @@ make verify-integrity
 ```
 
 Hash-checks the frozen sweep manifest (`artifacts/source/sweep_integrity.json`)
-and the Lean source fingerprint (`formal/lean_fingerprint.json`). Use this to
+and the Lean source fingerprint (`formal/migration435/source-fingerprint.json`). Use this to
 confirm the released inputs match the frozen fixtures declared for the rebuild.
 Compiled `.olean` verification is deliberately reserved for
 `make rebuild-proofs FORCE=1`.
@@ -297,7 +297,7 @@ non-estimable.
 - `pandoc` is required for DOCX generation; a missing tool fails loudly,
   never silently produces a stub.
 - Every default run validates the Lean source tree against
-  `formal/lean_fingerprint.json`; compiled `.olean` validation is explicit via
+  `formal/migration435/source-fingerprint.json`; compiled `.olean` validation is explicit via
   `make rebuild-proofs FORCE=1`.
 - Run `make test` after `make reproduce`. Tests for optional, non-redistributed
   source data report explicit skips when those inputs are absent; the default

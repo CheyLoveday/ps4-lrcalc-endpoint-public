@@ -1,0 +1,96 @@
+{
+  "candidate": {
+    "main_manuscript.docx": {
+      "bytes": 2865852,
+      "sha256": "920171e5fded45c5d1370002f363456609574b76897b0dcc41ec017510e42aa4"
+    },
+    "main_manuscript.pdf": {
+      "bytes": 2135674,
+      "sha256": "fe5479c9655884a452b7b0e5da0de22e9465fee7a3584d80518afa1bfe60b5e6"
+    },
+    "ps4lr_formal_assurance_v1.pdf": {
+      "bytes": 260098,
+      "sha256": "4dd778291935f1d75b7a59557760fb3d0546282a2c8ec8d103a985dc40b90094"
+    },
+    "supplementary_material.docx": {
+      "bytes": 1525087,
+      "sha256": "251e538ff78b1b9b7ea3962d606cc3b29aec5068391c9e9e2c49489e8ae13947"
+    },
+    "supplementary_material.pdf": {
+      "bytes": 2191581,
+      "sha256": "f87ad80dd2f86c48ee962fbbe40f29fdc98abcf020bb273c7c4d6546de50adbf"
+    }
+  },
+  "checks": {
+    "figure_pages": [
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "nonempty_table_cells": 1746,
+    "page_sha256": [
+      "0522d3e21f406e774a33c615bbc30ffcbf520feeac4ecc11f9736bd2db6e224d",
+      "8e974ae1ba3cc8a5c2c1e45708c619c74bb265f6ddd02ce5a47b26f2c2707dc4",
+      "e01fcdf94f4884ff14618c3409fceb04695e2006b3da1921557e08afde201992",
+      "2b15195598b596251eb0d72d71c2e858da8568a6ef1a8af4e216f699addd237d",
+      "800500af550c9fbd2041ebd2099afe01e74feabf858fedc35638483996643cef",
+      "e28047c828c5387f383a3550ad3f649531c789aa26820753536bef9d7ddad411",
+      "69e561fadf442d9e94808214f69222f23b89bcb833d91cd6b48604155d69f9cd",
+      "678047e21d5d856243edbd9f7dbb93c38c242c5d53e6ba25b31c782f5288d959",
+      "46ce3f20c7a967151d6e9acc703c19c7b57f1da91bbea8b465c0fcf875d397d5",
+      "74d644b07cd9346994210145e5dc912e8dd9ec84684c23d06de31be9dcd58b0e",
+      "a33b9aa4c9612261815b707e4136eccec1377ed4f8144b6bd10ce8107811c64b",
+      "5f8a3c2b9dda9914135947bfe79aedd518bada75ac6189467f8c70e7200ba09b",
+      "8e2cc7055b54029f96f5fbd61d2d5b76a643792c06a27c239a9f5289187ea5cb",
+      "22af5e811e8a000afb657625adf878326ea6ab6e23205e1a83efe7de59ff859b",
+      "39ae078fa9f36c01bb6434e29bb8e50501c6a5246e3a3f7c3f4161718ad80871",
+      "2efef498b1db20b61f653d8fd9ae6ae9fa319bee64f4df57dcb4f278f4ef995b",
+      "12f946013a8755be2b45b60142ed6d7d1a99b2a6f98e0e46ca8eed50c98376e5",
+      "afba8f7b0b1df7c6b8e5dedf1e8c14c1c7f5164d1d1b5fdf646ccefc7be299e4",
+      "f587c3f96e0111163a6a8407a3718faf7ee97ecebbb772ca3362a963dbeb3cb2",
+      "c10e1c2b31011bb5241c5bc486fa52a5a02e6da63c4d9534f07611f8b375330b",
+      "a7b83e2d58b9220134e6e1fd631bc69f88f96e9894d62c849c50919ce64b75b1",
+      "e058e456338189ef0f5bf31b70aa964af7e1cb3445d2dc0847349c2a31ce924c",
+      "65cd728d9ff8556bf9ba2543a273f9ddf1997db2fbf914ec08ebff21ec0cb43a",
+      "76a6f0455628bb37ba92b09a4fc69442a480411611ba0193ebe1a9c31ffd852a",
+      "c633ee7fa9b57a05a19ac079aa6c94c67e22e53e548a3d026aaa85729a53d778",
+      "459ace45272b302056732dff6682369547ed95922be8f34de63c55d45355021e",
+      "85a9f4fa26f2c3127f87e74b37d11acc67b228f49bd7d4b36c756c1c84e9991d",
+      "4273ebbca3779c3e087b0f01519d2561e68348ed87be573e8f4127e801705b69",
+      "1fd36a4cd290cca9342b80fcb4040e31d28217636c0224316863904dc1f756ed",
+      "d156a32827ee297cc75e5d18ed43e3efac02ec21b550a6af4b511cda33009927",
+      "698f6b77068fe4d758a6490e3212b0acfdbe2a371aa170ccd295404a78b9a742",
+      "c18dff157c327c413f528faa7437a6988cb44a78e8f6ceda4a6924399a2b34bd",
+      "f99ca2f851a21a230cae19c8fbd6dda6591f5e6621ad9aa45b1e274fe27fe7f7",
+      "2fbf600bbb585798ec0c012a9477ffaa49ee74592de9c08e307d6ae905ed67fb",
+      "9baa3c6e9efa5f2a44ace3828b4b8f2b9d927985f76df646ad8ca37df9791e26",
+      "d57c8354f4118585b2b58288d021ede11742dece1d7b1a5bc51e7704841a9507",
+      "2b5bdaf4301ec5c70339cd438beec6b0c07026df78df7af6909895c9c18152d6",
+      "f1bf8e51b094aa5e5cc85cd27a4d4c8559835da24cedffea6fa33974214e5577",
+      "5af35c7776ab67744ea6fbe6fb62e05d1f6aea034e9a2428635ab213eb6eb9c9",
+      "dafd0f4940991b27874249a4bf2f1d64ff1272903f069689210cabfa35bd2037",
+      "7443fb95583dba0c7113e7bb1047299b9ca4e72fb81b827cfb096284c09bb8e2",
+      "8e3d31dbe7656b29a421365652a1350e681baacc38cdb2b869ec73c3d767dd3a"
+    ],
+    "pages": 42,
+    "proof_link_annotations": 33,
+    "prose_paragraphs": 149,
+    "table_rows": 340,
+    "text_sha256": "d85614dbbc576e80975ca6b94ac9319caf94a868265f48372728ff70917d397b"
+  },
+  "distinct_proof_destinations": 12,
+  "pikepdf": "10.18.3",
+  "proof_commit": "653951ad597944a09ec02fb5c8e3d96df50068f0",
+  "source": {
+    "supplementary_material.docx": {
+      "bytes": 1525091,
+      "sha256": "fb984042d048cd6ba22001fcc0fffab9b75059bce3c0ea1274bdda6fa21ff249"
+    },
+    "supplementary_material.pdf": {
+      "bytes": 2168203,
+      "sha256": "50e471d31ef1e156c2da3dad8dd2f348afa2e80ab4b98c0b441e0dbc3ecd2c2d"
+    }
+  }
+}
