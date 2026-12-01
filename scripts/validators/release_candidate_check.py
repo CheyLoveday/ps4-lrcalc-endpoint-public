@@ -373,8 +373,8 @@ def main() -> None:
         skip_report = temp_root / "pytest_skips.json"
         pytest_record = run_command(
             [
-                "uv",
-                "run",
+                sys.executable,
+                "-m",
                 "pytest",
                 "tests/",
                 "-q",

@@ -7,6 +7,9 @@ description: >-
   publication figure/table numbers are representations only.
 
 quantity_exemptions:
+  stage9_exact_atlas_provenance:
+    category: provenance
+    reason: Exact-atlas source and hash binding, not a scientific result.
   run_id:
     category: provenance
     reason: Run identity, not a scientific result.
@@ -490,6 +493,9 @@ results:
       - stage9_exact_signed_upgrade_cells
       - stage9_exact_signed_downgrade_cells
       - stage9_exact_signed_both_direction_cells
+      - stage9_exact_signed_cells_ge_5_percent
+      - stage9_exact_signed_cells_ge_10_percent
+      - stage9_exact_positive_only_discordance_cells
       - stage9_exact_signed_max_tier_change_probability
       - stage9_exact_signed_max_upgrade_probability
       - stage9_exact_signed_max_downgrade_probability
