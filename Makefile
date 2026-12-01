@@ -337,6 +337,7 @@ release-candidate-check:
 	fi
 	@uv run python -m scripts.validators.release_candidate_check \
 		--profile $(RELEASE_PROFILE) \
+		$(if $(filter public,$(RELEASE_PROFILE)),--frozen-publication-assets) \
 		--main-pdf "$(MEDRXIV_MAIN_PDF)" \
 		--supplement-pdf "$(MEDRXIV_SUPPLEMENT_PDF)" \
 		--out "$(RELEASE_CHECK_OUT)"
