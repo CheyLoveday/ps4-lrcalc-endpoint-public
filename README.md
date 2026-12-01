@@ -11,9 +11,9 @@ Scope: the target is the observed-noncarrier endpoint formulation described in
 analyse the public updated-thresholds implementation documented by the later
 [Allen et al. (2026)](https://doi.org/10.64898/2026.05.13.26353095) application.
 
-Status: private medRxiv release candidate. The generated baseline is not stored
-in the clean release repository; `make reproduce` rebuilds it under
-`runs/contract-check/`. Release readiness is gated by `make reproduce`,
+The November manuscript is undergoing medRxiv screening. This repository
+contains the public companion materials. The `make reproduce` target
+rebuilds the analytical baseline under `runs/contract-check/`. Release readiness is gated by `make reproduce`,
 `make verify-integrity`, `make test`, `make release-hygiene`, the manuscript
 checks, and the author's final scientific and declaration review. Stage 6 atlas
 quantities and the permitted aggregate Stage 8 empirical summaries feed the
@@ -31,10 +31,9 @@ Correspondence: [chey@overdog.ai](mailto:chey@overdog.ai).
 - [Lean 4.35 verification and scope](formal/LEAN_435_VERIFICATION.md)
 - [Release checklist and candidate manifest](release/medrxiv/NOVEMBER_RELEASE.md)
 
-The release commit will be frozen as `v1.0.0` after approval of the exact
-candidate. After medRxiv v1 is visibly posted, the public repository will be
-enabled in Zenodo before the GitHub release is published. Zenodo will assign
-the archive DOI from that release event.
+The GitHub release will use the verified `v1.0.0` snapshot. After medRxiv v1
+is publicly posted, we will enable this repository in Zenodo and publish the
+GitHub release. That event creates the Zenodo archive and its version DOI.
 
 ## Where to start, by who you are
 
