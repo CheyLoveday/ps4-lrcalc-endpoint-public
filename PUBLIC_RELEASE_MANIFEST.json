@@ -79,12 +79,12 @@
       "sha256": "08ab12808ebb23e060fded9caa974698723ed17459dcafba704ffd382c0882b7"
     },
     {
-      "bytes": 12155,
+      "bytes": 12148,
       "mode": "100644",
-      "object_id": "8e84322fd9ae6e1fd94725e206a42feed3887591",
+      "object_id": "f371df89580cd22751bd3a0a1a97fccd43598a6f",
       "object_type": "blob",
       "path": "README.md",
-      "sha256": "64ca086cf927cb7d0fbcd1205f3e905e78a9265b001ca580dbc3313e162219a1"
+      "sha256": "25fcc3cbe001830cdd93e9149974b1a5c9f4502fa607097398378c0d816b6fce"
     },
     {
       "bytes": 13144,
@@ -4771,9 +4771,9 @@
   "repository_name": "ps4-lrcalc-endpoint-public",
   "schema_id": "ps4_lrcalc_public_export_manifest_v1",
   "selection_policy": "sanitised_standalone_november_candidate_v1",
-  "source_bytes": 82452699,
-  "source_commit": "e13dfb1b2a15a926ee0c6d9d25a36084744e2878",
+  "source_bytes": 82452692,
+  "source_commit": "b6aa5a8e0a1880e6d00c5cc58cfe90f6ac6b5f14",
   "source_file_count": 594,
-  "source_tree_digest": "7f44e828366904fcf2a1d84feee05503837a88b358c6bc2fe9c9405db231b39c",
+  "source_tree_digest": "7677ed200ecb7c24eb114b9e37334996f53f0101ffdfe7f2ce58e1ab971c8306",
   "visibility_at_creation": "private"
 }
