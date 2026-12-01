@@ -10,8 +10,8 @@
       "sha256": "caae8de75c3f8ac8fcff46a6afd4697d274b679dd9523088b9e073d143525cec"
     },
     "manuscript/versions/medrxiv/november/submission_metadata.md": {
-      "bytes": 7063,
-      "sha256": "eb51cd9267691d536eafffa9f3f3bc873cd5a467b4a158f47281d811e60aa046"
+      "bytes": 6919,
+      "sha256": "bb3e320577d5ba45ac8491b2cf899f1f7090a5f5aabdd594896fc1bd5ddc9560"
     }
   },
   "document_verification": {
@@ -110,8 +110,8 @@
       "sha256": "84d8a656da8dc62b865a9ebda55dc44dc4ec126504b18df13ef9290217104639"
     },
     "manuscript/versions/medrxiv/november/submission_metadata.md": {
-      "bytes": 7063,
-      "sha256": "eb51cd9267691d536eafffa9f3f3bc873cd5a467b4a158f47281d811e60aa046"
+      "bytes": 6919,
+      "sha256": "bb3e320577d5ba45ac8491b2cf899f1f7090a5f5aabdd594896fc1bd5ddc9560"
     },
     "manuscript/versions/medrxiv/november/supplementary_material.docx": {
       "bytes": 1525087,

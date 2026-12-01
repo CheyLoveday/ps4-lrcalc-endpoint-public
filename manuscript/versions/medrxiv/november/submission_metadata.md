@@ -7,7 +7,6 @@
 - Subject category: Genetic and Genomic Medicine (recommended; confirm in submission system)
 - Preprint status: preprint, not peer reviewed
 - Document export date: 23 November 2026 (author-review export date)
-- Private source repository: `CheyLoveday/ps4lr-refutation`; the clean-history candidate repository is `CheyLoveday/ps4-lrcalc-endpoint-public`
 - Preprint version/date: v1. The posting date is assigned by medRxiv
 - Supplement version: v1, paired with manuscript v1
 - Preprint DOI: assigned by medRxiv on posting
