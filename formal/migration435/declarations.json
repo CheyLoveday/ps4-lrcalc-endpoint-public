@@ -1,0 +1,2558 @@
+{
+  "boundary": "Exact source signatures and definition/type/instance code; protected elaborated comparison is separate.",
+  "declarations": [
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+      "name": "CarfProofs.Projects.PS4LR.p_plug_xR",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "noncomputable def p_plug_xR (x N₁ N₂ n a : ℝ) : ℝ",
+      "signature_sha256": "de5e46bf3f6a1886b4ca941ebdf9f078f94e0b87d5e3cc987547ea53081ce00d",
+      "source": {
+        "bytes": 6350,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+        "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ANCHOR-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+      "name": "CarfProofs.Projects.PS4LR.p_plug_xR_cast",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem p_plug_xR_cast (x N₁ N₂ n a : ℚ) :\n    ((p_plug_x x N₁ N₂ n a : ℚ) : ℝ) =\n      p_plug_xR (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) (n : ℝ) (a : ℝ)",
+      "signature_sha256": "8eb97e45e19dca78d92233eb4ca74bbeb743ac58178b4b30f898b431afef928a",
+      "source": {
+        "bytes": 6350,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+        "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ANCHOR-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+      "name": "CarfProofs.Projects.PS4LR.anchor_recovery",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem anchor_recovery (x N₁ N₂ n q : ℝ)\n    (hx : 0 < x)\n    (_hn : 0 < n)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0) :\n    p_plug_xR x N₁ N₂ n (n * q) = q",
+      "signature_sha256": "f91584e031e3782c12b6f747491a2fbcbb91636fe29cb23059f2121f9e9c0181",
+      "source": {
+        "bytes": 6350,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+        "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ANCHOR-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+      "name": "CarfProofs.Projects.PS4LR.anchor_uniqueness",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem anchor_uniqueness (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden : x * (N₁ - a) + N₂ - n + a ≠ 0)\n    (heq : p_plug_xR x N₁ N₂ n a = q) :\n    a = n * q",
+      "signature_sha256": "c11f1b15b13290e10e62b345362be447cccf2693aa728cb03a4eb3d3fdeff82e",
+      "source": {
+        "bytes": 6350,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+        "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ANCHOR-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+      "name": "CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem p_plug_xR_difference_identity\n    (x N₁ N₂ n a₁ a₂ : ℝ)\n    (hden₁ : x * (N₁ - a₁) + N₂ - n + a₁ ≠ 0)\n    (hden₂ : x * (N₁ - a₂) + N₂ - n + a₂ ≠ 0) :\n    p_plug_xR x N₁ N₂ n a₂ - p_plug_xR x N₁ N₂ n a₁ =\n      x * (N₁ + N₂ - n) * (a₁ - a₂) /\n        ((x * (N₁ - a₂) + N₂ - n + a₂) * (x * (N₁ - a₁) + N₂ - n + a₁))",
+      "signature_sha256": "c6d78424c78291975bad0f9672ee580940b5ff6de5829e30dada4e6eb211199b",
+      "source": {
+        "bytes": 6350,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+        "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ANCHOR-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+      "name": "CarfProofs.Projects.PS4LR.displacement_from_anchor",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem displacement_from_anchor (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden_a : x * (N₁ - a) + N₂ - n + a ≠ 0) :\n    p_plug_xR x N₁ N₂ n a - q =\n      x * (N₁ + N₂ - n) * (n * q - a) /\n        ((x * (N₁ - a) + N₂ - n + a) *\n          (x * (N₁ - n * q) + N₂ - n + n * q))",
+      "signature_sha256": "923708f474c2193a021285b0fb6b0d2b73f8ba390e010574c9156f51e62a33db",
+      "source": {
+        "bytes": 6350,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+        "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ANCHOR-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+      "name": "CarfProofs.Projects.PS4LR.anchor_iff",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem anchor_iff (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden : x * (N₁ - a) + N₂ - n + a ≠ 0) :\n    p_plug_xR x N₁ N₂ n a = q ↔ a = n * q",
+      "signature_sha256": "de51c755fdd9d9f9e9c77026a564bebb76d5ecc3d0d2040012e4613748708deb",
+      "source": {
+        "bytes": 6350,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+        "sha256": "4bd6ae93269cf89de13f92622d66234edc44ee4200bed5443ceb90009dd05cf3"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaKernel",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "noncomputable def betaKernel (α β : ℕ) (t : ℝ) : ℝ",
+      "signature_sha256": "ba6d9999e6daf86c0b86f6744b4b4c54b06ffd14d5882c329ff038e14ca32b6a",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.incompleteBeta",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "noncomputable def incompleteBeta (α β : ℕ) (p : ℝ) : ℝ",
+      "signature_sha256": "3464d84856b2179260ad7fe0d7ea04c74f6f4fd3532b75905bc54e95775035a3",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "noncomputable def regularizedIncompleteBeta (α β : ℕ) (p : ℝ) : ℝ",
+      "signature_sha256": "b390d051f87158ec1f69b240121ce2e99bcbd83818d32364c5062d13cb46a85e",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaBinomialSize",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "def betaBinomialSize (α β : ℕ) : ℕ",
+      "signature_sha256": "4efdbdbc78a34ff84e028f1fd4baf060aec27d489cbb3ca7f54b35d572a87fc4",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "def betaBinomialUpperTail (α β : ℕ) (p : ℝ) : ℝ",
+      "signature_sha256": "40225dee963e8e52c87f69a44536b41e8a2e43677e7ca8c2ae631f81656ea96e",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaBinomialLowerTail",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "def betaBinomialLowerTail (α β : ℕ) (p : ℝ) : ℝ",
+      "signature_sha256": "cfd8084b0f1d201ff7a3390edc9f65b7b646ec3a784f2b318f256ef45929feaf",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "noncomputable def betaTailPolynomial (n a : ℕ) : Polynomial ℝ",
+      "signature_sha256": "55963661ff31170795aed32077dda7c9fc9db1cb6eda4c517577936f42fcebfb",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaBernstein_derivative",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaBernstein_derivative (n k : ℕ) (hk : 1 ≤ k) :\n    (bernsteinPolynomial ℝ n k).derivative =\n      (n : Polynomial ℝ) *\n        (bernsteinPolynomial ℝ (n - 1) (k - 1) - bernsteinPolynomial ℝ (n - 1) k)",
+      "signature_sha256": "ca183a73bd332d99394237cc70e70a6b1ecaad0c6f97e30d5feff41c3804c0d4",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.beta_sum_difference",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem beta_sum_difference (f : ℕ → Polynomial ℝ) (n a : ℕ)\n    (ha : 1 ≤ a) (han : a ≤ n) :\n    (∑ k ∈ Finset.Icc a n, (f (k - 1) - f k)) = f (a - 1) - f n",
+      "signature_sha256": "c37f8a30f78c9641b13fb5034c15c1e912a43cfedde52f144b6a8028b1a8add8",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaTailPolynomial_derivative (n a : ℕ) (ha : 1 ≤ a) (han : a ≤ n) :\n    (betaTailPolynomial n a).derivative =\n      (n : Polynomial ℝ) * bernsteinPolynomial ℝ (n - 1) (a - 1)",
+      "signature_sha256": "4f53b697a156e1c396024e4bf6dd18309343c0e121591a8e6e50093f543a5a32",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaTailPolynomial_eval (α β : ℕ) (p : ℝ) :\n    (betaTailPolynomial (betaBinomialSize α β) α).eval p = betaBinomialUpperTail α β p",
+      "signature_sha256": "3c52817e0c40747d12a416ae6108f09e9a17f17af00266c29fce22728b6e6e83",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial_zero",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaTailPolynomial_zero (n a : ℕ) (ha : 1 ≤ a) :\n    (betaTailPolynomial n a).eval 0 = 0",
+      "signature_sha256": "0281032a98c670b5b7ad253beadf32491d82a8f9b2a5e511100a66af66c5acd2",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial_one",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaTailPolynomial_one (n a : ℕ) (han : a ≤ n) :\n    (betaTailPolynomial n a).eval 1 = 1",
+      "signature_sha256": "4f76cb5270bcfd31ac2e8353ba643391af8cb9cfa8b3d6a0d1115bdd7093ea7f",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaDerivativeScale",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "noncomputable def betaDerivativeScale (α β : ℕ) : ℝ",
+      "signature_sha256": "2bb9f232d1fa84d0e8a39db049d46cbc08708da4c884428b3ccf5f911fd1214b",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaDerivativeScale_pos",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaDerivativeScale_pos (α β : ℕ) (hα : 1 ≤ α) (hβ : 1 ≤ β) :\n    0 < betaDerivativeScale α β",
+      "signature_sha256": "af77d78cd30d0ffff8b3fc1fa9465e537c87aaf04378e57119e2f5a3b382e6c0",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaTail_hasDerivAt",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaTail_hasDerivAt (α β : ℕ) (hα : 1 ≤ α) (hβ : 1 ≤ β) (p : ℝ) :\n    HasDerivAt (fun t => (betaTailPolynomial (betaBinomialSize α β) α).eval t)\n      (betaDerivativeScale α β * betaKernel α β p) p",
+      "signature_sha256": "f46acdd15ef74fc1624a01d2b6a56f4d15910fc4eb3aa614faefeb00aa106370",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaTail_integral",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaTail_integral (α β : ℕ) (hα : 1 ≤ α) (hβ : 1 ≤ β) (p : ℝ) :\n    betaBinomialUpperTail α β p = betaDerivativeScale α β * incompleteBeta α β p",
+      "signature_sha256": "caf584269f85522ad67049b2a8c288d0600a6e846d279b06a274bd970a97c155",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaTail_one",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaTail_one (α β : ℕ) (hβ : 1 ≤ β) : betaBinomialUpperTail α β 1 = 1",
+      "signature_sha256": "6bd0614f1389f7a2da4f0ed2e8636937873bd354a8e0b0b4d9bae1b3c662d12e",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem incompleteBeta_one_pos\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β) :\n    0 < incompleteBeta α β 1",
+      "signature_sha256": "4464c91421d735129315032f407b1c2ad7372a11658dfcf31b25bda44b6dd4ac",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem regularizedIncompleteBeta_eq_upperTail\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    regularizedIncompleteBeta α β p = betaBinomialUpperTail α β p",
+      "signature_sha256": "cd2f96fa15d88d6e4a862151e3519d38975c970e4d780644f2728b585d2081e4",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.betaBinomial_tails_sum",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem betaBinomial_tails_sum (α β : ℕ) (hα : 1 ≤ α) (hβ : 1 ≤ β) (p : ℝ) :\n    betaBinomialLowerTail α β p + betaBinomialUpperTail α β p = 1",
+      "signature_sha256": "d8049e21c6e739964941ae4ef50a2f74285dde0924bf344afb4117394fb42693",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem one_sub_regularizedIncompleteBeta_eq_lowerTail\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    1 - regularizedIncompleteBeta α β p = betaBinomialLowerTail α β p",
+      "signature_sha256": "dd40995eeaa98feb8c6cf52639c4bec563310aebf5382e2b3f7c75fac05b245a",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TAIL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails",
+      "proof_mapping": "formal/f2_beta_binomial.md",
+      "signature": "theorem posterior_regularizedIncompleteBeta_tails\n    (a n : ℕ)\n    (ha : a ≤ n)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    regularizedIncompleteBeta (a + 1) (n - a + 1) p =\n      ∑ k ∈ Finset.Icc (a + 1) (n + 1),\n        (Nat.choose (n + 1) k : ℝ) * p ^ k * (1 - p) ^ (n + 1 - k) ∧\n    1 - regularizedIncompleteBeta (a + 1) (n - a + 1) p =\n      ∑ k ∈ Finset.Icc 0 a,\n        (Nat.choose (n + 1) k : ℝ) * p ^ k * (1 - p) ^ (n + 1 - k)",
+      "signature_sha256": "59c4c9616822f5bc5bf5d7753576fb8cf1f109be43c34935774f690ff8328585",
+      "source": {
+        "bytes": 9481,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+        "sha256": "ac5416e987794275ffad1a89326211603e172a53cc48399c5646fcf9ccea4198"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-ERROR-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+      "name": "CarfProofs.Projects.PS4LR.candidateErrorBound",
+      "proof_mapping": "formal/f1_candidate_error.md",
+      "signature": "def candidateErrorBound (c lo hi : ℚ) : ℚ",
+      "signature_sha256": "eb4d01c526b6f70ee8cb17f6be5ac7994af9ca24bb5e6d35942e9f06a2202c68",
+      "source": {
+        "bytes": 2079,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+        "sha256": "7c989ddd84a67d50573ff7f8be93a829498b465cd7beb22d550ca8f00e556e60"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-ERROR-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+      "name": "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint",
+      "proof_mapping": "formal/f1_candidate_error.md",
+      "signature": "theorem abs_sub_le_max_endpoint\n    {c lo q hi : ℝ}\n    (hloq : lo ≤ q)\n    (hqhi : q ≤ hi) :\n    |c - q| ≤ max |c - lo| |c - hi|",
+      "signature_sha256": "661f18eedddb9b07516b886278683e14d529583b072415c97059145deb2d59c8",
+      "source": {
+        "bytes": 2079,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+        "sha256": "7c989ddd84a67d50573ff7f8be93a829498b465cd7beb22d550ca8f00e556e60"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-ERROR-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+      "name": "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound",
+      "proof_mapping": "formal/f1_candidate_error.md",
+      "signature": "theorem rootBracketCheck_candidate_error_sound\n    (n x N₁ N₂ c lo hi : ℚ)\n    (accepted : rootBracketCheck n x N₁ N₂ lo hi = true) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n      (∀ p ∈ Set.Ioo (0 : ℝ) 1,\n        Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) p = 0 → p = q) ∧\n      ORR ((n : ℝ) * q) ((n : ℝ) * (1 - q))\n        ((N₁ : ℝ) - (n : ℝ) * q)\n        ((N₂ : ℝ) - (n : ℝ) + (n : ℝ) * q) = (x : ℝ) ∧\n      |(c : ℝ) - q| ≤ (candidateErrorBound c lo hi : ℝ)",
+      "signature_sha256": "58ae97a751c5933b99b53b9b0ca03aa059cea1b3fb6c0f1ebb2afbc8337aba9c",
+      "source": {
+        "bytes": 2079,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+        "sha256": "7c989ddd84a67d50573ff7f8be93a829498b465cd7beb22d550ca8f00e556e60"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+      "name": "CarfProofs.Projects.PS4LR.π",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "def π (N₁ N : Rat) : Rat",
+      "signature_sha256": "afe1ce5b21e213c2f313d464a979101703ea88fa937bc44ec05306537f334e3b",
+      "source": {
+        "bytes": 480,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+        "sha256": "59b56bcaf23b7947b9389afb3325179e42d2837979854aa36b95b42706f97f4a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+      "name": "CarfProofs.Projects.PS4LR.p_plug",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "def p_plug (N₁ a N n : Rat) : Rat",
+      "signature_sha256": "491112a3c892f19c6b3fb3361c38f9b2940f26313bdb4cb0c139cf4dd98d85de",
+      "source": {
+        "bytes": 480,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+        "sha256": "59b56bcaf23b7947b9389afb3325179e42d2837979854aa36b95b42706f97f4a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+      "name": "CarfProofs.Projects.PS4LR.p_plug_x",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "def p_plug_x (x N₁ N₂ n a : Rat) : Rat",
+      "signature_sha256": "534af70bb96e7e0500df401900dc47c265d687b5ba26f76ae06ff13f29f72217",
+      "source": {
+        "bytes": 480,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+        "sha256": "59b56bcaf23b7947b9389afb3325179e42d2837979854aa36b95b42706f97f4a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+      "name": "CarfProofs.Projects.PS4LR.OR",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "def OR (a b c d : Rat) : Rat",
+      "signature_sha256": "83617599d0e4690f2ab19192c19559215e732176676b21f5f25ca1c417709534",
+      "source": {
+        "bytes": 480,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+        "sha256": "59b56bcaf23b7947b9389afb3325179e42d2837979854aa36b95b42706f97f4a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-MONOTONICITY-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean",
+      "name": "CarfProofs.Projects.PS4LR.p_plug_x_difference_identity",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem p_plug_x_difference_identity\n    (x N₁ N₂ n a₁ a₂ : Rat)\n    (hden₁ : x * (N₁ - a₁) + N₂ - n + a₁ ≠ 0)\n    (hden₂ : x * (N₁ - a₂) + N₂ - n + a₂ ≠ 0) :\n    p_plug_x x N₁ N₂ n a₂ - p_plug_x x N₁ N₂ n a₁ =\n      x * (N₁ + N₂ - n) * (a₁ - a₂) /\n        ((x * (N₁ - a₂) + N₂ - n + a₂) * (x * (N₁ - a₁) + N₂ - n + a₁))",
+      "signature_sha256": "cf7679f3e1fb1168c7ba686cee08ced7db4238afdfba3b8ae5695e5844434876",
+      "source": {
+        "bytes": 1671,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean",
+        "sha256": "432ac41e715f6f910117922ca1ad3b360ffad67e08ed37948c878a9e5b20d1ea"
+      }
+    },
+    {
+      "claim_id": "PS4LR-MONOTONICITY-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean",
+      "name": "CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem p_plug_x_strict_antitone\n    (x N₁ N₂ n a₁ a₂ : Rat)\n    (hx : 0 < x)\n    (hNn : 0 < N₁ + N₂ - n)\n    (ha : a₁ < a₂)\n    (hden₁ : 0 < x * (N₁ - a₁) + N₂ - n + a₁)\n    (hden₂ : 0 < x * (N₁ - a₂) + N₂ - n + a₂) :\n    p_plug_x x N₁ N₂ n a₂ < p_plug_x x N₁ N₂ n a₁",
+      "signature_sha256": "b64a92a6e2a6238a09a0113e2e4db49f93fa1cf07c7203e2025c9dc34a1e5872",
+      "source": {
+        "bytes": 1671,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean",
+        "sha256": "432ac41e715f6f910117922ca1ad3b360ffad67e08ed37948c878a9e5b20d1ea"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.binomialMass",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "def binomialMass (n : ℕ) (p : ℝ) (k : ℕ) : ℝ",
+      "signature_sha256": "cc279a94a5ed76674a6be98b59763f170ae994be7948be042fbd25017c715a6c",
+      "source": {
+        "bytes": 775,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+        "sha256": "4c7f4956946e0296a6dabf28db3d7a1045e3ae3324edb58f05dda4f6eaa23596"
+      }
+    },
+    {
+      "claim_id": "PS4LR-PROBABILITY-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.binomialMass_nonneg",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem binomialMass_nonneg (n k : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) :\n    0 ≤ binomialMass n p k",
+      "signature_sha256": "c78ef8ec8a8a84c2a2271e02891e45fa451ae61fc6d09d3927867d20c1c1e654",
+      "source": {
+        "bytes": 775,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+        "sha256": "4c7f4956946e0296a6dabf28db3d7a1045e3ae3324edb58f05dda4f6eaa23596"
+      }
+    },
+    {
+      "claim_id": "PS4LR-PROBABILITY-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+      "name": "CarfProofs.Projects.PS4LR.binomialMass_sum",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem binomialMass_sum (n : ℕ) (p : ℝ) :\n    (∑ k ∈ Finset.range (n + 1), binomialMass n p k) = 1",
+      "signature_sha256": "f0b459fbdec9e8d199f2d70f35c5ff0f060b7bb70f1369b2df1d62ae0881275a",
+      "source": {
+        "bytes": 775,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+        "sha256": "4c7f4956946e0296a6dabf28db3d7a1045e3ae3324edb58f05dda4f6eaa23596"
+      }
+    },
+    {
+      "claim_id": "PS4LR-QUADRATIC-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean",
+      "name": "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem fixed_boundary_quadratic\n    (x N₁ N₂ n p : Rat)\n    (hn : n ≠ 0)\n    (hp : 1 - p ≠ 0)\n    (hc : N₁ - n * p ≠ 0) :\n    OR\n        (n * p)\n        (n * (1 - p))\n        (N₁ - n * p)\n        (N₂ - n + n * p) = x ↔\n      n * (x - 1) * p ^ 2 - (x * (N₁ + n) + N₂ - n) * p + x * N₁ = 0",
+      "signature_sha256": "885ecb3c000ecaba7ab1780e0215b78310f410b1bc0c94daf08ad0d1c0b93ace",
+      "source": {
+        "bytes": 1177,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean",
+        "sha256": "cd7154cb4f26257eae47a4d7fdf04b47f7a18a2198dfa77fcf90c82bcc942df2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-QUADRATIC-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean",
+      "name": "CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem quadratic_at_one_eq_pi\n    (N₁ N₂ n p : Rat)\n    (hN : N₁ + N₂ ≠ 0) :\n    n * (((1 : Rat) - 1) * p ^ 2) - (((1 : Rat) * (N₁ + n) + N₂ - n) * p) + (1 : Rat) * N₁ = 0 ↔\n      p = π N₁ (N₁ + N₂)",
+      "signature_sha256": "91a69f6840667c2bd35bff63820f9e4c9d43e9293734b46096215f33111df119",
+      "source": {
+        "bytes": 1177,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean",
+        "sha256": "cd7154cb4f26257eae47a4d7fdf04b47f7a18a2198dfa77fcf90c82bcc942df2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+      "name": "CarfProofs.Projects.PS4LR.ORR",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "noncomputable def ORR (a b c d : ℝ) : ℝ",
+      "signature_sha256": "8eb0b362ff85322af49764be78c4c913be8e9e6188a434eb8f447bc04a1218a1",
+      "source": {
+        "bytes": 5058,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+        "sha256": "c9fcf75497e66568db2fd7fe3a43a2a9170ea153fa0108b1c47754e757f7a8db"
+      }
+    },
+    {
+      "claim_id": "PS4LR-CELLS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+      "name": "CarfProofs.Projects.PS4LR.OR_cast",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem OR_cast (a b c d : ℚ) :\n    ((OR a b c d : ℚ) : ℝ) = ORR (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ)",
+      "signature_sha256": "e4db2f4191f59e12e4d20ead80fe262b53137ad6d12b2849598382677030b516",
+      "source": {
+        "bytes": 5058,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+        "sha256": "c9fcf75497e66568db2fd7fe3a43a2a9170ea153fa0108b1c47754e757f7a8db"
+      }
+    },
+    {
+      "claim_id": "PS4LR-CELLS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+      "name": "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem fixed_boundary_quadratic_real\n    (x N₁ N₂ n p : ℝ)\n    (hn : n ≠ 0)\n    (hp : 1 - p ≠ 0)\n    (hc : N₁ - n * p ≠ 0) :\n    ORR (n * p) (n * (1 - p)) (N₁ - n * p) (N₂ - n + n * p) = x ↔\n      Q n x N₁ N₂ p = 0",
+      "signature_sha256": "a516698a5c936aa4cd569244ab68b71bf3a3292d6a50c0bd8d2f4ce277a9c4c8",
+      "source": {
+        "bytes": 5058,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+        "sha256": "c9fcf75497e66568db2fd7fe3a43a2a9170ea153fa0108b1c47754e757f7a8db"
+      }
+    },
+    {
+      "claim_id": "PS4LR-CELLS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+      "name": "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem Q_eq_cell_form (n x N₁ N₂ p : ℝ) :\n    Q n x N₁ N₂ p =\n      x * (N₁ - n * p) * (1 - p) - p * (N₂ - n + n * p)",
+      "signature_sha256": "539aea84866e05adbbbec51740f1ed3f29fec417ad853b594ff5d940fac68d79",
+      "source": {
+        "bytes": 5058,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+        "sha256": "c9fcf75497e66568db2fd7fe3a43a2a9170ea153fa0108b1c47754e757f7a8db"
+      }
+    },
+    {
+      "claim_id": "PS4LR-CELLS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+      "name": "CarfProofs.Projects.PS4LR.root_cells_pos",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem root_cells_pos (n x N₁ N₂ p : ℝ)\n    (hx : 0 < x)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hp_mem : p ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ p = 0) :\n    0 < N₁ - n * p ∧ 0 < N₂ - n + n * p",
+      "signature_sha256": "efb8d6f5a6408d64c00c22e2264da4cd45295bae1f9f518187be6a50c9e50b80",
+      "source": {
+        "bytes": 5058,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+        "sha256": "c9fcf75497e66568db2fd7fe3a43a2a9170ea153fa0108b1c47754e757f7a8db"
+      }
+    },
+    {
+      "claim_id": "PS4LR-CELLS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+      "name": "CarfProofs.Projects.PS4LR.root_expected_table_or",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem root_expected_table_or (n x N₁ N₂ p : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hp_mem : p ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ p = 0) :\n    ORR (n * p) (n * (1 - p)) (N₁ - n * p) (N₂ - n + n * p) = x",
+      "signature_sha256": "6f7e7f84facf200386454231fba2298d22ee0bcbef9d0a757b57a3053629039f",
+      "source": {
+        "bytes": 5058,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+        "sha256": "c9fcf75497e66568db2fd7fe3a43a2a9170ea153fa0108b1c47754e757f7a8db"
+      }
+    },
+    {
+      "claim_id": "PS4LR-MIXED-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/MixedValidation.lean",
+      "name": "CarfProofs.Projects.PS4LR.mixed_table_or_eq_x",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem mixed_table_or_eq_x\n    (x n c d : Rat)\n    (hn : n ≠ 0)\n    (hc : c ≠ 0)\n    (hd : d ≠ 0)\n    (hden : x * c + d ≠ 0) :\n    OR\n        (n * (x * c / (x * c + d)))\n        (n * (d / (x * c + d)))\n        c\n        d = x",
+      "signature_sha256": "116dbf992f27c69ca882fadb5fcb4406e13df7f2db404a3ac5ab11067e9af950",
+      "source": {
+        "bytes": 458,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/MixedValidation.lean",
+        "sha256": "852d19a01a97d584526f68d9884e39a53356e508ca599ffc4f6c9b57582c7877"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DISPLACEMENT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean",
+      "name": "CarfProofs.Projects.PS4LR.plug_minus_pi_identity",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem plug_minus_pi_identity\n    (N₁ a N n : Rat) (hN : N ≠ 0) (hNn : N - n ≠ 0) :\n    p_plug N₁ a N n - π N₁ N = -(a - n * π N₁ N) / (N - n)",
+      "signature_sha256": "a27c8bfed7ece8b3ab6f3f131638f20a03841887daa6ad2a9c79c38794c2da94",
+      "source": {
+        "bytes": 821,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean",
+        "sha256": "819d6ed863717b71442b1d975240faf1f6d59d5b0d1350cefb63b28a2d06bf4e"
+      }
+    },
+    {
+      "claim_id": "PS4LR-NULL-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean",
+      "name": "CarfProofs.Projects.PS4LR.expected_null_or_one",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem expected_null_or_one\n    (N₁ N₂ n : Rat)\n    (hN : N₁ + N₂ ≠ 0)\n    (hn : n ≠ 0)\n    (hN₁ : N₁ ≠ 0)\n    (hN₂ : N₂ ≠ 0)\n    (hNn : N₁ + N₂ - n ≠ 0) :\n    OR\n        (n * (N₁ / (N₁ + N₂)))\n        (n * (1 - N₁ / (N₁ + N₂)))\n        (N₁ - n * (N₁ / (N₁ + N₂)))\n        (N₂ - n * (1 - N₁ / (N₁ + N₂))) = 1",
+      "signature_sha256": "293dc0890950fb15e0d16fa0cb428e1b7655381e1a742d05307f364261fb2087",
+      "source": {
+        "bytes": 821,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean",
+        "sha256": "819d6ed863717b71442b1d975240faf1f6d59d5b0d1350cefb63b28a2d06bf4e"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.QR",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "def QR (n x N₁ N₂ p : ℚ) : ℚ",
+      "signature_sha256": "16ef37f72ac07986ebd817d2dd9bed40f40339a3bbf435bb9c7744d25edd86ee",
+      "source": {
+        "bytes": 3790,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+        "sha256": "9bd00f167b28219ca36a8019029fe687648742b8b6f197443d101e828b0ed4ee"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.rootBracketCondition",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "def rootBracketCondition (n x N₁ N₂ lo hi : ℚ) : Prop",
+      "signature_sha256": "74a18f9107add46a0ddba6650dc547539327495f606f28b946b78b1913aea4f3",
+      "source": {
+        "bytes": 3790,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+        "sha256": "9bd00f167b28219ca36a8019029fe687648742b8b6f197443d101e828b0ed4ee"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.rootBracketCheck",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "def rootBracketCheck (n x N₁ N₂ lo hi : ℚ) : Bool",
+      "signature_sha256": "bc62491af82171cd38ec1d43a162a5fcfcc12fc4cfacacc46fb20aab9d5741ed",
+      "source": {
+        "bytes": 3790,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+        "sha256": "9bd00f167b28219ca36a8019029fe687648742b8b6f197443d101e828b0ed4ee"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.QR_cast",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem QR_cast (n x N₁ N₂ p : ℚ) :\n    ((QR n x N₁ N₂ p : ℚ) : ℝ) =\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) (p : ℝ)",
+      "signature_sha256": "c00fb5b27cc219c8e0c4674d8dd18b27b405a6f980466517bc150f984a10e760",
+      "source": {
+        "bytes": 3790,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+        "sha256": "9bd00f167b28219ca36a8019029fe687648742b8b6f197443d101e828b0ed4ee"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.rootBracketCheck_iff",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem rootBracketCheck_iff (n x N₁ N₂ lo hi : ℚ) :\n    rootBracketCheck n x N₁ N₂ lo hi = true ↔\n      rootBracketCondition n x N₁ N₂ lo hi",
+      "signature_sha256": "8f0af5d1a2e09cc94c44c77ed4807bded21cf86390f5a191da7a92fef50edc56",
+      "source": {
+        "bytes": 3790,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+        "sha256": "9bd00f167b28219ca36a8019029fe687648742b8b6f197443d101e828b0ed4ee"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.rootBracketCheck_sound",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem rootBracketCheck_sound (n x N₁ N₂ lo hi : ℚ)\n    (accepted : rootBracketCheck n x N₁ N₂ lo hi = true) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n      (∀ p ∈ Set.Ioo (0 : ℝ) 1,\n        Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) p = 0 → p = q) ∧\n      ORR ((n : ℝ) * q) ((n : ℝ) * (1 - q))\n        ((N₁ : ℝ) - (n : ℝ) * q) ((N₂ : ℝ) - (n : ℝ) + (n : ℝ) * q) = (x : ℝ)",
+      "signature_sha256": "77ffeea8f0d5e28ab4f353cbf474f9848e0c4a264e6eef9c825ba41281dc84f3",
+      "source": {
+        "bytes": 3790,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+        "sha256": "9bd00f167b28219ca36a8019029fe687648742b8b6f197443d101e828b0ed4ee"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DEFINITIONS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.Q",
+      "proof_mapping": "formal/implementation_map.md",
+      "signature": "noncomputable def Q (n x N₁ N₂ p : ℝ) : ℝ",
+      "signature_sha256": "2d9e3e8b58525d318a63e88533b559508d0eea8da9f21d997aa5848f8fb39b2e",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-EXISTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.Q_at_zero",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem Q_at_zero (n x N₁ N₂ : ℝ) :\n    Q n x N₁ N₂ 0 = x * N₁",
+      "signature_sha256": "aec0a59b54fa2337d389c695249045f8171081f0931f8972c0f64d3423ba13e1",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-EXISTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.Q_at_one",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem Q_at_one (n x N₁ N₂ : ℝ) :\n    Q n x N₁ N₂ 1 = -N₂",
+      "signature_sha256": "5acfde85a98d8adaa80aca2324e79987e1987d4d83614db20704265832585e6c",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-EXISTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.Q_zero_pos",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem Q_zero_pos (n x N₁ N₂ : ℝ)\n    (hx : 0 < x) (hN₁ : 0 < N₁) :\n    0 < Q n x N₁ N₂ 0",
+      "signature_sha256": "2dd57e31c59609609d8466115ef515376f9ccca11c34b1f7d57fe011a8209e85",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-EXISTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.Q_one_neg",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem Q_one_neg (n x N₁ N₂ : ℝ)\n    (hN₂ : 0 < N₂) :\n    Q n x N₁ N₂ 1 < 0",
+      "signature_sha256": "9093f7f9b6300c7334c19693d0f88a7fe8bc1d52e59b9d8254ba9348351172ca",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-EXISTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.Q_continuous",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem Q_continuous (n x N₁ N₂ : ℝ) :\n    Continuous (Q n x N₁ N₂)",
+      "signature_sha256": "7a44022ada51234813e883781c4676d6e97a39fb55909526e41bd606259cd3f8",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-EXISTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.root_exists_in_unit_interval",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem root_exists_in_unit_interval (n x N₁ N₂ : ℝ)\n    (hx : 0 < x) (hN₁ : 0 < N₁) (hN₂ : 0 < N₂) :\n    ∃ p ∈ Set.Ioo 0 1, Q n x N₁ N₂ p = 0",
+      "signature_sha256": "b661449b413c28a7ee690b99a13fe0658cef643272c6e5a05b2fdbc24e1f412a",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-UNIQUE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.leading_coeff_pos",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem leading_coeff_pos (n x : ℝ)\n    (hx : 1 < x) (hn : 0 < n) :\n    0 < n * (x - 1)",
+      "signature_sha256": "1fb9587a585709aeb1a0cff0325387e65a9a110b353966bdaa09d146861c13b5",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-UNIQUE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem root_unique_in_unit_interval (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (_hN₁ : 0 < N₁) (hN₂ : 0 < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1) (hp₂_mem : p₂ ∈ Set.Ioo 0 1)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0) (hp₂_root : Q n x N₁ N₂ p₂ = 0) :\n    p₁ = p₂",
+      "signature_sha256": "bc0331ef823dcc36b8c731c20cb29c9a32d56cc704180a0a8c45dadafc10239f",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-ORDER-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.distinct_roots_product",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem distinct_roots_product (n x N₁ N₂ p₁ p₂ : ℝ)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    n * (x - 1) * p₁ * p₂ = x * N₁",
+      "signature_sha256": "c68a22797faf76e89ac5c32247b58d12943f5fa24225c0f68a4ed68d5c89ef42",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-ORDER-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.root_other_gt_one",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem root_other_gt_one (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (hN₁ : 0 < N₁) (hN₂ : 0 < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    1 < p₂",
+      "signature_sha256": "13a6a706c9674175d14eda9ca2d6940ca0a81aa4124876f95c459f90c1d04ac6",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-ROOT-ORDER-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+      "name": "CarfProofs.Projects.PS4LR.root_in_unit_is_smaller",
+      "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+      "signature": "theorem root_in_unit_is_smaller (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (hN₁ : 0 < N₁) (hN₂ : 0 < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    p₁ < p₂",
+      "signature_sha256": "62985a70f2912f6cc7fa499a58b617582e5780c4ae8d38e6dcef497044d8a29d",
+      "source": {
+        "bytes": 11815,
+        "path": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+        "sha256": "4fac2c652743264adb8be74f414663786c7e1a697e9ec181dbbb2f45404bf5a9"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DECOMPOSITION-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/Decomposition.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidencePoints_ratio",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidencePoints_ratio (u v : ℝ) (hu : 0 < u) (hv : 0 < v) :\n    evidencePoints (u / v) =\n      (Real.log u - Real.log v) / Real.log evidenceBase",
+      "signature_sha256": "aa67eb25e5a3c9e54e5f7b79e7aa6aab78af4e6966b2a40af2de5691df54a219",
+      "source": {
+        "bytes": 2422,
+        "path": "formal/lean/CoverageExtension/Decomposition.lean",
+        "sha256": "c606b3e2137261742465fc6b2be2b3fb14ff24d77862523987b8bab247507782"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DECOMPOSITION-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/Decomposition.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidencePoints_decomposition",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidencePoints_decomposition (ui uf vi vf : ℝ)\n    (hui : 0 < ui) (huf : 0 < uf) (hvi : 0 < vi) (hvf : 0 < vf) :\n    evidencePoints (ui / vf) - evidencePoints (uf / vf) =\n      evidencePoints (ui / vi) - evidencePoints (uf / vi) ∧\n    evidencePoints (ui / vi) - evidencePoints (ui / vf) =\n      evidencePoints (uf / vi) - evidencePoints (uf / vf) ∧\n    evidencePoints (ui / vi) - evidencePoints (uf / vf) =\n      (evidencePoints (ui / vf) - evidencePoints (uf / vf)) +\n      (evidencePoints (ui / vi) - evidencePoints (ui / vf))",
+      "signature_sha256": "6e6d5d6fdf085447fd37d2ede418d32564c66e595cc3cf819992a94efed8b7c0",
+      "source": {
+        "bytes": 2422,
+        "path": "formal/lean/CoverageExtension/Decomposition.lean",
+        "sha256": "c606b3e2137261742465fc6b2be2b3fb14ff24d77862523987b8bab247507782"
+      }
+    },
+    {
+      "claim_id": "PS4LR-DECOMPOSITION-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/Decomposition.lean",
+      "name": "CarfProofs.Projects.PS4LR.integratedScore_decomposition",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem integratedScore_decomposition (a n : ℕ) (ui uf vi vf : ℝ)\n    (hui : ui ∈ Set.Ioo (0 : ℝ) 1) (huf : uf ∈ Set.Ioo (0 : ℝ) 1)\n    (hvi : vi ∈ Set.Ioo (0 : ℝ) 1) (hvf : vf ∈ Set.Ioo (0 : ℝ) 1) :\n    evidencePoints (integratedScore a n ui vf) - evidencePoints (integratedScore a n uf vf) =\n      evidencePoints (integratedScore a n ui vi) - evidencePoints (integratedScore a n uf vi) ∧\n    evidencePoints (integratedScore a n ui vi) - evidencePoints (integratedScore a n ui vf) =\n      evidencePoints (integratedScore a n uf vi) - evidencePoints (integratedScore a n uf vf) ∧\n    evidencePoints (integratedScore a n ui vi) - evidencePoints (integratedScore a n uf vf) =\n      (evidencePoints (integratedScore a n ui vf) - evidencePoints (integratedScore a n uf vf)) +\n      (evidencePoints (integratedScore a n ui vi) -\n        evidencePoints (integratedScore a n ui vf))",
+      "signature_sha256": "05c8e1172c6f490b6bf9e27ecd55f4eb6161892897fd1b412cecde3f513db964",
+      "source": {
+        "bytes": 2422,
+        "path": "formal/lean/CoverageExtension/Decomposition.lean",
+        "sha256": "c606b3e2137261742465fc6b2be2b3fb14ff24d77862523987b8bab247507782"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidenceBase",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def evidenceBase : ℝ",
+      "signature_sha256": "f7bc0166a510b00e5c8a9926c5b97f9778a26f8926e374191339967813e371e0",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidencePoints",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def evidencePoints (s : ℝ) : ℝ",
+      "signature_sha256": "b13cd159527826ca52acce3494d9fefdbaa96c243320955858604f66d4fa17b5",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.signedTier",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def signedTier (e : ℝ) : ℤ",
+      "signature_sha256": "f93f6fb401e5e2cf072885d4a0ec5b99132d53f02997409b2bbce0720fe95af7",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreTier",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def scoreTier (s : ℝ) : ℤ",
+      "signature_sha256": "5547aeaba97f02a5769d7af78e8949a569dba479cd1fe82773b95397af49707d",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.positiveTier",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def positiveTier (e : ℝ) : ℤ",
+      "signature_sha256": "469f2c67119b563d2179ee74ccac6cecaae2b4e52b611d2c9bd719b1dd303914",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidenceBase_gt_one",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidenceBase_gt_one : 1 < evidenceBase",
+      "signature_sha256": "1e7215020f09fad651f128ea26634607b4f8ea65a9774c07b38cb0b7c87e343e",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidenceBase_pos",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidenceBase_pos : 0 < evidenceBase",
+      "signature_sha256": "5f37df7153a25d0041fd1263c8ccccf928610055a10f579aa9c07bf8dc7784ee",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidenceBase_log_pos",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidenceBase_log_pos : 0 < Real.log evidenceBase",
+      "signature_sha256": "3a00b49ac9be280829eb1682e188b2debcd75b316b57f7998f5e3e9b47031336",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidencePoints_pow",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidencePoints_pow (k : ℕ) : evidencePoints (evidenceBase ^ k) = k",
+      "signature_sha256": "1de7615a55ce11f68c94906ba5cd2f3a9bf25ab9895a6368300d60b238aa3e4e",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidencePoints_reciprocal_pow",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidencePoints_reciprocal_pow (k : ℕ) :\n    evidencePoints (1 / evidenceBase ^ k) = -(k : ℝ)",
+      "signature_sha256": "807fa38bc97e3bf609909ffce2ac4d6cc0c06ba6a622ce217bb42b4c5dac47cf",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidencePoints_mono",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidencePoints_mono (s t : ℝ) (hs : 0 < s) (hst : s ≤ t) :\n    evidencePoints s ≤ evidencePoints t",
+      "signature_sha256": "8d6370900b3e9822046a8af8d7193176e68c44e03c501660753c41ba36bae684",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.evidencePoints_threshold",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem evidencePoints_threshold (s : ℝ) (hs : 0 < s) (k : ℕ) :\n    ((k : ℝ) ≤ evidencePoints s ↔ evidenceBase ^ k ≤ s) ∧\n    (evidencePoints s ≤ -(k : ℝ) ↔ s ≤ 1 / evidenceBase ^ k)",
+      "signature_sha256": "a41c0071344c8dfbf3c56364e00861b65e1e3444f362624dda5acec30fb3bf2d",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreTier_eq_signedTier",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreTier_eq_signedTier (s : ℝ) (hs : 0 < s) :\n    scoreTier s = signedTier (evidencePoints s)",
+      "signature_sha256": "53afccdc2ffb091107256a584a587fa61bc0fbf5e22cc5b60a1ecc2b6532c66b",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.signedTier_mono",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem signedTier_mono : Monotone signedTier",
+      "signature_sha256": "3ffc62e542bf98fb6b4affe980296b74df437ac3be10e69cd7af7f4fdaee54be",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.signedTier_bounds",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem signedTier_bounds (e : ℝ) : -4 ≤ signedTier e ∧ signedTier e ≤ 4",
+      "signature_sha256": "e5a6609ba284397a7dc2bb534c5c9d2673d5d2e0ea9ee3b1a795d235c7411676",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.signedTier_boundaries",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem signedTier_boundaries :\n    signedTier 1 = 1 ∧ signedTier 2 = 2 ∧ signedTier 4 = 3 ∧ signedTier 8 = 4 ∧\n    signedTier (-1) = -1 ∧ signedTier (-2) = -2 ∧ signedTier (-4) = -3 ∧\n    signedTier (-8) = -4",
+      "signature_sha256": "81e37052faed68b26c0fe447585d96022e275cbf8bf706f069e78c519933ac38",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreTier_neutral",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreTier_neutral : scoreTier 1 = 0",
+      "signature_sha256": "00950704e96ff46ee6bf9dcfde211fbd618345e8913e606de0a31285377f9ce6",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.positiveTier_agrees_above_one",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem positiveTier_agrees_above_one (s : ℝ) (hs : 1 ≤ s) :\n    positiveTier (evidencePoints s) = scoreTier s",
+      "signature_sha256": "88ee1f291497b8cbf906841f805a16314e63bd15259a9da3e55cc03e13f89888",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-TIERS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+      "name": "CarfProofs.Projects.PS4LR.positiveTier_zero_below_one",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem positiveTier_zero_below_one (s : ℝ) (hs : 0 < s) (hs1 : s ≤ 1) :\n    positiveTier (evidencePoints s) = 0",
+      "signature_sha256": "a468d6c23726bb0f87df9b816167ebee23a09f9b6353bb4e6d9e4ae83c6e2345",
+      "source": {
+        "bytes": 4703,
+        "path": "formal/lean/CoverageExtension/EvidenceTiers.lean",
+        "sha256": "e6b79a25c77060a5096a7fe251f9831105a9011eff13d03e9dd2eff0cebebfd2"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eventProbability",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def eventProbability (n : ℕ) (p : ℝ) (s : Finset ℕ) : ℝ",
+      "signature_sha256": "39fd4133b0d3daed0970e54031a3664ce1c9b7b0c3136cacae2e8e6d70d36325",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eventProbability_nonneg",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem eventProbability_nonneg (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1)\n    (s : Finset ℕ) : 0 ≤ eventProbability n p s",
+      "signature_sha256": "792d1e10471bf7dd0b1312f1a6377b9e6fa830a8b7f849da1e62b2bc30d0b5d8",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eventProbability_support",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem eventProbability_support (n : ℕ) (p : ℝ) :\n    eventProbability n p (Finset.range (n + 1)) = 1",
+      "signature_sha256": "0f2b3db6758bc1bbf48d6606a9667fc3c64150140701cffd41644d0db65f5125",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eventProbability_mono",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem eventProbability_mono (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1)\n    (s t : Finset ℕ) (hst : s ⊆ t) :\n    eventProbability n p s ≤ eventProbability n p t",
+      "signature_sha256": "548a92daf9dca343d0c3ad4e1b77b63589cdd3e1fdc714a8741cf96a3b98c7bc",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eventProbability_le_one",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem eventProbability_le_one (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1)\n    (s : Finset ℕ) : eventProbability n p s ≤ 1",
+      "signature_sha256": "ebc8cf1b016414ec0de40a6b58f1199a37664cee4ee565906cb864fd3aa9355e",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eventProbability_disjoint_union",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem eventProbability_disjoint_union (n : ℕ) (p : ℝ) (s t : Finset ℕ)\n    (hst : Disjoint s t) :\n    eventProbability n p (s ∪ t) = eventProbability n p s + eventProbability n p t",
+      "signature_sha256": "8650d2e22352737e938a8b5062c38e8788d2fb21629b509385b11dd494ebd8b5",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eventProbability_complement",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem eventProbability_complement (n : ℕ) (p : ℝ) (s : Finset ℕ) :\n    eventProbability n p s +\n      eventProbability n p (Finset.range (n + 1) \\ s) = 1",
+      "signature_sha256": "603e3b8dc3a3eba3ae7af45b9f852f7d4bd818d800750de9a0cc2b679216aa87",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eligibleEvent",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def eligibleEvent (n : ℕ) (eligible : ℕ → Prop) [DecidablePred eligible]\n    (r : ℕ → Prop) [DecidablePred r] : Finset ℕ",
+      "signature_sha256": "bb67b6557ab4d8c1e4bb8a42a330f26b55a1db6cddde38da705e4346f5e3171b",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.tier_event_partition",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem tier_event_partition (n : ℕ) (eligible : ℕ → Prop) [DecidablePred eligible]\n    (ti tf : ℕ → ℤ) :\n    eligibleEvent n eligible (fun k => ti k ≠ tf k) =\n      eligibleEvent n eligible (fun k => tf k < ti k) ∪\n      eligibleEvent n eligible (fun k => ti k < tf k) ∧\n    Disjoint (eligibleEvent n eligible (fun k => tf k < ti k))\n      (eligibleEvent n eligible (fun k => ti k < tf k))",
+      "signature_sha256": "26d528d0e21c3500f773a2ab3eb4ac4ef4ca33701c956aef4c72ebb9a7846eb1",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.tier_disagreement_probability",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem tier_disagreement_probability (n : ℕ) (p : ℝ)\n    (eligible : ℕ → Prop) [DecidablePred eligible] (ti tf : ℕ → ℤ) :\n    eventProbability n p (eligibleEvent n eligible (fun k => ti k ≠ tf k)) =\n      eventProbability n p (eligibleEvent n eligible (fun k => tf k < ti k)) +\n      eventProbability n p (eligibleEvent n eligible (fun k => ti k < tf k))",
+      "signature_sha256": "4f28453c988c1603d4aaf71ada1bbecf4921b3889eb9cba4d8624250e7734801",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eligible_agreement_disagreement",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem eligible_agreement_disagreement (n : ℕ) (p : ℝ)\n    (eligible : ℕ → Prop) [DecidablePred eligible] (ti tf : ℕ → ℤ) :\n    eventProbability n p (eligibleEvent n eligible (fun k => ti k = tf k)) +\n      eventProbability n p (eligibleEvent n eligible (fun k => ti k ≠ tf k)) =\n      eventProbability n p (eligibleEvent n eligible (fun _ => True))",
+      "signature_sha256": "7d57fe513a32907d5125809d43a8b954264ced41ab3c352f9334014b10c42a92",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.eligible_excluded_probability",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem eligible_excluded_probability (n : ℕ) (p : ℝ)\n    (eligible : ℕ → Prop) [DecidablePred eligible] :\n    eventProbability n p (eligibleEvent n eligible (fun _ => True)) +\n      eventProbability n p (eligibleEvent n (fun k => ¬ eligible k) (fun _ => True)) = 1",
+      "signature_sha256": "515fb803a1e110f2e63cd7e47e1fc92d1c42aa6ee842655878817b83829d3fb6",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.positive_disagreement_subset",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem positive_disagreement_subset (n : ℕ) (eligible : ℕ → Prop) [DecidablePred eligible]\n    (ti tf : ℕ → ℤ) :\n    eligibleEvent n eligible (fun k => max (ti k) 0 ≠ max (tf k) 0) ⊆\n      eligibleEvent n eligible (fun k => ti k ≠ tf k)",
+      "signature_sha256": "57f6b5bf3dacecab124c734a5cdb5f062f8b6e4a6726ae79d32f4757a4a157b0",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.positive_disagreement_probability_le",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem positive_disagreement_probability_le (n : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1)\n    (eligible : ℕ → Prop) [DecidablePred eligible] (ti tf : ℕ → ℤ) :\n    eventProbability n p (eligibleEvent n eligible (fun k => max (ti k) 0 ≠ max (tf k) 0)) ≤\n      eventProbability n p (eligibleEvent n eligible (fun k => ti k ≠ tf k))",
+      "signature_sha256": "c5299331b07c984958e095a3f1a45eea7264cdb1a5c428b0bdcb26838181beea",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.pairedTierEvent",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def pairedTierEvent (n : ℕ) (i f : ℕ → Option ℤ)\n    (r : ℤ → ℤ → Prop) [DecidableRel r] : Finset ℕ",
+      "signature_sha256": "630e6b94d2df9d602fef179b0bdd91b6b7a5773f18a8a5f3292d232a10dd53d2",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.paired_missing_excluded",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem paired_missing_excluded (n k : ℕ) (i f : ℕ → Option ℤ)\n    (r : ℤ → ℤ → Prop) [DecidableRel r] (h : i k = none ∨ f k = none) :\n    k ∉ pairedTierEvent n i f r",
+      "signature_sha256": "25cb1d4d9376195c459b515bb88f912f8a294ceef92b8e9bf46d3197c8012364",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-EVENTS-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/FiniteEvents.lean",
+      "name": "CarfProofs.Projects.PS4LR.paired_disagreement_probability",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem paired_disagreement_probability (n : ℕ) (p : ℝ) (i f : ℕ → Option ℤ) :\n    eventProbability n p (pairedTierEvent n i f (fun x y => x ≠ y)) =\n      eventProbability n p (pairedTierEvent n i f (fun x y => y < x)) +\n      eventProbability n p (pairedTierEvent n i f (fun x y => x < y))",
+      "signature_sha256": "9380fa94bfb05646c72b20d628c8f2ea813bbf9da0f163640f270ef354dc4cd7",
+      "source": {
+        "bytes": 7700,
+        "path": "formal/lean/CoverageExtension/FiniteEvents.lean",
+        "sha256": "03824b02968aed36e0b27b4f24ff433c15e54be0b3074d289896e9bb15726c45"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreKernel",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def scoreKernel (a n : ℕ) (t : ℝ) : ℝ",
+      "signature_sha256": "f04810eaa14870ed032747c833294371e1aac5539e69ca65c8d348bd1cc7e96e",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreLower",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def scoreLower (a n : ℕ) (p : ℝ) : ℝ",
+      "signature_sha256": "b93b4185e3a82979bbd3c625b71efd7b0164dfa1b8b094b8a004b03edf450981",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreUpper",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def scoreUpper (a n : ℕ) (p : ℝ) : ℝ",
+      "signature_sha256": "cf7d3006aca432c26d90b1285bc31d2ee0b21c536536e430cac837345dc95d44",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.integratedScore",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def integratedScore (a n : ℕ) (u v : ℝ) : ℝ",
+      "signature_sha256": "6bd4a3eefe79ad01627147e7071aaf41889e0b87db89a15e2d0c62e4362d96bb",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreKernel_continuous",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreKernel_continuous (a n : ℕ) : Continuous (scoreKernel a n)",
+      "signature_sha256": "7084650166080b4b3b7ef3ec6187a468bc0d7da1e7c29c1dc7141c14c683b3d4",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreKernel_nonneg",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreKernel_nonneg (a n : ℕ) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :\n    0 ≤ scoreKernel a n t",
+      "signature_sha256": "8addf3bc082252776754a8f348445b3740f81206da9dbbd285680d958fb7bbaf",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreKernel_pos",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreKernel_pos (a n : ℕ) (t : ℝ) (ht : t ∈ Set.Ioo (0 : ℝ) 1) :\n    0 < scoreKernel a n t",
+      "signature_sha256": "739b1f505d70c629092d5e3e38e49e6a43104f5bf640a46c457a35c4f2b5b826",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreLower_pos",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreLower_pos (a n : ℕ) (p : ℝ) (hp : p ∈ Set.Ioo (0 : ℝ) 1) :\n    0 < scoreLower a n p",
+      "signature_sha256": "be184805d005cc3e07b3c83058e90681198fb19ad523163c202c751f786839f3",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreUpper_pos",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreUpper_pos (a n : ℕ) (p : ℝ) (hp : p ∈ Set.Ioo (0 : ℝ) 1) :\n    0 < scoreUpper a n p",
+      "signature_sha256": "72781a71eb21abed6c7327381e6130a4934e58239e0fa983e9fb0550c0b5060b",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreLower_eq_incompleteBeta",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreLower_eq_incompleteBeta (a n : ℕ) (p : ℝ) :\n    scoreLower a n p = incompleteBeta (a + 1) (n - a + 1) p",
+      "signature_sha256": "06d56d6d6e288b21833be5cda31fa81e0da6160e53d7b446c8f84c034b37ee01",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreUpper_eq_total_sub",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreUpper_eq_total_sub (a n : ℕ) (p : ℝ) :\n    scoreUpper a n p = scoreLower a n 1 - scoreLower a n p",
+      "signature_sha256": "e1b5f3815c1287df4130993695bdc14b1af16c6b5cc92d6fbf2c484510fda255",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.integratedScore_pos",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem integratedScore_pos (a n : ℕ) (u v : ℝ)\n    (hu : u ∈ Set.Ioo (0 : ℝ) 1) (hv : v ∈ Set.Ioo (0 : ℝ) 1) :\n    0 < integratedScore a n u v",
+      "signature_sha256": "00bb1b0a221ff32a0756f21238ba8d4b026fec264cc5a8fc80fd1a578510701c",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.integratedScore_eq_regularized",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem integratedScore_eq_regularized (a n : ℕ) (u v : ℝ)\n    (hv : v ∈ Set.Ioo (0 : ℝ) 1) :\n    integratedScore a n u v =\n      (1 - regularizedIncompleteBeta (a + 1) (n - a + 1) u) /\n        regularizedIncompleteBeta (a + 1) (n - a + 1) v",
+      "signature_sha256": "6e0ea063e0a309e31a0f819134b52adaa086f9505fbcf86ca7516926dfe24301",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.integratedScore_eq_finite_tails",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem integratedScore_eq_finite_tails (a n : ℕ) (ha : a ≤ n) (u v : ℝ)\n    (hu : u ∈ Set.Ioo (0 : ℝ) 1) (hv : v ∈ Set.Ioo (0 : ℝ) 1) :\n    integratedScore a n u v =\n      (∑ k ∈ Finset.Icc 0 a,\n        (Nat.choose (n + 1) k : ℝ) * u ^ k * (1 - u) ^ (n + 1 - k)) /\n      (∑ k ∈ Finset.Icc (a + 1) (n + 1),\n        (Nat.choose (n + 1) k : ℝ) * v ^ k * (1 - v) ^ (n + 1 - k))",
+      "signature_sha256": "6dfb7de947027917e54b19d9fbecfe759cd83b8816337d808e4b9f00d096a951",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.score_structural_endpoints",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem score_structural_endpoints (a n : ℕ) :\n    scoreUpper a n 1 = 0 ∧ scoreLower a n 0 = 0",
+      "signature_sha256": "caf3d585762865fc2d3dfe4126e2ce13d4618bfd489548bcd0419841cf905fc8",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreLower_total_pos",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreLower_total_pos (a n : ℕ) : 0 < scoreLower a n 1",
+      "signature_sha256": "c50a0f1b2d2960a71be26d178b28c348c6d097ebaa31c8efe8766369d6402b61",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreLower_pos_upto_one",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreLower_pos_upto_one (a n : ℕ) (p : ℝ)\n    (hp0 : 0 < p) (hp1 : p ≤ 1) : 0 < scoreLower a n p",
+      "signature_sha256": "ac83af2bbef253de179418128ea005354cec723ee25d545b43bb5f130d337cbe",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreUpper_pos_from_zero",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreUpper_pos_from_zero (a n : ℕ) (p : ℝ)\n    (hp0 : 0 ≤ p) (hp1 : p < 1) : 0 < scoreUpper a n p",
+      "signature_sha256": "93124a8b8902de19efb47313bc262cf0fac6cf6393fc771b07f50e06eb0c4bec",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.integratedScore_total_total",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem integratedScore_total_total (a n : ℕ) : integratedScore a n 0 1 = 1",
+      "signature_sha256": "f52ba80bab917e737cd80210d69274e884c61e050f35aa8561e26978b6076ef5",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreUpper_antitone",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreUpper_antitone (a n : ℕ) (u v : ℝ)\n    (hu : 0 ≤ u) (huv : u ≤ v) (hv : v ≤ 1) :\n    scoreUpper a n v ≤ scoreUpper a n u",
+      "signature_sha256": "8a655ef157ace442afd5fd85fa8b4a427e0e267b6855dfbaf70f24244e1a11d0",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/IntegratedScore.lean",
+      "name": "CarfProofs.Projects.PS4LR.integratedScore_antitone",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem integratedScore_antitone (a n : ℕ) (u v p : ℝ)\n    (hu : 0 ≤ u) (huv : u ≤ v) (hv : v ≤ 1)\n    (hp : p ∈ Set.Ioo (0 : ℝ) 1) :\n    integratedScore a n v p ≤ integratedScore a n u p",
+      "signature_sha256": "65e0632be362316a4cffde7bfa01d7772ae3753d0ace2b3edef7a1f775783040",
+      "source": {
+        "bytes": 6497,
+        "path": "formal/lean/CoverageExtension/IntegratedScore.lean",
+        "sha256": "d19cb786ab28d6b6084f2c3629b1f65c126efb2eef4701d609e37536c4d904f5"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreLowerTailR",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "def scoreLowerTailR (a n : ℕ) (p : ℚ) : ℚ",
+      "signature_sha256": "64d31d86dd27f0f5fc56b3c23c80fd6924b78a855af638ac5ba827aff2e311c9",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreUpperTailR",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "def scoreUpperTailR (a n : ℕ) (p : ℚ) : ℚ",
+      "signature_sha256": "f472a40eeb3722d5395e994e30b61183e4ce7b6d603358890b50ff8b5657344e",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreRational",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "def scoreRational (a n : ℕ) (u v : ℚ) : ℚ",
+      "signature_sha256": "d4dc70719470190a9dba380c7d1eabc4650bbd73e94608cec67e6086d7c6ae6c",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreRational_cast",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreRational_cast (a n : ℕ) (ha : a ≤ n) (u v : ℚ)\n    (hu : u ∈ Set.Ioo (0 : ℚ) 1) (hv : v ∈ Set.Ioo (0 : ℚ) 1) :\n    ((scoreRational a n u v : ℚ) : ℝ) = integratedScore a n (u : ℝ) (v : ℝ)",
+      "signature_sha256": "7c515f7734c281ceee4b7aee07c4bc85570e54294423fc06fd1e6982dab56c80",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.rationalTier",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "def rationalTier (s : ℚ) : ℤ",
+      "signature_sha256": "c2861d24eb6c43563218966bab649b00668c6677ebc8e50a080560554dd84625",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.rationalTier_cast",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem rationalTier_cast (s : ℚ) : rationalTier s = scoreTier (s : ℝ)",
+      "signature_sha256": "142e65649e641a49c9b7c0b1a87cd2298a850812efddd4d5cdc4b781a61c02ca",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreIntervalCondition",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "def scoreIntervalCondition (a n : ℕ) (x N₁ N₂ lo hi v lower upper : ℚ) : Prop",
+      "signature_sha256": "e038466a788c411faa8ed26dfcdc6f76e112aa6d0cb16da86cae8e512ab0611d",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreIntervalCheck",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "def scoreIntervalCheck (a n : ℕ) (x N₁ N₂ lo hi v lower upper : ℚ) : Bool",
+      "signature_sha256": "285c15e51bbf1b33c91d1f1c763223079a2abc30c8c3335a318c3b20f9927f16",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreIntervalCheck_iff",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreIntervalCheck_iff (a n : ℕ) (x N₁ N₂ lo hi v lower upper : ℚ) :\n    scoreIntervalCheck a n x N₁ N₂ lo hi v lower upper = true ↔\n      scoreIntervalCondition a n x N₁ N₂ lo hi v lower upper",
+      "signature_sha256": "4efba149ee63469d99a348dbd86d749fc6f90338e605f4bb44a065110d82cbbd",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreIntervalCheck_sound",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreIntervalCheck_sound (a n : ℕ) (x N₁ N₂ lo hi v lower upper : ℚ)\n    (accepted : scoreIntervalCheck a n x N₁ N₂ lo hi v lower upper = true) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n      (∀ r ∈ Set.Ioo (0 : ℝ) 1,\n        Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) r = 0 → r = q) ∧\n      integratedScore a n q (v : ℝ) ∈ Set.Icc (lower : ℝ) (upper : ℝ)",
+      "signature_sha256": "4b5d5317b5d99315bad1b05f3e4228948052423e19140b987d5bbfd7a8159400",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreTier_enclosure",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreTier_enclosure (s l u : ℝ) (hl : 0 < l) (hls : l ≤ s) (hsu : s ≤ u)\n    (ht : scoreTier l = scoreTier u) : scoreTier s = scoreTier l",
+      "signature_sha256": "91719151e2efa1f707794413a59dfe618f5936a45cfa8568f1dfabc443aa4d03",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "inductive",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.CertifiedDecision",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "inductive CertifiedDecision",
+      "signature_sha256": "7e01e5f35960fec9170f497bc0d5ed66adb6f4f6c897084f3ebc25cb288e90ba",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.certifiedScoreDecision",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "def certifiedScoreDecision (a n : ℕ) (x N₁ N₂ lo hi v lower upper : ℚ) : CertifiedDecision",
+      "signature_sha256": "b20eed095388a713d69ef2adc2d8fc7c6f983f868237f5727eb3eb2bd3d74b22",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.certifiedScoreDecision_sound",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem certifiedScoreDecision_sound (a n : ℕ) (x N₁ N₂ lo hi v lower upper : ℚ) (rank : ℤ)\n    (accepted : certifiedScoreDecision a n x N₁ N₂ lo hi v lower upper = .certified rank) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n      (∀ r ∈ Set.Ioo (0 : ℝ) 1,\n        Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) r = 0 → r = q) ∧\n      scoreTier (integratedScore a n q (v : ℝ)) = rank",
+      "signature_sha256": "4aa672d4b20cb4e7e7b0343ace1183c0c58d4917bdad3c3893691d15c1450c80",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.score_interval_thresholds",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem score_interval_thresholds (s : ℝ) (l u t : ℚ)\n    (hls : (l : ℝ) ≤ s) (hsu : s ≤ (u : ℝ)) :\n    (t ≤ l → (t : ℝ) ≤ s) ∧ (u < t → s < (t : ℝ)) ∧\n    (u ≤ t → s ≤ (t : ℝ)) ∧ (t < l → (t : ℝ) < s) ∧\n    (l = t → u = t → s = (t : ℝ))",
+      "signature_sha256": "6c5ec421db986ee12192d1984f60b5fde82caa7263261df2e8b9334501e23dbb",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-CERT-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "name": "CarfProofs.Projects.PS4LR.scoreIntervalCheck_exact_tie_sound",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem scoreIntervalCheck_exact_tie_sound (a n : ℕ) (x N₁ N₂ lo hi v t : ℚ)\n    (accepted : scoreIntervalCheck a n x N₁ N₂ lo hi v t t = true) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n      integratedScore a n q (v : ℝ) = (t : ℝ)",
+      "signature_sha256": "fbcca95a1e650d680bf02b9bddf0a0c6da5b188e20e08cb18cbf58dcb53c49e4",
+      "source": {
+        "bytes": 8879,
+        "path": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+        "sha256": "c18d7de79cd18ee4e3eb48910ab7bbf9b9f7f82c4b359adf1083135f46863a7f"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "inductive",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.ScoreValue",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "inductive ScoreValue",
+      "signature_sha256": "08a832c8bce8763ed5a881bef15de84685b8f59b89e18c5f27c85b5fe52f43b3",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.finiteScoreRank",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def finiteScoreRank : ScoreValue → Option ℤ",
+      "signature_sha256": "b147b1d4f567f437ce30d48a3acab461013cbfba4969e373cca1fa6984217f89",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.extendedScoreRank",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def extendedScoreRank : ScoreValue → Option ℤ",
+      "signature_sha256": "6f2cd0076647d93632746fbbbcd1ea705250a698957b541f7d7260b70c6166b7",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.pairedScoreable",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "def pairedScoreable (i f : Option ℤ) : Prop",
+      "signature_sha256": "9b17c6c0842ca06561ec3a77f98c6113bd1cc2dceb8fb6c4761324c3459136d6",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.finite_routes_agree",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem finite_routes_agree (s : ℝ) (hs : 0 < s) :\n    finiteScoreRank (.finite s hs) = extendedScoreRank (.finite s hs)",
+      "signature_sha256": "40b184689ced11b9055bdac3a01f8d1629376c34979176df7fe3ff29326e8a74",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.unavailable_not_neutral",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem unavailable_not_neutral :\n    extendedScoreRank .unavailable ≠ extendedScoreRank (.finite 1 zero_lt_one) ∧\n    ¬ pairedScoreable (extendedScoreRank .unavailable) (some 0)",
+      "signature_sha256": "1181bf89c14340bb390652a6002554533bacac85b570a3603376603cffa450b6",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.limiting_route_policy",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem limiting_route_policy :\n    finiteScoreRank .zeroLimit = none ∧ finiteScoreRank .infiniteLimit = none ∧\n    extendedScoreRank .zeroLimit = some (-4) ∧ extendedScoreRank .infiniteLimit = some 4",
+      "signature_sha256": "56780cb05bae7f50c9aefa2f0b6f4c49d035dce242b2d390cb43096fabf32c04",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.integratedScore_zero_limit",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem integratedScore_zero_limit (a n : ℕ) (v : ℝ) :\n    integratedScore a n 1 v = 0",
+      "signature_sha256": "30d850b40277d3a5b33014bae0b1e2531ee1ffb15f7419707e94943315166ecc",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "def",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.integralScoreValue",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "noncomputable def integralScoreValue (a n : ℕ) (u v : ℝ) : ScoreValue",
+      "signature_sha256": "46a03536c81bb95770e397e338c703287cbc9286e4c54a4a8190f9f5d2813fb7",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.interior_score_state",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem interior_score_state (a n : ℕ) (u v : ℝ)\n    (hu0 : 0 ≤ u) (hu1 : u < 1) (hv0 : 0 < v) (hv1 : v ≤ 1) :\n    integralScoreValue a n u v = .finite (integratedScore a n u v)\n      (div_pos (scoreUpper_pos_from_zero a n u hu0 hu1)\n        (scoreLower_pos_upto_one a n v hv0 hv1))",
+      "signature_sha256": "5303d85732dafb6083fc3ddd2c9bfbd381165f0bf37bbbf5a2395d5c71ac43c5",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.zero_limit_score_state",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem zero_limit_score_state (a n : ℕ) (v : ℝ) (hv0 : 0 < v) (hv1 : v ≤ 1) :\n    integralScoreValue a n 1 v = .zeroLimit",
+      "signature_sha256": "324e7da74a6e87318a2237bb7d32c6f00fb585e6ab240eaef1c904a09f57941e",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.infinite_limit_score_state",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem infinite_limit_score_state (a n : ℕ) (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u < 1) :\n    integralScoreValue a n u 0 = .infiniteLimit",
+      "signature_sha256": "38c3dcaf090bba204cb0c12994f6ef4a837f82c65acadd9a6044635c0a63c59b",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-SCORE-STATES-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "name": "CarfProofs.Projects.PS4LR.double_zero_unavailable",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem double_zero_unavailable (a n : ℕ) : integralScoreValue a n 1 0 = .unavailable",
+      "signature_sha256": "588a8ab04644f7eead116470fceda61eb8f0e7285017fb0ee55e1914592fd66f",
+      "source": {
+        "bytes": 3410,
+        "path": "formal/lean/CoverageExtension/ScoreStates.lean",
+        "sha256": "30158711f8e592bea0550111a4a3250f5591044b78b440ec6e969ae750cd171a"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.count_table_domain",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem count_table_domain (a b c d : ℕ)\n    (hcase : 0 < a + c) (hcontrol : 0 < b + d)\n    (hcarrier : 0 < a + b) (hnoncarrier : 0 < c + d) :\n    0 < ((a + c : ℕ) : ℝ) ∧ 0 < ((b + d : ℕ) : ℝ) ∧\n    0 < ((a + b : ℕ) : ℝ) ∧\n    0 < ((a + c : ℕ) : ℝ) + ((b + d : ℕ) : ℝ) - ((a + b : ℕ) : ℝ)",
+      "signature_sha256": "3f9a11153846d07e673a2dde550b1008b5e9e101a0c5fe5c4560a1cd39de7aae",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.count_pi_interior",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem count_pi_interior (a b c d : ℕ)\n    (hcase : 0 < a + c) (hcontrol : 0 < b + d) :\n    ((a + c : ℕ) : ℝ) / (((a + c : ℕ) : ℝ) + ((b + d : ℕ) : ℝ)) ∈\n      Set.Ioo (0 : ℝ) 1",
+      "signature_sha256": "3f8733a9b1178a04a32e2526e6d69d6d66273af1d15b7a9e60661682ac49ead2",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.count_fixed_root",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem count_fixed_root (a b c d : ℕ) (x : ℝ) (hx : 1 < x)\n    (hcase : 0 < a + c) (hcontrol : 0 < b + d)\n    (hcarrier : 0 < a + b) (hnoncarrier : 0 < c + d) :\n    ∃ q ∈ Set.Ioo (0 : ℝ) 1,\n      Q ((a + b : ℕ) : ℝ) x ((a + c : ℕ) : ℝ) ((b + d : ℕ) : ℝ) q = 0 ∧\n      (∀ r ∈ Set.Ioo (0 : ℝ) 1,\n        Q ((a + b : ℕ) : ℝ) x ((a + c : ℕ) : ℝ) ((b + d : ℕ) : ℝ) r = 0 → r = q) ∧\n      ORR (((a + b : ℕ) : ℝ) * q) (((a + b : ℕ) : ℝ) * (1 - q))\n        (((a + c : ℕ) : ℝ) - ((a + b : ℕ) : ℝ) * q)\n        (((b + d : ℕ) : ℝ) - ((a + b : ℕ) : ℝ) + ((a + b : ℕ) : ℝ) * q) = x",
+      "signature_sha256": "e09f189672783e099756640691d7504ab62a5c9288e4de3d8a06b7e52be9bd95",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.observed_cutoff_interior",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem observed_cutoff_interior (c d : ℕ) (x : ℝ)\n    (hc : 0 < c) (hd : 0 < d) (hx : 0 < x) :\n    x * (c : ℝ) / (x * (c : ℝ) + (d : ℝ)) ∈ Set.Ioo (0 : ℝ) 1",
+      "signature_sha256": "1698761979f9fac0296d8fae051e7d0f236887fc4e9d83b0d3e94e49782f537b",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.observed_cutoff_eq_plugin",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem observed_cutoff_eq_plugin (a b c d : ℕ) (x : ℝ) :\n    p_plug_xR x ((a + c : ℕ) : ℝ) ((b + d : ℕ) : ℝ) ((a + b : ℕ) : ℝ) (a : ℝ) =\n      x * (c : ℝ) / (x * (c : ℝ) + (d : ℝ))",
+      "signature_sha256": "4b13cc67c99e5d4cba75d386ba5bd0e39614a7721dd4a3260574456081d0faa7",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.observed_posterior_shapes",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem observed_posterior_shapes (a b : ℕ) :\n    a ≤ a + b ∧ (a + b - a + 1 = b + 1) ∧ 1 ≤ a + 1 ∧ 1 ≤ b + 1",
+      "signature_sha256": "2b0e1eb6e7d0a104aad6a025f61b13b8906913c1b7d1039549b26fd6770cc0cd",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.observed_score_positive",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem observed_score_positive (a b c d : ℕ) (x : ℝ)\n    (hc : 0 < c) (hd : 0 < d) (hx : 0 < x) :\n    0 < integratedScore a (a + b)\n      (x * (c : ℝ) / (x * (c : ℝ) + (d : ℝ)))\n      ((c : ℝ) / ((c : ℝ) + (d : ℝ)))",
+      "signature_sha256": "301e66f072dd22787a978ffada6bfa586e31357d31fc09c5a894a370eaaaf78d",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.count_fixed_score_positive",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem count_fixed_score_positive (a b c d : ℕ) (x : ℝ) (hx : 1 < x)\n    (hcase : 0 < a + c) (hcontrol : 0 < b + d)\n    (hcarrier : 0 < a + b) (hnoncarrier : 0 < c + d) :\n    ∃ q ∈ Set.Ioo (0 : ℝ) 1,\n      Q ((a + b : ℕ) : ℝ) x ((a + c : ℕ) : ℝ) ((b + d : ℕ) : ℝ) q = 0 ∧\n      0 < integratedScore a (a + b) q\n        (((a + c : ℕ) : ℝ) / (((a + c : ℕ) : ℝ) + ((b + d : ℕ) : ℝ)))",
+      "signature_sha256": "af22d43d4c819db58f829c8280b6da51cccf6d24ba9d04a8fc1c148b3b837022",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    },
+    {
+      "claim_id": "PS4LR-COUNT-DOMAIN-001",
+      "frozen_source_equivalent": true,
+      "kind": "theorem",
+      "module": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+      "name": "CarfProofs.Projects.PS4LR.observed_zero_cell_endpoints",
+      "proof_mapping": "formal/coverage_extension_20261030.md",
+      "signature": "theorem observed_zero_cell_endpoints (c d : ℕ) (x : ℝ) (hx : 0 < x) :\n    (c = 0 → x * (c : ℝ) / (x * (c : ℝ) + (d : ℝ)) = 0) ∧\n    (0 < c → d = 0 → x * (c : ℝ) / (x * (c : ℝ) + (d : ℝ)) = 1)",
+      "signature_sha256": "dec19c9822750295e3a8a4fe6814437030e0266a59529b436ef4e4d1c530c337",
+      "source": {
+        "bytes": 5040,
+        "path": "formal/lean/CoverageExtension/StatisticalDomain.lean",
+        "sha256": "641c43c52b329dc7522327a148b3957babc8f8d13ddda7d1b5ea77b09b3f56b7"
+      }
+    }
+  ],
+  "instances": [
+    {
+      "code_sha256": "c024550d08896b37ea4a18acbfc7e782ed3e89d4bba7f7973699cc4c3d08dd5d",
+      "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+      "source_equivalent": true
+    },
+    {
+      "code_sha256": "4bbac88ff4f2eaadebe441452c636b0ed7bafbe87bb8c6e42855e6e1341cbd91",
+      "module": "formal/lean/CoverageExtension/ScoreCertificate.lean",
+      "source_equivalent": true
+    },
+    {
+      "code_sha256": "c1f272483832b5da618c3b6581f8c4fd0d39f551264e877661b2884905ede548",
+      "module": "formal/lean/CoverageExtension/ScoreStates.lean",
+      "source_equivalent": true
+    }
+  ],
+  "status": "PASS"
+}

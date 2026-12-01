@@ -11,7 +11,7 @@ endif
 
 SWEEP_MANIFEST ?= artifacts/source/sweep_integrity.json
 SWEEP_ROOT ?= artifacts/source/sweeps/clare_refute_sweep_v1
-LEAN_MANIFEST ?= formal/lean_fingerprint.json
+LEAN_MANIFEST ?= formal/migration435/source-fingerprint.json
 LEAN_OLEAN_MANIFEST ?= formal/lean_olean_fingerprint.json
 
 RUN_ROOT := runs/$(RUN_ID)

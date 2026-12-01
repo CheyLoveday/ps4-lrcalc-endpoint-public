@@ -1,18 +1,27 @@
 name = "CarfProofs"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["CarfProofs"]
+defaultTargets = ["CarfProofs", "CoverageExtension"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
+# These Mathlib house-style rules do not apply to this consumer's generated
+# audit/fixture sources; proof and unused-argument linters remain enabled.
+linter.style.header = false
+linter.hashCommand = false
+linter.style.longLine = false
 maxSynthPendingDepth = 3
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.29.0"
+rev = "v4.35.0"
 
 [[lean_lib]]
 name = "CarfProofs"
+
+[[lean_lib]]
+name = "CoverageExtension"
+roots = ["CoverageExtension", "CoverageFixtures", "CoverageAudit", "AxiomAudit", "CertificateFixtures", "F1Audit", "F1Fixtures", "F2Audit", "F2Fixtures", "ExternalAudit"]

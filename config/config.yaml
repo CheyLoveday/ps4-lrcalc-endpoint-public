@@ -1,7 +1,7 @@
 artifacts:
   source_sweep_dir: artifacts/source/sweeps/clare_refute_sweep_v1
   sweep_integrity: artifacts/source/sweep_integrity.json
-  lean_fingerprint: formal/lean_fingerprint.json
+  lean_fingerprint: formal/migration435/source-fingerprint.json
   lean_olean_fingerprint: formal/lean_olean_fingerprint.json
 
 proof_repo: formal/lean

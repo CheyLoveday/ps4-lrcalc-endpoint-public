@@ -7,3 +7,7 @@ import CarfProofs.Projects.PS4LR.RootProperties
 import CarfProofs.Projects.PS4LR.FixedBoundaryReal
 import CarfProofs.Projects.PS4LR.AnchorRecovery
 import CarfProofs.Projects.PS4LR.RootPropertiesCheck
+import CarfProofs.Projects.PS4LR.RootCertificate
+import CarfProofs.Projects.PS4LR.FiniteBinomial
+import CarfProofs.Projects.PS4LR.CandidateError
+import CarfProofs.Projects.PS4LR.BetaBinomial

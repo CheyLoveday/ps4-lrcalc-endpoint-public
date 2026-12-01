@@ -1,0 +1,14 @@
+{
+  "title": "PS4-LRCalc endpoint analysis: reproducible manuscript and validation workspace",
+  "description": "Reproducibility archive for the observed-noncarrier endpoint analysis of Rowlands et al. (2024). It includes the manuscript, supplement, analysis code and scoped Lean validation. The MIT licence covers code. The manuscript text and original figures are licensed under CC BY 4.0. Third-party material retains its upstream terms.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Loveday, Chey",
+      "affiliation": "Overdog.AI LTD",
+      "orcid": "0000-0002-2291-372X"
+    }
+  ]
+}

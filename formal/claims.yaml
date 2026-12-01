@@ -1,0 +1,3301 @@
+schema_id: ps4lr_formal_claim_registry_v2
+canonical_proof_home: formal/lean
+publication_theorem_module: CarfProofs/Projects/PS4LR.lean
+policy: formal/lean_assurance_policy.md
+policy_sha256: f73c881f8f41dbfe0379cb4edef5302974a8bbed8a3bfc25646d293ecb92cad7
+paper_baseline_runner_commit: 194f6fb706093c5c21430aacc4bdcef90d9b9723
+paper_baseline_scientific_commit: ab61e840a780418ce2bddf13b060526033acca96
+lean_toolchain: leanprover/lean4:v4.35.0
+mathlib_revision: 56a005855ea17e0b0958f73ec801ae140b0a1679
+standard_axiom_allowlist:
+- propext
+- Classical.choice
+- Quot.sound
+claims:
+- id: PS4LR-NULL-001
+  title: Expected neutral table has odds ratio one
+  layer: mathematical_theorem
+  paper_label: S8 item 1 / Table S7 row 1
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.expected_null_or_one
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.expected_null_or_one
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean
+    signature: "theorem expected_null_or_one\n    (N₁ N₂ n : Rat)\n    (hN : N₁ + N₂ ≠ 0)\n    (hn : n ≠ 0)\n  \
+      \  (hN₁ : N₁ ≠ 0)\n    (hN₂ : N₂ ≠ 0)\n    (hNn : N₁ + N₂ - n ≠ 0) :\n    OR\n        (n * (N₁ / (N₁ + N₂)))\n\
+      \        (n * (1 - N₁ / (N₁ + N₂)))\n        (N₁ - n * (N₁ / (N₁ + N₂)))\n        (N₂ - n * (1 - N₁ / (N₁\
+      \ + N₂))) = 1"
+    signature_sha256: 293dc0890950fb15e0d16fa0cb428e1b7655381e1a742d05307f364261fb2087
+  assumptions_summary:
+  - Nonzero total, carrier count, study-group totals and noncarrier total.
+  depends_on: []
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A1
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence: &id001
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-DISPLACEMENT-001
+  title: Exact neutral cutoff displacement
+  layer: mathematical_theorem
+  paper_label: S8 item 2 / Table S7 row 2
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.plug_minus_pi_identity
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.plug_minus_pi_identity
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean
+    signature: "theorem plug_minus_pi_identity\n    (N₁ a N n : Rat) (hN : N ≠ 0) (hNn : N - n ≠ 0) :\n    p_plug\
+      \ N₁ a N n - π N₁ N = -(a - n * π N₁ N) / (N - n)"
+    signature_sha256: a27c8bfed7ece8b3ab6f3f131638f20a03841887daa6ad2a9c79c38794c2da94
+  assumptions_summary:
+  - N != 0 and N - n != 0.
+  depends_on: []
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A2
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-MONOTONICITY-001
+  title: Implemented target cutoff strictly decreases with observed allocation
+  layer: mathematical_theorem
+  paper_label: S8 item 3 / Table S7 row 3
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.p_plug_x_difference_identity
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean
+    signature: "theorem p_plug_x_difference_identity\n    (x N₁ N₂ n a₁ a₂ : Rat)\n    (hden₁ : x * (N₁ - a₁) +\
+      \ N₂ - n + a₁ ≠ 0)\n    (hden₂ : x * (N₁ - a₂) + N₂ - n + a₂ ≠ 0) :\n    p_plug_x x N₁ N₂ n a₂ - p_plug_x\
+      \ x N₁ N₂ n a₁ =\n      x * (N₁ + N₂ - n) * (a₁ - a₂) /\n        ((x * (N₁ - a₂) + N₂ - n + a₂) * (x * (N₁\
+      \ - a₁) + N₂ - n + a₁))"
+    signature_sha256: cf7679f3e1fb1168c7ba686cee08ced7db4238afdfba3b8ae5695e5844434876
+  - name: CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean
+    signature: "theorem p_plug_x_strict_antitone\n    (x N₁ N₂ n a₁ a₂ : Rat)\n    (hx : 0 < x)\n    (hNn : 0 <\
+      \ N₁ + N₂ - n)\n    (ha : a₁ < a₂)\n    (hden₁ : 0 < x * (N₁ - a₁) + N₂ - n + a₁)\n    (hden₂ : 0 < x * (N₁\
+      \ - a₂) + N₂ - n + a₂) :\n    p_plug_x x N₁ N₂ n a₂ < p_plug_x x N₁ N₂ n a₁"
+    signature_sha256: b64a92a6e2a6238a09a0113e2e4db49f93fa1cf07c7203e2025c9dc34a1e5872
+  assumptions_summary:
+  - x > 0; N1 + N2 - n > 0; a1 < a2; both implemented denominators positive.
+  depends_on: []
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A4
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-MIXED-001
+  title: Mixed-table odds ratio recovers its target by cancellation
+  layer: mathematical_theorem
+  paper_label: S8 item 4 / Table S7 row 4
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.mixed_table_or_eq_x
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.mixed_table_or_eq_x
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/MixedValidation.lean
+    signature: "theorem mixed_table_or_eq_x\n    (x n c d : Rat)\n    (hn : n ≠ 0)\n    (hc : c ≠ 0)\n    (hd :\
+      \ d ≠ 0)\n    (hden : x * c + d ≠ 0) :\n    OR\n        (n * (x * c / (x * c + d)))\n        (n * (d / (x\
+      \ * c + d)))\n        c\n        d = x"
+    signature_sha256: 116dbf992f27c69ca882fadb5fcb4406e13df7f2db404a3ac5ab11067e9af950
+  assumptions_summary:
+  - n, c, d and x*c + d are nonzero.
+  depends_on: []
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A3
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-QUADRATIC-001
+  title: Expected-table target equation and fixed quadratic are equivalent
+  layer: mathematical_theorem
+  paper_label: S8 item 5 / Table S7 row 5
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.fixed_boundary_quadratic
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.fixed_boundary_quadratic
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean
+    signature: "theorem fixed_boundary_quadratic\n    (x N₁ N₂ n p : Rat)\n    (hn : n ≠ 0)\n    (hp : 1 - p ≠ 0)\n\
+      \    (hc : N₁ - n * p ≠ 0) :\n    OR\n        (n * p)\n        (n * (1 - p))\n        (N₁ - n * p)\n     \
+      \   (N₂ - n + n * p) = x ↔\n      n * (x - 1) * p ^ 2 - (x * (N₁ + n) + N₂ - n) * p + x * N₁ = 0"
+    signature_sha256: 885ecb3c000ecaba7ab1780e0215b78310f410b1bc0c94daf08ad0d1c0b93ace
+  - name: CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi
+    role: scientific_corollary
+    module: formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean
+    signature: "theorem quadratic_at_one_eq_pi\n    (N₁ N₂ n p : Rat)\n    (hN : N₁ + N₂ ≠ 0) :\n    n * (((1 :\
+      \ Rat) - 1) * p ^ 2) - (((1 : Rat) * (N₁ + n) + N₂ - n) * p) + (1 : Rat) * N₁ = 0 ↔\n      p = π N₁ (N₁ +\
+      \ N₂)"
+    signature_sha256: 91a69f6840667c2bd35bff63820f9e4c9d43e9293734b46096215f33111df119
+  assumptions_summary:
+  - n != 0; 1 - p != 0; N1 - n*p != 0. The x = 1 corollary requires N1 + N2 != 0.
+  depends_on: []
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A5
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-ROOT-EXISTS-001
+  title: A fixed-quadratic root exists strictly inside the unit interval
+  layer: mathematical_theorem
+  paper_label: S8 item 6 / Table S7 row 6
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.root_exists_in_unit_interval
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.Q_at_zero
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem Q_at_zero (n x N₁ N₂ : ℝ) :\n    Q n x N₁ N₂ 0 = x * N₁"
+    signature_sha256: aec0a59b54fa2337d389c695249045f8171081f0931f8972c0f64d3423ba13e1
+  - name: CarfProofs.Projects.PS4LR.Q_at_one
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem Q_at_one (n x N₁ N₂ : ℝ) :\n    Q n x N₁ N₂ 1 = -N₂"
+    signature_sha256: 5acfde85a98d8adaa80aca2324e79987e1987d4d83614db20704265832585e6c
+  - name: CarfProofs.Projects.PS4LR.Q_zero_pos
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem Q_zero_pos (n x N₁ N₂ : ℝ)\n    (hx : 0 < x) (hN₁ : 0 < N₁) :\n    0 < Q n x N₁ N₂ 0"
+    signature_sha256: 2dd57e31c59609609d8466115ef515376f9ccca11c34b1f7d57fe011a8209e85
+  - name: CarfProofs.Projects.PS4LR.Q_one_neg
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem Q_one_neg (n x N₁ N₂ : ℝ)\n    (hN₂ : 0 < N₂) :\n    Q n x N₁ N₂ 1 < 0"
+    signature_sha256: 9093f7f9b6300c7334c19693d0f88a7fe8bc1d52e59b9d8254ba9348351172ca
+  - name: CarfProofs.Projects.PS4LR.Q_continuous
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem Q_continuous (n x N₁ N₂ : ℝ) :\n    Continuous (Q n x N₁ N₂)"
+    signature_sha256: 7a44022ada51234813e883781c4676d6e97a39fb55909526e41bd606259cd3f8
+  - name: CarfProofs.Projects.PS4LR.root_exists_in_unit_interval
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem root_exists_in_unit_interval (n x N₁ N₂ : ℝ)\n    (hx : 0 < x) (hN₁ : 0 < N₁) (hN₂ : 0 <\
+      \ N₂) :\n    ∃ p ∈ Set.Ioo 0 1, Q n x N₁ N₂ p = 0"
+    signature_sha256: b661449b413c28a7ee690b99a13fe0658cef643272c6e5a05b2fdbc24e1f412a
+  assumptions_summary:
+  - x > 0; N1 > 0; N2 > 0. The existence theorem does not require n > 0.
+  depends_on: []
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A6
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-ROOT-UNIQUE-001
+  title: The root inside the unit interval is unique
+  layer: mathematical_theorem
+  paper_label: S8 item 7 / Table S7 row 7
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.root_unique_in_unit_interval
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.leading_coeff_pos
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem leading_coeff_pos (n x : ℝ)\n    (hx : 1 < x) (hn : 0 < n) :\n    0 < n * (x - 1)"
+    signature_sha256: 1fb9587a585709aeb1a0cff0325387e65a9a110b353966bdaa09d146861c13b5
+  - name: CarfProofs.Projects.PS4LR.root_unique_in_unit_interval
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem root_unique_in_unit_interval (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (_hN₁ : 0 <\
+      \ N₁) (hN₂ : 0 < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1) (hp₂_mem : p₂ ∈ Set.Ioo 0 1)\n   \
+      \ (hp₁_root : Q n x N₁ N₂ p₁ = 0) (hp₂_root : Q n x N₁ N₂ p₂ = 0) :\n    p₁ = p₂"
+    signature_sha256: bc0331ef823dcc36b8c731c20cb29c9a32d56cc704180a0a8c45dadafc10239f
+  assumptions_summary:
+  - x > 1; n > 0; N1 > 0; N2 > 0; both supplied roots are in (0,1).
+  depends_on:
+  - PS4LR-ROOT-EXISTS-001
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A7
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-ROOT-ORDER-001
+  title: Every distinct second root exceeds one
+  layer: mathematical_theorem
+  paper_label: S8 item 8 / Table S7 row 7
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.root_other_gt_one
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.distinct_roots_product
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem distinct_roots_product (n x N₁ N₂ p₁ p₂ : ℝ)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root\
+      \ : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    n * (x - 1) * p₁ * p₂ = x * N₁"
+    signature_sha256: c68a22797faf76e89ac5c32247b58d12943f5fa24225c0f68a4ed68d5c89ef42
+  - name: CarfProofs.Projects.PS4LR.root_other_gt_one
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem root_other_gt_one (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (hN₁ : 0 < N₁) (hN₂ : 0\
+      \ < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root\
+      \ : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    1 < p₂"
+    signature_sha256: 13a6a706c9674175d14eda9ca2d6940ca0a81aa4124876f95c459f90c1d04ac6
+  - name: CarfProofs.Projects.PS4LR.root_in_unit_is_smaller
+    role: scientific_corollary
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean
+    signature: "theorem root_in_unit_is_smaller (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (hN₁ : 0 < N₁) (hN₂\
+      \ : 0 < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root\
+      \ : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    p₁ < p₂"
+    signature_sha256: 62985a70f2912f6cc7fa499a58b617582e5780c4ae8d38e6dcef497044d8a29d
+  assumptions_summary:
+  - x > 1; n > 0; N1 > 0; N2 > 0; an in-interval root and a distinct real root are supplied.
+  depends_on:
+  - PS4LR-ROOT-UNIQUE-001
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A8
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-CELLS-001
+  title: Real-field expected table is positive and has the target odds ratio
+  layer: mathematical_theorem
+  paper_label: S8 item 9 / Table S7 row 8
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.root_expected_table_or
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.OR_cast
+    role: field_adapter
+    module: formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean
+    signature: "theorem OR_cast (a b c d : ℚ) :\n    ((OR a b c d : ℚ) : ℝ) = ORR (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ)"
+    signature_sha256: e4db2f4191f59e12e4d20ead80fe262b53137ad6d12b2849598382677030b516
+  - name: CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean
+    signature: "theorem fixed_boundary_quadratic_real\n    (x N₁ N₂ n p : ℝ)\n    (hn : n ≠ 0)\n    (hp : 1 - p\
+      \ ≠ 0)\n    (hc : N₁ - n * p ≠ 0) :\n    ORR (n * p) (n * (1 - p)) (N₁ - n * p) (N₂ - n + n * p) = x ↔\n \
+      \     Q n x N₁ N₂ p = 0"
+    signature_sha256: a516698a5c936aa4cd569244ab68b71bf3a3292d6a50c0bd8d2f4ce277a9c4c8
+  - name: CarfProofs.Projects.PS4LR.Q_eq_cell_form
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean
+    signature: "theorem Q_eq_cell_form (n x N₁ N₂ p : ℝ) :\n    Q n x N₁ N₂ p =\n      x * (N₁ - n * p) * (1 - p)\
+      \ - p * (N₂ - n + n * p)"
+    signature_sha256: 539aea84866e05adbbbec51740f1ed3f29fec417ad853b594ff5d940fac68d79
+  - name: CarfProofs.Projects.PS4LR.root_cells_pos
+    role: scientific_corollary
+    module: formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean
+    signature: "theorem root_cells_pos (n x N₁ N₂ p : ℝ)\n    (hx : 0 < x)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hp_mem\
+      \ : p ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ p = 0) :\n    0 < N₁ - n * p ∧ 0 < N₂ - n + n * p"
+    signature_sha256: efb8d6f5a6408d64c00c22e2264da4cd45295bae1f9f518187be6a50c9e50b80
+  - name: CarfProofs.Projects.PS4LR.root_expected_table_or
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean
+    signature: "theorem root_expected_table_or (n x N₁ N₂ p : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar\
+      \ : 0 < N₁ + N₂ - n)\n    (hp_mem : p ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ p = 0) :\n    ORR (n\
+      \ * p) (n * (1 - p)) (N₁ - n * p) (N₂ - n + n * p) = x"
+    signature_sha256: 6f7e7f84facf200386454231fba2298d22ee0bcbef9d0a757b57a3053629039f
+  assumptions_summary:
+  - The composite requires x > 0, n > 0, N1 + N2 - n > 0 and a root in (0,1). Cell positivity itself does not require
+    n > 0.
+  depends_on:
+  - PS4LR-ROOT-EXISTS-001
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A9
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-ANCHOR-001
+  title: Anchor equality and exact general target-cutoff displacement
+  layer: mathematical_theorem
+  paper_label: S8 item 10 / Table S7 row 9
+  paper_source: manuscript/supplementary/supplementary_material.md
+  principal_declaration: CarfProofs.Projects.PS4LR.anchor_iff
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.p_plug_xR_cast
+    role: field_adapter
+    module: formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean
+    signature: "theorem p_plug_xR_cast (x N₁ N₂ n a : ℚ) :\n    ((p_plug_x x N₁ N₂ n a : ℚ) : ℝ) =\n      p_plug_xR\
+      \ (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) (n : ℝ) (a : ℝ)"
+    signature_sha256: 8eb97e45e19dca78d92233eb4ca74bbeb743ac58178b4b30f898b431afef928a
+  - name: CarfProofs.Projects.PS4LR.anchor_recovery
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean
+    signature: "theorem anchor_recovery (x N₁ N₂ n q : ℝ)\n    (hx : 0 < x)\n    (_hn : 0 < n)\n    (hcar : 0 <\
+      \ N₁ + N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0) :\n    p_plug_xR x N₁\
+      \ N₂ n (n * q) = q"
+    signature_sha256: f91584e031e3782c12b6f747491a2fbcbb91636fe29cb23059f2121f9e9c0181
+  - name: CarfProofs.Projects.PS4LR.anchor_uniqueness
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean
+    signature: "theorem anchor_uniqueness (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hq_mem : q ∈ Set.Ioo (0 :\
+      \ ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden : x * (N₁ - a) + N₂ - n + a ≠ 0)\n    (heq : p_plug_xR\
+      \ x N₁ N₂ n a = q) :\n    a = n * q"
+    signature_sha256: c11f1b15b13290e10e62b345362be447cccf2693aa728cb03a4eb3d3fdeff82e
+  - name: CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean
+    signature: "theorem p_plug_xR_difference_identity\n    (x N₁ N₂ n a₁ a₂ : ℝ)\n    (hden₁ : x * (N₁ - a₁) + N₂\
+      \ - n + a₁ ≠ 0)\n    (hden₂ : x * (N₁ - a₂) + N₂ - n + a₂ ≠ 0) :\n    p_plug_xR x N₁ N₂ n a₂ - p_plug_xR x\
+      \ N₁ N₂ n a₁ =\n      x * (N₁ + N₂ - n) * (a₁ - a₂) /\n        ((x * (N₁ - a₂) + N₂ - n + a₂) * (x * (N₁ -\
+      \ a₁) + N₂ - n + a₁))"
+    signature_sha256: c6d78424c78291975bad0f9672ee580940b5ff6de5829e30dada4e6eb211199b
+  - name: CarfProofs.Projects.PS4LR.displacement_from_anchor
+    role: scientific_corollary
+    module: formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean
+    signature: "theorem displacement_from_anchor (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar\
+      \ : 0 < N₁ + N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden_a :\
+      \ x * (N₁ - a) + N₂ - n + a ≠ 0) :\n    p_plug_xR x N₁ N₂ n a - q =\n      x * (N₁ + N₂ - n) * (n * q - a)\
+      \ /\n        ((x * (N₁ - a) + N₂ - n + a) *\n          (x * (N₁ - n * q) + N₂ - n + n * q))"
+    signature_sha256: 923708f474c2193a021285b0fb6b0d2b73f8ba390e010574c9156f51e62a33db
+  - name: CarfProofs.Projects.PS4LR.anchor_iff
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean
+    signature: "theorem anchor_iff (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar : 0 < N₁ +\
+      \ N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden : x * (N₁ - a)\
+      \ + N₂ - n + a ≠ 0) :\n    p_plug_xR x N₁ N₂ n a = q ↔ a = n * q"
+    signature_sha256: de51c755fdd9d9f9e9c77026a564bebb76d5ecc3d0d2040012e4613748708deb
+  assumptions_summary:
+  - x > 0; n > 0; N1 + N2 - n > 0; q in (0,1); Q(q)=0; implemented denominator at the observed a is nonzero. Exact
+    weaker signatures of subsidiary lemmas are retained separately.
+  depends_on:
+  - PS4LR-CELLS-001
+  - PS4LR-MONOTONICITY-001
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A10
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence:
+    mode: focused_project_compilation_with_pinned_dependency_cache
+    build: runs/formal-appendix-20260930/audit/focused-build.json
+    source_fingerprint: formal/lean_fingerprint.json
+    compiled_fingerprint: runs/formal-appendix-20260930/audit/compiled-fingerprint.json
+    full_fresh_rebuild: false
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Expected-table algebra only; no finite probability model or coverage theorem is certified.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-ROOT-CERT-001
+  title: Accepted exact brackets contain the unique admissible root
+  layer: mathematical_theorem
+  paper_label: Separate appendix A11
+  paper_source: manuscript/appendices/ps4lr_formal_mathematics.md
+  principal_declaration: CarfProofs.Projects.PS4LR.rootBracketCheck_sound
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.QR_cast
+    role: field_adapter
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean
+    signature: "theorem QR_cast (n x N₁ N₂ p : ℚ) :\n    ((QR n x N₁ N₂ p : ℚ) : ℝ) =\n      Q (n : ℝ) (x : ℝ) (N₁\
+      \ : ℝ) (N₂ : ℝ) (p : ℝ)"
+    signature_sha256: c00fb5b27cc219c8e0c4674d8dd18b27b405a6f980466517bc150f984a10e760
+  - name: CarfProofs.Projects.PS4LR.rootBracketCheck_iff
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean
+    signature: "theorem rootBracketCheck_iff (n x N₁ N₂ lo hi : ℚ) :\n    rootBracketCheck n x N₁ N₂ lo hi = true\
+      \ ↔\n      rootBracketCondition n x N₁ N₂ lo hi"
+    signature_sha256: 8f0af5d1a2e09cc94c44c77ed4807bded21cf86390f5a191da7a92fef50edc56
+  - name: CarfProofs.Projects.PS4LR.rootBracketCheck_sound
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean
+    signature: "theorem rootBracketCheck_sound (n x N₁ N₂ lo hi : ℚ)\n    (accepted : rootBracketCheck n x N₁ N₂\
+      \ lo hi = true) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n\
+      \      (∀ p ∈ Set.Ioo (0 : ℝ) 1,\n        Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) p = 0 → p = q) ∧\n      ORR\
+      \ ((n : ℝ) * q) ((n : ℝ) * (1 - q))\n        ((N₁ : ℝ) - (n : ℝ) * q) ((N₂ : ℝ) - (n : ℝ) + (n : ℝ) * q) =\
+      \ (x : ℝ)"
+    signature_sha256: 77ffeea8f0d5e28ab4f353cbf474f9848e0c4a264e6eef9c825ba41281dc84f3
+  assumptions_summary:
+  - x>1,n>0,N1>0,N2>0,S>0; 0<lo<=hi<1; rational Q(lo)>=0,Q(hi)<=0.
+  depends_on:
+  - PS4LR-ROOT-EXISTS-001
+  - PS4LR-ROOT-UNIQUE-001
+  - PS4LR-CELLS-001
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: A11
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  - CHECKER_SOUND
+  lean_evidence: *id001
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Exact rational bracket predicate; Python conformance is finite tested only.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+- id: PS4LR-PROBABILITY-001
+  title: Concrete finite binomial weights are nonnegative and normalized
+  layer: mathematical_theorem
+  paper_label: Separate appendix B1
+  paper_source: manuscript/appendices/ps4lr_formal_mathematics.md
+  principal_declaration: CarfProofs.Projects.PS4LR.binomialMass_sum
+  lean_declarations:
+  - name: CarfProofs.Projects.PS4LR.binomialMass_nonneg
+    role: supporting_lemma
+    module: formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean
+    signature: "theorem binomialMass_nonneg (n k : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) :\n    0 ≤ binomialMass\
+      \ n p k"
+    signature_sha256: c78ef8ec8a8a84c2a2271e02891e45fa451ae61fc6d09d3927867d20c1c1e654
+  - name: CarfProofs.Projects.PS4LR.binomialMass_sum
+    role: principal
+    module: formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean
+    signature: "theorem binomialMass_sum (n : ℕ) (p : ℝ) :\n    (∑ k ∈ Finset.range (n + 1), binomialMass n p k)\
+      \ = 1"
+    signature_sha256: f0b459fbdec9e8d199f2d70f35c5ff0f060b7bb70f1369b2df1d62ae0881275a
+  assumptions_summary:
+  - Natural n,k; real p. Nonnegativity needs 0<=p<=1; normalization is a polynomial identity without that restriction.
+  depends_on: []
+  human_proof:
+    status: REVIEWED_COMPLETE
+    path: manuscript/appendices/ps4lr_formal_mathematics.md
+    section: B1
+    sha256: f5c3813b5aaa4d9164533b7986b5d917fcafd6f5bbc49579c9076ca81ca63a7d
+    reviewed_complete_proof: true
+    review: runs/formal-appendix-20260930/audit/proof-review.json
+    reviewer: repository_agent_second_derivation_not_independent_author
+  assurance:
+  - SPECIFIED
+  - LEAN_PROVED
+  - AXIOM_AUDITED
+  - PAPER_PROVED
+  - IMPLEMENTATION_MAPPED
+  lean_evidence: *id001
+  axiom_evidence: runs/formal-appendix-20260930/audit/axiom-audit.json
+  model_instantiation: Concrete finite binomial weights; full measure interface and floating evaluator correspondence
+    are not Lean proved.
+  implementation_map: formal/implementation_map.md
+  implementation_conformance: FINITE_SYNTHETIC_TESTS_NOT_FORMAL_BINARY64_PROOF
+  release_artifact_assurance: NOT_ESTABLISHED
+unformalized_obligations:
+- id: PS4LR-TAIL-001
+  title: Integer-parameter incomplete-beta / finite binomial tail equivalence
+  assurance: []
+  status: HUMAN_PROOF_AND_FINITE_CONFORMANCE_NOT_LEAN_PROVED
+  evidence: manuscript/appendices/ps4lr_formal_mathematics.md#b2-integer-beta-tails-and-finite-sums
+  boundary: Existing computation and numerical comparisons are not a Lean proof.
+- id: PS4LR-IMPLEMENTATION-001
+  title: Production root branches, rounding and beta-tail behavior
+  assurance: []
+  status: FINITE_CONFORMANCE_TESTED_GLOBAL_ERROR_PROOF_OPEN
+  evidence: formal/implementation_contract.json
+  boundary: Real-valued Lean theorems do not verify binary64, SciPy or the np.isclose branch.
+- id: PS4LR-CALIBRATION-001
+  title: Calibration of observation-dependent integrated scores
+  assurance: []
+  status: NO_THEOREM_CLAIM
+  boundary: Do not invent size or coverage claims. State a null model, score, ordering and validity target before
+    any future formalization.
+claim_limits:
+  paper_verified_as_whole: false
+  implementation_formally_verified: false
+  exact_coverage_proved: false
+  complete_lamport_appendix: true
+  immutable_publication_release: null
+implementation_evidence: runs/formal-appendix-20260930/audit/conformance.json
+f0_staged_claims:
+- id: PS4LR-ROOT-ERROR-001
+  title: Candidate-distance enclosure from an accepted exact rational root bracket
+  layer: mathematical_theorem
+  status: SPECIFIED
+  assurance: [SPECIFIED]
+  specification: formal/spec/root_candidate_error.lean.txt
+  specification_sha256: b5823555ef1f0afa2818744110a02277e944dbbf3ebec268fb5afa4d54ce61c2
+  spec_lock: formal/spec/spec-lock.json
+  principal_declaration: CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound
+- id: PS4LR-TAIL-001
+  title: Positive-integer integral beta and finite binomial tail identities
+  layer: mathematical_theorem
+  status: SPECIFIED
+  assurance: [SPECIFIED]
+  specification: formal/spec/beta_binomial.lean.txt
+  specification_sha256: 0304fd82c48eca6d71449839cac62f3d8d68c9197c5201069fd65a389a876311
+  spec_lock: formal/spec/spec-lock.json
+  principal_declaration: CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail
+  historical_obligation_id: PS4LR-TAIL-001
+f1_claims:
+- id: PS4LR-ROOT-ERROR-001
+  module: formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean
+  specification: formal/spec/root_candidate_error.lean.txt
+  assurance: [SPECIFIED, LEAN_PROVED, AXIOM_AUDITED]
+  evidence_required: true
+  evidence: runs/formal-assurance-f1-20261018/small-retained-reports/f1-validation.json
+  support_modules:
+  - formal/lean/F1Audit.lean
+  - formal/lean/F1Fixtures.lean
+  declarations:
+  - name: CarfProofs.Projects.PS4LR.candidateErrorBound
+    kind: def
+    role: definition
+    signature_sha256: 72df2fcfc8a6968cb8cb321f84e1391fa69b38bcdd2bb8070352274562dde4e3
+  - name: CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: 661f18eedddb9b07516b886278683e14d529583b072415c97059145deb2d59c8
+  - name: CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound
+    kind: theorem
+    role: principal
+    signature_sha256: 58ae97a751c5933b99b53b9b0ca03aa059cea1b3fb6c0f1ebb2afbc8337aba9c
+
+f2_claims:
+- id: PS4LR-TAIL-001
+  module: formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean
+  specification: formal/spec/beta_binomial.lean.txt
+  assurance: [SPECIFIED, LEAN_PROVED, AXIOM_AUDITED]
+  evidence_required: true
+  evidence: runs/formal-assurance-f2-20261018/small-retained-reports/f2-validation.json
+  declaration_manifest: formal/f2_declarations.json
+  support_modules:
+  - formal/lean/F2Audit.lean
+  - formal/lean/F2Fixtures.lean
+  declarations:
+  - name: CarfProofs.Projects.PS4LR.betaKernel
+    kind: def
+    role: definition
+    signature_sha256: 6d524664591d74a585c09c074e914500cfe7732185790bebef5090295b3bf24e
+  - name: CarfProofs.Projects.PS4LR.incompleteBeta
+    kind: def
+    role: definition
+    signature_sha256: a0687e7b734aba31637a5e2f2edb8b2caca7f65e5b765e4697ae7b79dd90d3a9
+  - name: CarfProofs.Projects.PS4LR.regularizedIncompleteBeta
+    kind: def
+    role: definition
+    signature_sha256: 370d5ee109e58738d80b7d190e35b07af4c26a97f01e4e98e74221977f5ec9d4
+  - name: CarfProofs.Projects.PS4LR.betaBinomialSize
+    kind: def
+    role: definition
+    signature_sha256: 6db15c47a61ab90e22e7a8525fda125914e1640bed50bcc9d401d8330931b3f5
+  - name: CarfProofs.Projects.PS4LR.betaBinomialUpperTail
+    kind: def
+    role: definition
+    signature_sha256: 01272f0f9d9d77cad6b371d072a22edf7691d588222b05bc0fd9299746860739
+  - name: CarfProofs.Projects.PS4LR.betaBinomialLowerTail
+    kind: def
+    role: definition
+    signature_sha256: 392653f15182c21e53a0320d5de385bb91eb030126c734181263ae4bb8cf6bf2
+  - name: CarfProofs.Projects.PS4LR.betaTailPolynomial
+    kind: def
+    role: definition
+    signature_sha256: f28cc453f9541d5708a581269e90617423a5e1558f5ff8ada226157f98c3fb85
+  - name: CarfProofs.Projects.PS4LR.betaBernstein_derivative
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: ca183a73bd332d99394237cc70e70a6b1ecaad0c6f97e30d5feff41c3804c0d4
+  - name: CarfProofs.Projects.PS4LR.beta_sum_difference
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: c37f8a30f78c9641b13fb5034c15c1e912a43cfedde52f144b6a8028b1a8add8
+  - name: CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: 4f53b697a156e1c396024e4bf6dd18309343c0e121591a8e6e50093f543a5a32
+  - name: CarfProofs.Projects.PS4LR.betaTailPolynomial_eval
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: 3c52817e0c40747d12a416ae6108f09e9a17f17af00266c29fce22728b6e6e83
+  - name: CarfProofs.Projects.PS4LR.betaTailPolynomial_zero
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: 0281032a98c670b5b7ad253beadf32491d82a8f9b2a5e511100a66af66c5acd2
+  - name: CarfProofs.Projects.PS4LR.betaTailPolynomial_one
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: 4f76cb5270bcfd31ac2e8353ba643391af8cb9cfa8b3d6a0d1115bdd7093ea7f
+  - name: CarfProofs.Projects.PS4LR.betaDerivativeScale
+    kind: def
+    role: definition
+    signature_sha256: 0abe7e7d44e9bb1c8396d86022099fbb385d16f7f17b147424349b5f2dc1995b
+  - name: CarfProofs.Projects.PS4LR.betaDerivativeScale_pos
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: af77d78cd30d0ffff8b3fc1fa9465e537c87aaf04378e57119e2f5a3b382e6c0
+  - name: CarfProofs.Projects.PS4LR.betaTail_hasDerivAt
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: f46acdd15ef74fc1624a01d2b6a56f4d15910fc4eb3aa614faefeb00aa106370
+  - name: CarfProofs.Projects.PS4LR.betaTail_integral
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: caf584269f85522ad67049b2a8c288d0600a6e846d279b06a274bd970a97c155
+  - name: CarfProofs.Projects.PS4LR.betaTail_one
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: 6bd0614f1389f7a2da4f0ed2e8636937873bd354a8e0b0b4d9bae1b3c662d12e
+  - name: CarfProofs.Projects.PS4LR.incompleteBeta_one_pos
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: 4464c91421d735129315032f407b1c2ad7372a11658dfcf31b25bda44b6dd4ac
+  - name: CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail
+    kind: theorem
+    role: principal
+    signature_sha256: cd2f96fa15d88d6e4a862151e3519d38975c970e4d780644f2728b585d2081e4
+  - name: CarfProofs.Projects.PS4LR.betaBinomial_tails_sum
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: d8049e21c6e739964941ae4ef50a2f74285dde0924bf344afb4117394fb42693
+  - name: CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: dd40995eeaa98feb8c6cf52639c4bec563310aebf5382e2b3f7c75fac05b245a
+  - name: CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails
+    kind: theorem
+    role: supporting_lemma
+    signature_sha256: 59c4c9616822f5bc5bf5d7753576fb8cf1f109be43c34935774f690ff8328585
+
+# F4 active registry; all earlier sections above remain historical and byte-preserved.
+active_registry: lean435_registry
+f4_registry: [
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+    "name": "CarfProofs.Projects.PS4LR.p_plug_xR",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "noncomputable def p_plug_xR (x N₁ N₂ n a : ℝ) : ℝ :=\n  x * (N₁ - a) / (x * (N₁ - a) + N₂ - n + a)",
+    "signature_sha256": "ce30a06f04bc7c310957ffd4d14c2bed4b53c65c7bd7dc3a8e24184bfa364331"
+  },
+  {
+    "assumptions": [
+      "x > 0; n > 0; N1 + N2 - n > 0; q in (0,1); Q(q)=0; implemented denominator at the observed a is nonzero. Exact weaker signatures of subsidiary lemmas are retained separately."
+    ],
+    "claim_id": "PS4LR-ANCHOR-001",
+    "depends_on_claims": [
+      "PS4LR-CELLS-001",
+      "PS4LR-MONOTONICITY-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+    "name": "CarfProofs.Projects.PS4LR.p_plug_xR_cast",
+    "paper_correspondence": "S8 item 10 / Table S7 row 9",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.p_plug_xR",
+      "CarfProofs.Projects.PS4LR.p_plug_x"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "field_adapter",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem p_plug_xR_cast (x N₁ N₂ n a : ℚ) :\n    ((p_plug_x x N₁ N₂ n a : ℚ) : ℝ) =\n      p_plug_xR (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) (n : ℝ) (a : ℝ)",
+    "signature_sha256": "8eb97e45e19dca78d92233eb4ca74bbeb743ac58178b4b30f898b431afef928a"
+  },
+  {
+    "assumptions": [
+      "x > 0; n > 0; N1 + N2 - n > 0; q in (0,1); Q(q)=0; implemented denominator at the observed a is nonzero. Exact weaker signatures of subsidiary lemmas are retained separately."
+    ],
+    "claim_id": "PS4LR-ANCHOR-001",
+    "depends_on_claims": [
+      "PS4LR-CELLS-001",
+      "PS4LR-MONOTONICITY-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+    "name": "CarfProofs.Projects.PS4LR.anchor_recovery",
+    "paper_correspondence": "S8 item 10 / Table S7 row 9",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.p_plug_xR",
+      "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+      "CarfProofs.Projects.PS4LR.root_cells_pos",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem anchor_recovery (x N₁ N₂ n q : ℝ)\n    (hx : 0 < x)\n    (_hn : 0 < n)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0) :\n    p_plug_xR x N₁ N₂ n (n * q) = q",
+    "signature_sha256": "f91584e031e3782c12b6f747491a2fbcbb91636fe29cb23059f2121f9e9c0181"
+  },
+  {
+    "assumptions": [
+      "x > 0; n > 0; N1 + N2 - n > 0; q in (0,1); Q(q)=0; implemented denominator at the observed a is nonzero. Exact weaker signatures of subsidiary lemmas are retained separately."
+    ],
+    "claim_id": "PS4LR-ANCHOR-001",
+    "depends_on_claims": [
+      "PS4LR-CELLS-001",
+      "PS4LR-MONOTONICITY-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+    "name": "CarfProofs.Projects.PS4LR.anchor_uniqueness",
+    "paper_correspondence": "S8 item 10 / Table S7 row 9",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.p_plug_xR",
+      "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem anchor_uniqueness (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden : x * (N₁ - a) + N₂ - n + a ≠ 0)\n    (heq : p_plug_xR x N₁ N₂ n a = q) :\n    a = n * q",
+    "signature_sha256": "c11f1b15b13290e10e62b345362be447cccf2693aa728cb03a4eb3d3fdeff82e"
+  },
+  {
+    "assumptions": [
+      "x > 0; n > 0; N1 + N2 - n > 0; q in (0,1); Q(q)=0; implemented denominator at the observed a is nonzero. Exact weaker signatures of subsidiary lemmas are retained separately."
+    ],
+    "claim_id": "PS4LR-ANCHOR-001",
+    "depends_on_claims": [
+      "PS4LR-CELLS-001",
+      "PS4LR-MONOTONICITY-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+    "name": "CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity",
+    "paper_correspondence": "S8 item 10 / Table S7 row 9",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.p_plug_xR"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem p_plug_xR_difference_identity\n    (x N₁ N₂ n a₁ a₂ : ℝ)\n    (hden₁ : x * (N₁ - a₁) + N₂ - n + a₁ ≠ 0)\n    (hden₂ : x * (N₁ - a₂) + N₂ - n + a₂ ≠ 0) :\n    p_plug_xR x N₁ N₂ n a₂ - p_plug_xR x N₁ N₂ n a₁ =\n      x * (N₁ + N₂ - n) * (a₁ - a₂) /\n        ((x * (N₁ - a₂) + N₂ - n + a₂) * (x * (N₁ - a₁) + N₂ - n + a₁))",
+    "signature_sha256": "c6d78424c78291975bad0f9672ee580940b5ff6de5829e30dada4e6eb211199b"
+  },
+  {
+    "assumptions": [
+      "x > 0; n > 0; N1 + N2 - n > 0; q in (0,1); Q(q)=0; implemented denominator at the observed a is nonzero. Exact weaker signatures of subsidiary lemmas are retained separately."
+    ],
+    "claim_id": "PS4LR-ANCHOR-001",
+    "depends_on_claims": [
+      "PS4LR-CELLS-001",
+      "PS4LR-MONOTONICITY-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+    "name": "CarfProofs.Projects.PS4LR.displacement_from_anchor",
+    "paper_correspondence": "S8 item 10 / Table S7 row 9",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.p_plug_xR",
+      "CarfProofs.Projects.PS4LR.anchor_recovery",
+      "CarfProofs.Projects.PS4LR.p_plug_xR_difference_identity",
+      "CarfProofs.Projects.PS4LR.root_cells_pos",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "scientific_corollary",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem displacement_from_anchor (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden_a : x * (N₁ - a) + N₂ - n + a ≠ 0) :\n    p_plug_xR x N₁ N₂ n a - q =\n      x * (N₁ + N₂ - n) * (n * q - a) /\n        ((x * (N₁ - a) + N₂ - n + a) *\n          (x * (N₁ - n * q) + N₂ - n + n * q))",
+    "signature_sha256": "923708f474c2193a021285b0fb6b0d2b73f8ba390e010574c9156f51e62a33db"
+  },
+  {
+    "assumptions": [
+      "x > 0; n > 0; N1 + N2 - n > 0; q in (0,1); Q(q)=0; implemented denominator at the observed a is nonzero. Exact weaker signatures of subsidiary lemmas are retained separately."
+    ],
+    "claim_id": "PS4LR-ANCHOR-001",
+    "depends_on_claims": [
+      "PS4LR-CELLS-001",
+      "PS4LR-MONOTONICITY-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/AnchorRecovery.lean",
+    "name": "CarfProofs.Projects.PS4LR.anchor_iff",
+    "paper_correspondence": "S8 item 10 / Table S7 row 9",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.p_plug_xR",
+      "CarfProofs.Projects.PS4LR.anchor_recovery",
+      "CarfProofs.Projects.PS4LR.anchor_uniqueness",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem anchor_iff (x N₁ N₂ n a q : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hq_mem : q ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ q = 0)\n    (hden : x * (N₁ - a) + N₂ - n + a ≠ 0) :\n    p_plug_xR x N₁ N₂ n a = q ↔ a = n * q",
+    "signature_sha256": "de51c755fdd9d9f9e9c77026a564bebb76d5ecc3d0d2040012e4613748708deb"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaKernel",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "noncomputable def betaKernel (α β : ℕ) (t : ℝ) : ℝ :=\n  t ^ (α - 1) * (1 - t) ^ (β - 1)",
+    "signature_sha256": "6d524664591d74a585c09c074e914500cfe7732185790bebef5090295b3bf24e"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.incompleteBeta",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaKernel"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "noncomputable def incompleteBeta (α β : ℕ) (p : ℝ) : ℝ :=\n  ∫ t in (0 : ℝ)..p, betaKernel α β t",
+    "signature_sha256": "a0687e7b734aba31637a5e2f2edb8b2caca7f65e5b765e4697ae7b79dd90d3a9"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.incompleteBeta"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "noncomputable def regularizedIncompleteBeta (α β : ℕ) (p : ℝ) : ℝ :=\n  incompleteBeta α β p / incompleteBeta α β 1",
+    "signature_sha256": "370d5ee109e58738d80b7d190e35b07af4c26a97f01e4e98e74221977f5ec9d4"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaBinomialSize",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def betaBinomialSize (α β : ℕ) : ℕ :=\n  α + β - 1",
+    "signature_sha256": "6db15c47a61ab90e22e7a8525fda125914e1640bed50bcc9d401d8330931b3f5"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaBinomialSize"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def betaBinomialUpperTail (α β : ℕ) (p : ℝ) : ℝ :=\n  ∑ k ∈ Finset.Icc α (betaBinomialSize α β),\n    (Nat.choose (betaBinomialSize α β) k : ℝ) * p ^ k *\n      (1 - p) ^ (betaBinomialSize α β - k)",
+    "signature_sha256": "01272f0f9d9d77cad6b371d072a22edf7691d588222b05bc0fd9299746860739"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaBinomialLowerTail",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaBinomialSize"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def betaBinomialLowerTail (α β : ℕ) (p : ℝ) : ℝ :=\n  ∑ k ∈ Finset.Icc 0 (α - 1),\n    (Nat.choose (betaBinomialSize α β) k : ℝ) * p ^ k *\n      (1 - p) ^ (betaBinomialSize α β - k)",
+    "signature_sha256": "392653f15182c21e53a0320d5de385bb91eb030126c734181263ae4bb8cf6bf2"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "noncomputable def betaTailPolynomial (n a : ℕ) : Polynomial ℝ :=\n  ∑ k ∈ Finset.Icc a n, bernsteinPolynomial ℝ n k",
+    "signature_sha256": "f28cc453f9541d5708a581269e90617423a5e1558f5ff8ada226157f98c3fb85"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaBernstein_derivative",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaBernstein_derivative (n k : ℕ) (hk : 1 ≤ k) :\n    (bernsteinPolynomial ℝ n k).derivative =\n      (n : Polynomial ℝ) *\n        (bernsteinPolynomial ℝ (n - 1) (k - 1) - bernsteinPolynomial ℝ (n - 1) k)",
+    "signature_sha256": "ca183a73bd332d99394237cc70e70a6b1ecaad0c6f97e30d5feff41c3804c0d4"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.beta_sum_difference",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem beta_sum_difference (f : ℕ → Polynomial ℝ) (n a : ℕ)\n    (ha : 1 ≤ a) (han : a ≤ n) :\n    (∑ k ∈ Finset.Icc a n, (f (k - 1) - f k)) = f (a - 1) - f n",
+    "signature_sha256": "c37f8a30f78c9641b13fb5034c15c1e912a43cfedde52f144b6a8028b1a8add8"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial",
+      "CarfProofs.Projects.PS4LR.betaBernstein_derivative",
+      "CarfProofs.Projects.PS4LR.beta_sum_difference"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaTailPolynomial_derivative (n a : ℕ) (ha : 1 ≤ a) (han : a ≤ n) :\n    (betaTailPolynomial n a).derivative =\n      (n : Polynomial ℝ) * bernsteinPolynomial ℝ (n - 1) (a - 1)",
+    "signature_sha256": "4f53b697a156e1c396024e4bf6dd18309343c0e121591a8e6e50093f543a5a32"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaBinomialSize",
+      "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaTailPolynomial_eval (α β : ℕ) (p : ℝ) :\n    (betaTailPolynomial (betaBinomialSize α β) α).eval p = betaBinomialUpperTail α β p",
+    "signature_sha256": "3c52817e0c40747d12a416ae6108f09e9a17f17af00266c29fce22728b6e6e83"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial_zero",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaTailPolynomial_zero (n a : ℕ) (ha : 1 ≤ a) :\n    (betaTailPolynomial n a).eval 0 = 0",
+    "signature_sha256": "0281032a98c670b5b7ad253beadf32491d82a8f9b2a5e511100a66af66c5acd2"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaTailPolynomial_one",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaTailPolynomial_one (n a : ℕ) (han : a ≤ n) :\n    (betaTailPolynomial n a).eval 1 = 1",
+    "signature_sha256": "4f76cb5270bcfd31ac2e8353ba643391af8cb9cfa8b3d6a0d1115bdd7093ea7f"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaDerivativeScale",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaBinomialSize"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "noncomputable def betaDerivativeScale (α β : ℕ) : ℝ :=\n  (betaBinomialSize α β : ℝ) * (Nat.choose (betaBinomialSize α β - 1) (α - 1) : ℝ)",
+    "signature_sha256": "0abe7e7d44e9bb1c8396d86022099fbb385d16f7f17b147424349b5f2dc1995b"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaDerivativeScale_pos",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaBinomialSize",
+      "CarfProofs.Projects.PS4LR.betaDerivativeScale"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaDerivativeScale_pos (α β : ℕ) (hα : 1 ≤ α) (hβ : 1 ≤ β) :\n    0 < betaDerivativeScale α β",
+    "signature_sha256": "af77d78cd30d0ffff8b3fc1fa9465e537c87aaf04378e57119e2f5a3b382e6c0"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaTail_hasDerivAt",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaKernel",
+      "CarfProofs.Projects.PS4LR.betaBinomialSize",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_derivative",
+      "CarfProofs.Projects.PS4LR.betaDerivativeScale"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaTail_hasDerivAt (α β : ℕ) (hα : 1 ≤ α) (hβ : 1 ≤ β) (p : ℝ) :\n    HasDerivAt (fun t => (betaTailPolynomial (betaBinomialSize α β) α).eval t)\n      (betaDerivativeScale α β * betaKernel α β p) p",
+    "signature_sha256": "f46acdd15ef74fc1624a01d2b6a56f4d15910fc4eb3aa614faefeb00aa106370"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaTail_integral",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaKernel",
+      "CarfProofs.Projects.PS4LR.incompleteBeta",
+      "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_zero",
+      "CarfProofs.Projects.PS4LR.betaDerivativeScale",
+      "CarfProofs.Projects.PS4LR.betaTail_hasDerivAt"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaTail_integral (α β : ℕ) (hα : 1 ≤ α) (hβ : 1 ≤ β) (p : ℝ) :\n    betaBinomialUpperTail α β p = betaDerivativeScale α β * incompleteBeta α β p",
+    "signature_sha256": "caf584269f85522ad67049b2a8c288d0600a6e846d279b06a274bd970a97c155"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaTail_one",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaBinomialSize",
+      "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_eval",
+      "CarfProofs.Projects.PS4LR.betaTailPolynomial_one"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaTail_one (α β : ℕ) (hβ : 1 ≤ β) : betaBinomialUpperTail α β 1 = 1",
+    "signature_sha256": "6bd0614f1389f7a2da4f0ed2e8636937873bd354a8e0b0b4d9bae1b3c662d12e"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.incompleteBeta",
+      "CarfProofs.Projects.PS4LR.betaDerivativeScale_pos",
+      "CarfProofs.Projects.PS4LR.betaTail_integral",
+      "CarfProofs.Projects.PS4LR.betaTail_one"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem incompleteBeta_one_pos\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β) :\n    0 < incompleteBeta α β 1",
+    "signature_sha256": "4464c91421d735129315032f407b1c2ad7372a11658dfcf31b25bda44b6dd4ac"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.incompleteBeta",
+      "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta",
+      "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+      "CarfProofs.Projects.PS4LR.betaDerivativeScale",
+      "CarfProofs.Projects.PS4LR.betaTail_integral",
+      "CarfProofs.Projects.PS4LR.betaTail_one",
+      "CarfProofs.Projects.PS4LR.incompleteBeta_one_pos"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem regularizedIncompleteBeta_eq_upperTail\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    regularizedIncompleteBeta α β p = betaBinomialUpperTail α β p",
+    "signature_sha256": "cd2f96fa15d88d6e4a862151e3519d38975c970e4d780644f2728b585d2081e4"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.betaBinomial_tails_sum",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.betaBinomialSize",
+      "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+      "CarfProofs.Projects.PS4LR.betaBinomialLowerTail"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem betaBinomial_tails_sum (α β : ℕ) (hα : 1 ≤ α) (hβ : 1 ≤ β) (p : ℝ) :\n    betaBinomialLowerTail α β p + betaBinomialUpperTail α β p = 1",
+    "signature_sha256": "d8049e21c6e739964941ae4ef50a2f74285dde0924bf344afb4117394fb42693"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta",
+      "CarfProofs.Projects.PS4LR.betaBinomialLowerTail",
+      "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+      "CarfProofs.Projects.PS4LR.betaBinomial_tails_sum"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem one_sub_regularizedIncompleteBeta_eq_lowerTail\n    (α β : ℕ)\n    (hα : 1 ≤ α)\n    (hβ : 1 ≤ β)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    1 - regularizedIncompleteBeta α β p = betaBinomialLowerTail α β p",
+    "signature_sha256": "dd40995eeaa98feb8c6cf52639c4bec563310aebf5382e2b3f7c75fac05b245a"
+  },
+  {
+    "assumptions": [
+      "alpha and beta are natural numbers with 1 <= alpha and 1 <= beta; p is real with 0 <= p <= 1.",
+      "The incomplete beta is an interval integral of the polynomial betaKernel, normalized by its integral at 1.",
+      "The finite-tail size is alpha + beta - 1 with inclusive index ranges and natural exponents.",
+      "The scoring corollary assumes a <= n; alpha=a+1 and beta=n-a+1 give binomial size n+1."
+    ],
+    "claim_id": "PS4LR-TAIL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/BetaBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.posterior_regularizedIncompleteBeta_tails",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#B2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta",
+      "CarfProofs.Projects.PS4LR.betaBinomialSize",
+      "CarfProofs.Projects.PS4LR.betaBinomialUpperTail",
+      "CarfProofs.Projects.PS4LR.betaBinomialLowerTail",
+      "CarfProofs.Projects.PS4LR.regularizedIncompleteBeta_eq_upperTail",
+      "CarfProofs.Projects.PS4LR.one_sub_regularizedIncompleteBeta_eq_lowerTail"
+    ],
+    "proof_mapping": "formal/f2_beta_binomial.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem posterior_regularizedIncompleteBeta_tails\n    (a n : ℕ)\n    (ha : a ≤ n)\n    (p : ℝ)\n    (hp0 : 0 ≤ p)\n    (hp1 : p ≤ 1) :\n    regularizedIncompleteBeta (a + 1) (n - a + 1) p =\n      ∑ k ∈ Finset.Icc (a + 1) (n + 1),\n        (Nat.choose (n + 1) k : ℝ) * p ^ k * (1 - p) ^ (n + 1 - k) ∧\n    1 - regularizedIncompleteBeta (a + 1) (n - a + 1) p =\n      ∑ k ∈ Finset.Icc 0 a,\n        (Nat.choose (n + 1) k : ℝ) * p ^ k * (1 - p) ^ (n + 1 - k)",
+    "signature_sha256": "59c4c9616822f5bc5bf5d7753576fb8cf1f109be43c34935774f690ff8328585"
+  },
+  {
+    "assumptions": [
+      "c, lo, hi are exact rationals in the certificate corollary; the endpoint lemma is over reals.",
+      "rootBracketCheck n x N1 N2 lo hi = true; its baseline definition supplies x > 1, positive margins and study count, positive noncarrier count, 0 < lo <= hi < 1, and opposite weak quadratic signs.",
+      "No restriction places c inside the bracket; endpoint and singleton brackets are included."
+    ],
+    "claim_id": "PS4LR-ROOT-ERROR-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+    "name": "CarfProofs.Projects.PS4LR.candidateErrorBound",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#A11.5",
+    "project_dependencies": [],
+    "proof_mapping": "formal/f1_candidate_error.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def candidateErrorBound (c lo hi : ℚ) : ℚ :=\n  max |c - lo| |c - hi|",
+    "signature_sha256": "72df2fcfc8a6968cb8cb321f84e1391fa69b38bcdd2bb8070352274562dde4e3"
+  },
+  {
+    "assumptions": [
+      "c, lo, hi are exact rationals in the certificate corollary; the endpoint lemma is over reals.",
+      "rootBracketCheck n x N1 N2 lo hi = true; its baseline definition supplies x > 1, positive margins and study count, positive noncarrier count, 0 < lo <= hi < 1, and opposite weak quadratic signs.",
+      "No restriction places c inside the bracket; endpoint and singleton brackets are included."
+    ],
+    "claim_id": "PS4LR-ROOT-ERROR-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+    "name": "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#A11.5",
+    "project_dependencies": [],
+    "proof_mapping": "formal/f1_candidate_error.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem abs_sub_le_max_endpoint\n    {c lo q hi : ℝ}\n    (hloq : lo ≤ q)\n    (hqhi : q ≤ hi) :\n    |c - q| ≤ max |c - lo| |c - hi|",
+    "signature_sha256": "661f18eedddb9b07516b886278683e14d529583b072415c97059145deb2d59c8"
+  },
+  {
+    "assumptions": [
+      "c, lo, hi are exact rationals in the certificate corollary; the endpoint lemma is over reals.",
+      "rootBracketCheck n x N1 N2 lo hi = true; its baseline definition supplies x > 1, positive margins and study count, positive noncarrier count, 0 < lo <= hi < 1, and opposite weak quadratic signs.",
+      "No restriction places c inside the bracket; endpoint and singleton brackets are included."
+    ],
+    "claim_id": "PS4LR-ROOT-ERROR-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/CandidateError.lean",
+    "name": "CarfProofs.Projects.PS4LR.rootBracketCheck_candidate_error_sound",
+    "paper_correspondence": "manuscript/appendices/ps4lr_formal_mathematics.md#A11.5",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.candidateErrorBound",
+      "CarfProofs.Projects.PS4LR.abs_sub_le_max_endpoint",
+      "CarfProofs.Projects.PS4LR.ORR",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck_sound",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "formal/f1_candidate_error.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem rootBracketCheck_candidate_error_sound\n    (n x N₁ N₂ c lo hi : ℚ)\n    (accepted : rootBracketCheck n x N₁ N₂ lo hi = true) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n      (∀ p ∈ Set.Ioo (0 : ℝ) 1,\n        Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) p = 0 → p = q) ∧\n      ORR ((n : ℝ) * q) ((n : ℝ) * (1 - q))\n        ((N₁ : ℝ) - (n : ℝ) * q)\n        ((N₂ : ℝ) - (n : ℝ) + (n : ℝ) * q) = (x : ℝ) ∧\n      |(c : ℝ) - q| ≤ (candidateErrorBound c lo hi : ℝ)",
+    "signature_sha256": "58ae97a751c5933b99b53b9b0ca03aa059cea1b3fb6c0f1ebb2afbc8337aba9c"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+    "name": "CarfProofs.Projects.PS4LR.π",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def π (N₁ N : Rat) : Rat := N₁ / N",
+    "signature_sha256": "82c9bd502ec5b77ddc60b63d683cdfc45e5c351729c1394352b1f7e3a7df7eda"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+    "name": "CarfProofs.Projects.PS4LR.p_plug",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def p_plug (N₁ a N n : Rat) : Rat := (N₁ - a) / (N - n)",
+    "signature_sha256": "69175a21ea84cc9f778a4358616c90361f68df33780bcbc833997de11430458b"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+    "name": "CarfProofs.Projects.PS4LR.p_plug_x",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def p_plug_x (x N₁ N₂ n a : Rat) : Rat :=\n  x * (N₁ - a) / (x * (N₁ - a) + N₂ - n + a)",
+    "signature_sha256": "a009c11aa45cdf7931ebda82976615b505979e8134a2e447acdcf8528712b3cc"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/Definitions.lean",
+    "name": "CarfProofs.Projects.PS4LR.OR",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def OR (a b c d : Rat) : Rat := (a * d) / (b * c)",
+    "signature_sha256": "c33eb2c52f7d62130bb370976383f07630b6738bb6a6d22d07f42bc64a3b2b8e"
+  },
+  {
+    "assumptions": [
+      "x > 0; N1 + N2 - n > 0; a1 < a2; both implemented denominators positive."
+    ],
+    "claim_id": "PS4LR-MONOTONICITY-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean",
+    "name": "CarfProofs.Projects.PS4LR.p_plug_x_difference_identity",
+    "paper_correspondence": "S8 item 3 / Table S7 row 3",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.p_plug_x"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem p_plug_x_difference_identity\n    (x N₁ N₂ n a₁ a₂ : Rat)\n    (hden₁ : x * (N₁ - a₁) + N₂ - n + a₁ ≠ 0)\n    (hden₂ : x * (N₁ - a₂) + N₂ - n + a₂ ≠ 0) :\n    p_plug_x x N₁ N₂ n a₂ - p_plug_x x N₁ N₂ n a₁ =\n      x * (N₁ + N₂ - n) * (a₁ - a₂) /\n        ((x * (N₁ - a₂) + N₂ - n + a₂) * (x * (N₁ - a₁) + N₂ - n + a₁))",
+    "signature_sha256": "cf7679f3e1fb1168c7ba686cee08ced7db4238afdfba3b8ae5695e5844434876"
+  },
+  {
+    "assumptions": [
+      "x > 0; N1 + N2 - n > 0; a1 < a2; both implemented denominators positive."
+    ],
+    "claim_id": "PS4LR-MONOTONICITY-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/DirectionalBias.lean",
+    "name": "CarfProofs.Projects.PS4LR.p_plug_x_strict_antitone",
+    "paper_correspondence": "S8 item 3 / Table S7 row 3",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.p_plug_x",
+      "CarfProofs.Projects.PS4LR.p_plug_x_difference_identity"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem p_plug_x_strict_antitone\n    (x N₁ N₂ n a₁ a₂ : Rat)\n    (hx : 0 < x)\n    (hNn : 0 < N₁ + N₂ - n)\n    (ha : a₁ < a₂)\n    (hden₁ : 0 < x * (N₁ - a₁) + N₂ - n + a₁)\n    (hden₂ : 0 < x * (N₁ - a₂) + N₂ - n + a₂) :\n    p_plug_x x N₁ N₂ n a₂ < p_plug_x x N₁ N₂ n a₁",
+    "signature_sha256": "b64a92a6e2a6238a09a0113e2e4db49f93fa1cf07c7203e2025c9dc34a1e5872"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.binomialMass",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def binomialMass (n : ℕ) (p : ℝ) (k : ℕ) : ℝ :=\n  p ^ k * (1 - p) ^ (n - k) * (n.choose k : ℝ)",
+    "signature_sha256": "541add59325fc3c749077384aa24f6fbea110697e5582fb2780b73745050085f"
+  },
+  {
+    "assumptions": [
+      "Natural n,k; real p. Nonnegativity needs 0<=p<=1; normalization is a polynomial identity without that restriction."
+    ],
+    "claim_id": "PS4LR-PROBABILITY-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.binomialMass_nonneg",
+    "paper_correspondence": "Separate appendix B1",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.binomialMass"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem binomialMass_nonneg (n k : ℕ) (p : ℝ) (hp : 0 ≤ p) (hp1 : p ≤ 1) :\n    0 ≤ binomialMass n p k",
+    "signature_sha256": "c78ef8ec8a8a84c2a2271e02891e45fa451ae61fc6d09d3927867d20c1c1e654"
+  },
+  {
+    "assumptions": [
+      "Natural n,k; real p. Nonnegativity needs 0<=p<=1; normalization is a polynomial identity without that restriction."
+    ],
+    "claim_id": "PS4LR-PROBABILITY-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FiniteBinomial.lean",
+    "name": "CarfProofs.Projects.PS4LR.binomialMass_sum",
+    "paper_correspondence": "Separate appendix B1",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.binomialMass"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem binomialMass_sum (n : ℕ) (p : ℝ) :\n    (∑ k ∈ Finset.range (n + 1), binomialMass n p k) = 1",
+    "signature_sha256": "f0b459fbdec9e8d199f2d70f35c5ff0f060b7bb70f1369b2df1d62ae0881275a"
+  },
+  {
+    "assumptions": [
+      "n != 0; 1 - p != 0; N1 - n*p != 0. The x = 1 corollary requires N1 + N2 != 0."
+    ],
+    "claim_id": "PS4LR-QUADRATIC-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean",
+    "name": "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic",
+    "paper_correspondence": "S8 item 5 / Table S7 row 5",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.OR"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem fixed_boundary_quadratic\n    (x N₁ N₂ n p : Rat)\n    (hn : n ≠ 0)\n    (hp : 1 - p ≠ 0)\n    (hc : N₁ - n * p ≠ 0) :\n    OR\n        (n * p)\n        (n * (1 - p))\n        (N₁ - n * p)\n        (N₂ - n + n * p) = x ↔\n      n * (x - 1) * p ^ 2 - (x * (N₁ + n) + N₂ - n) * p + x * N₁ = 0",
+    "signature_sha256": "885ecb3c000ecaba7ab1780e0215b78310f410b1bc0c94daf08ad0d1c0b93ace"
+  },
+  {
+    "assumptions": [
+      "n != 0; 1 - p != 0; N1 - n*p != 0. The x = 1 corollary requires N1 + N2 != 0."
+    ],
+    "claim_id": "PS4LR-QUADRATIC-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundary.lean",
+    "name": "CarfProofs.Projects.PS4LR.quadratic_at_one_eq_pi",
+    "paper_correspondence": "S8 item 5 / Table S7 row 5",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.π"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "scientific_corollary",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem quadratic_at_one_eq_pi\n    (N₁ N₂ n p : Rat)\n    (hN : N₁ + N₂ ≠ 0) :\n    n * (((1 : Rat) - 1) * p ^ 2) - (((1 : Rat) * (N₁ + n) + N₂ - n) * p) + (1 : Rat) * N₁ = 0 ↔\n      p = π N₁ (N₁ + N₂)",
+    "signature_sha256": "91a69f6840667c2bd35bff63820f9e4c9d43e9293734b46096215f33111df119"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+    "name": "CarfProofs.Projects.PS4LR.ORR",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "noncomputable def ORR (a b c d : ℝ) : ℝ := (a * d) / (b * c)",
+    "signature_sha256": "d1d0262f79a67a71b2af39315d69f6542c3d24d7c23b941f4ab25038fbbd6df4"
+  },
+  {
+    "assumptions": [
+      "The composite requires x > 0, n > 0, N1 + N2 - n > 0 and a root in (0,1). Cell positivity itself does not require n > 0."
+    ],
+    "claim_id": "PS4LR-CELLS-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+    "name": "CarfProofs.Projects.PS4LR.OR_cast",
+    "paper_correspondence": "S8 item 9 / Table S7 row 8",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.OR",
+      "CarfProofs.Projects.PS4LR.ORR"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "field_adapter",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem OR_cast (a b c d : ℚ) :\n    ((OR a b c d : ℚ) : ℝ) = ORR (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ)",
+    "signature_sha256": "e4db2f4191f59e12e4d20ead80fe262b53137ad6d12b2849598382677030b516"
+  },
+  {
+    "assumptions": [
+      "The composite requires x > 0, n > 0, N1 + N2 - n > 0 and a root in (0,1). Cell positivity itself does not require n > 0."
+    ],
+    "claim_id": "PS4LR-CELLS-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+    "name": "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real",
+    "paper_correspondence": "S8 item 9 / Table S7 row 8",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.ORR",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem fixed_boundary_quadratic_real\n    (x N₁ N₂ n p : ℝ)\n    (hn : n ≠ 0)\n    (hp : 1 - p ≠ 0)\n    (hc : N₁ - n * p ≠ 0) :\n    ORR (n * p) (n * (1 - p)) (N₁ - n * p) (N₂ - n + n * p) = x ↔\n      Q n x N₁ N₂ p = 0",
+    "signature_sha256": "a516698a5c936aa4cd569244ab68b71bf3a3292d6a50c0bd8d2f4ce277a9c4c8"
+  },
+  {
+    "assumptions": [
+      "The composite requires x > 0, n > 0, N1 + N2 - n > 0 and a root in (0,1). Cell positivity itself does not require n > 0."
+    ],
+    "claim_id": "PS4LR-CELLS-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+    "name": "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+    "paper_correspondence": "S8 item 9 / Table S7 row 8",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem Q_eq_cell_form (n x N₁ N₂ p : ℝ) :\n    Q n x N₁ N₂ p =\n      x * (N₁ - n * p) * (1 - p) - p * (N₂ - n + n * p)",
+    "signature_sha256": "539aea84866e05adbbbec51740f1ed3f29fec417ad853b594ff5d940fac68d79"
+  },
+  {
+    "assumptions": [
+      "The composite requires x > 0, n > 0, N1 + N2 - n > 0 and a root in (0,1). Cell positivity itself does not require n > 0."
+    ],
+    "claim_id": "PS4LR-CELLS-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+    "name": "CarfProofs.Projects.PS4LR.root_cells_pos",
+    "paper_correspondence": "S8 item 9 / Table S7 row 8",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q_eq_cell_form",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "scientific_corollary",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem root_cells_pos (n x N₁ N₂ p : ℝ)\n    (hx : 0 < x)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hp_mem : p ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ p = 0) :\n    0 < N₁ - n * p ∧ 0 < N₂ - n + n * p",
+    "signature_sha256": "efb8d6f5a6408d64c00c22e2264da4cd45295bae1f9f518187be6a50c9e50b80"
+  },
+  {
+    "assumptions": [
+      "The composite requires x > 0, n > 0, N1 + N2 - n > 0 and a root in (0,1). Cell positivity itself does not require n > 0."
+    ],
+    "claim_id": "PS4LR-CELLS-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/FixedBoundaryReal.lean",
+    "name": "CarfProofs.Projects.PS4LR.root_expected_table_or",
+    "paper_correspondence": "S8 item 9 / Table S7 row 8",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.ORR",
+      "CarfProofs.Projects.PS4LR.fixed_boundary_quadratic_real",
+      "CarfProofs.Projects.PS4LR.root_cells_pos",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem root_expected_table_or (n x N₁ N₂ p : ℝ)\n    (hx : 0 < x)\n    (hn : 0 < n)\n    (hcar : 0 < N₁ + N₂ - n)\n    (hp_mem : p ∈ Set.Ioo (0 : ℝ) 1)\n    (hroot : Q n x N₁ N₂ p = 0) :\n    ORR (n * p) (n * (1 - p)) (N₁ - n * p) (N₂ - n + n * p) = x",
+    "signature_sha256": "6f7e7f84facf200386454231fba2298d22ee0bcbef9d0a757b57a3053629039f"
+  },
+  {
+    "assumptions": [
+      "n, c, d and x*c + d are nonzero."
+    ],
+    "claim_id": "PS4LR-MIXED-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/MixedValidation.lean",
+    "name": "CarfProofs.Projects.PS4LR.mixed_table_or_eq_x",
+    "paper_correspondence": "S8 item 4 / Table S7 row 4",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.OR"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem mixed_table_or_eq_x\n    (x n c d : Rat)\n    (hn : n ≠ 0)\n    (hc : c ≠ 0)\n    (hd : d ≠ 0)\n    (hden : x * c + d ≠ 0) :\n    OR\n        (n * (x * c / (x * c + d)))\n        (n * (d / (x * c + d)))\n        c\n        d = x",
+    "signature_sha256": "116dbf992f27c69ca882fadb5fcb4406e13df7f2db404a3ac5ab11067e9af950"
+  },
+  {
+    "assumptions": [
+      "N != 0 and N - n != 0."
+    ],
+    "claim_id": "PS4LR-DISPLACEMENT-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean",
+    "name": "CarfProofs.Projects.PS4LR.plug_minus_pi_identity",
+    "paper_correspondence": "S8 item 2 / Table S7 row 2",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.π",
+      "CarfProofs.Projects.PS4LR.p_plug"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem plug_minus_pi_identity\n    (N₁ a N n : Rat) (hN : N ≠ 0) (hNn : N - n ≠ 0) :\n    p_plug N₁ a N n - π N₁ N = -(a - n * π N₁ N) / (N - n)",
+    "signature_sha256": "a27c8bfed7ece8b3ab6f3f131638f20a03841887daa6ad2a9c79c38794c2da94"
+  },
+  {
+    "assumptions": [
+      "Nonzero total, carrier count, study-group totals and noncarrier total."
+    ],
+    "claim_id": "PS4LR-NULL-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/NullBoundary.lean",
+    "name": "CarfProofs.Projects.PS4LR.expected_null_or_one",
+    "paper_correspondence": "S8 item 1 / Table S7 row 1",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.OR"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem expected_null_or_one\n    (N₁ N₂ n : Rat)\n    (hN : N₁ + N₂ ≠ 0)\n    (hn : n ≠ 0)\n    (hN₁ : N₁ ≠ 0)\n    (hN₂ : N₂ ≠ 0)\n    (hNn : N₁ + N₂ - n ≠ 0) :\n    OR\n        (n * (N₁ / (N₁ + N₂)))\n        (n * (1 - N₁ / (N₁ + N₂)))\n        (N₁ - n * (N₁ / (N₁ + N₂)))\n        (N₂ - n * (1 - N₁ / (N₁ + N₂))) = 1",
+    "signature_sha256": "293dc0890950fb15e0d16fa0cb428e1b7655381e1a742d05307f364261fb2087"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+    "name": "CarfProofs.Projects.PS4LR.QR",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def QR (n x N₁ N₂ p : ℚ) : ℚ :=\n  n * (x - 1) * p ^ 2 - (x * (N₁ + n) + N₂ - n) * p + x * N₁",
+    "signature_sha256": "5b3f4fac201aa0540a3714af3848e364df87e16af09997e29752be34a469bf86"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+    "name": "CarfProofs.Projects.PS4LR.rootBracketCondition",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.QR"
+    ],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def rootBracketCondition (n x N₁ N₂ lo hi : ℚ) : Prop :=\n  1 < x ∧ 0 < n ∧ 0 < N₁ ∧ 0 < N₂ ∧ 0 < N₁ + N₂ - n ∧\n  0 < lo ∧ lo ≤ hi ∧ hi < 1 ∧ 0 ≤ QR n x N₁ N₂ lo ∧ QR n x N₁ N₂ hi ≤ 0",
+    "signature_sha256": "a0b5cd51c26c934ae07fb1899f56a5b3aec83e0732dc07c5705d3adf14624a63"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+    "name": "CarfProofs.Projects.PS4LR.rootBracketCheck",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.rootBracketCondition"
+    ],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "def rootBracketCheck (n x N₁ N₂ lo hi : ℚ) : Bool :=\n  decide (rootBracketCondition n x N₁ N₂ lo hi)",
+    "signature_sha256": "3d9e69194cced176dacc9793897d5ca1097061f99313f472dd800377b27a46c4"
+  },
+  {
+    "assumptions": [
+      "x>1,n>0,N1>0,N2>0,S>0; 0<lo<=hi<1; rational Q(lo)>=0,Q(hi)<=0."
+    ],
+    "claim_id": "PS4LR-ROOT-CERT-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001",
+      "PS4LR-ROOT-UNIQUE-001",
+      "PS4LR-CELLS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+    "name": "CarfProofs.Projects.PS4LR.QR_cast",
+    "paper_correspondence": "Separate appendix A11",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.QR",
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "field_adapter",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem QR_cast (n x N₁ N₂ p : ℚ) :\n    ((QR n x N₁ N₂ p : ℚ) : ℝ) =\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) (p : ℝ)",
+    "signature_sha256": "c00fb5b27cc219c8e0c4674d8dd18b27b405a6f980466517bc150f984a10e760"
+  },
+  {
+    "assumptions": [
+      "x>1,n>0,N1>0,N2>0,S>0; 0<lo<=hi<1; rational Q(lo)>=0,Q(hi)<=0."
+    ],
+    "claim_id": "PS4LR-ROOT-CERT-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001",
+      "PS4LR-ROOT-UNIQUE-001",
+      "PS4LR-CELLS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+    "name": "CarfProofs.Projects.PS4LR.rootBracketCheck_iff",
+    "paper_correspondence": "Separate appendix A11",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.rootBracketCondition",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem rootBracketCheck_iff (n x N₁ N₂ lo hi : ℚ) :\n    rootBracketCheck n x N₁ N₂ lo hi = true ↔\n      rootBracketCondition n x N₁ N₂ lo hi",
+    "signature_sha256": "8f0af5d1a2e09cc94c44c77ed4807bded21cf86390f5a191da7a92fef50edc56"
+  },
+  {
+    "assumptions": [
+      "x>1,n>0,N1>0,N2>0,S>0; 0<lo<=hi<1; rational Q(lo)>=0,Q(hi)<=0."
+    ],
+    "claim_id": "PS4LR-ROOT-CERT-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001",
+      "PS4LR-ROOT-UNIQUE-001",
+      "PS4LR-CELLS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootCertificate.lean",
+    "name": "CarfProofs.Projects.PS4LR.rootBracketCheck_sound",
+    "paper_correspondence": "Separate appendix A11",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.ORR",
+      "CarfProofs.Projects.PS4LR.root_expected_table_or",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck",
+      "CarfProofs.Projects.PS4LR.QR_cast",
+      "CarfProofs.Projects.PS4LR.rootBracketCheck_iff",
+      "CarfProofs.Projects.PS4LR.Q",
+      "CarfProofs.Projects.PS4LR.Q_continuous",
+      "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem rootBracketCheck_sound (n x N₁ N₂ lo hi : ℚ)\n    (accepted : rootBracketCheck n x N₁ N₂ lo hi = true) :\n    ∃ q ∈ Set.Icc (lo : ℝ) (hi : ℝ),\n      Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) q = 0 ∧\n      (∀ p ∈ Set.Ioo (0 : ℝ) 1,\n        Q (n : ℝ) (x : ℝ) (N₁ : ℝ) (N₂ : ℝ) p = 0 → p = q) ∧\n      ORR ((n : ℝ) * q) ((n : ℝ) * (1 - q))\n        ((N₁ : ℝ) - (n : ℝ) * q) ((N₂ : ℝ) - (n : ℝ) + (n : ℝ) * q) = (x : ℝ)",
+    "signature_sha256": "77ffeea8f0d5e28ab4f353cbf474f9848e0c4a264e6eef9c825ba41281dc84f3"
+  },
+  {
+    "assumptions": [
+      "Exact domains and totalized field conventions in the recorded definition."
+    ],
+    "claim_id": "PS4LR-DEFINITIONS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "def",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.Q",
+    "paper_correspondence": "Definitions supporting registered mathematical results",
+    "project_dependencies": [],
+    "proof_mapping": "formal/implementation_map.md",
+    "role": "definition",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "noncomputable def Q (n x N₁ N₂ p : ℝ) : ℝ :=\n  n * (x - 1) * p ^ 2 - (x * (N₁ + n) + N₂ - n) * p + x * N₁",
+    "signature_sha256": "7db34a8c02c9dc62903f8b74eee5a0ccd9e1a3b6199c6bcc56ec0e08da5579ba"
+  },
+  {
+    "assumptions": [
+      "x > 0; N1 > 0; N2 > 0. The existence theorem does not require n > 0."
+    ],
+    "claim_id": "PS4LR-ROOT-EXISTS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.Q_at_zero",
+    "paper_correspondence": "S8 item 6 / Table S7 row 6",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem Q_at_zero (n x N₁ N₂ : ℝ) :\n    Q n x N₁ N₂ 0 = x * N₁",
+    "signature_sha256": "aec0a59b54fa2337d389c695249045f8171081f0931f8972c0f64d3423ba13e1"
+  },
+  {
+    "assumptions": [
+      "x > 0; N1 > 0; N2 > 0. The existence theorem does not require n > 0."
+    ],
+    "claim_id": "PS4LR-ROOT-EXISTS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.Q_at_one",
+    "paper_correspondence": "S8 item 6 / Table S7 row 6",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem Q_at_one (n x N₁ N₂ : ℝ) :\n    Q n x N₁ N₂ 1 = -N₂",
+    "signature_sha256": "5acfde85a98d8adaa80aca2324e79987e1987d4d83614db20704265832585e6c"
+  },
+  {
+    "assumptions": [
+      "x > 0; N1 > 0; N2 > 0. The existence theorem does not require n > 0."
+    ],
+    "claim_id": "PS4LR-ROOT-EXISTS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.Q_zero_pos",
+    "paper_correspondence": "S8 item 6 / Table S7 row 6",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q",
+      "CarfProofs.Projects.PS4LR.Q_at_zero"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem Q_zero_pos (n x N₁ N₂ : ℝ)\n    (hx : 0 < x) (hN₁ : 0 < N₁) :\n    0 < Q n x N₁ N₂ 0",
+    "signature_sha256": "2dd57e31c59609609d8466115ef515376f9ccca11c34b1f7d57fe011a8209e85"
+  },
+  {
+    "assumptions": [
+      "x > 0; N1 > 0; N2 > 0. The existence theorem does not require n > 0."
+    ],
+    "claim_id": "PS4LR-ROOT-EXISTS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.Q_one_neg",
+    "paper_correspondence": "S8 item 6 / Table S7 row 6",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q",
+      "CarfProofs.Projects.PS4LR.Q_at_one"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem Q_one_neg (n x N₁ N₂ : ℝ)\n    (hN₂ : 0 < N₂) :\n    Q n x N₁ N₂ 1 < 0",
+    "signature_sha256": "9093f7f9b6300c7334c19693d0f88a7fe8bc1d52e59b9d8254ba9348351172ca"
+  },
+  {
+    "assumptions": [
+      "x > 0; N1 > 0; N2 > 0. The existence theorem does not require n > 0."
+    ],
+    "claim_id": "PS4LR-ROOT-EXISTS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.Q_continuous",
+    "paper_correspondence": "S8 item 6 / Table S7 row 6",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem Q_continuous (n x N₁ N₂ : ℝ) :\n    Continuous (Q n x N₁ N₂)",
+    "signature_sha256": "7a44022ada51234813e883781c4676d6e97a39fb55909526e41bd606259cd3f8"
+  },
+  {
+    "assumptions": [
+      "x > 0; N1 > 0; N2 > 0. The existence theorem does not require n > 0."
+    ],
+    "claim_id": "PS4LR-ROOT-EXISTS-001",
+    "depends_on_claims": [],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.root_exists_in_unit_interval",
+    "paper_correspondence": "S8 item 6 / Table S7 row 6",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q",
+      "CarfProofs.Projects.PS4LR.Q_zero_pos",
+      "CarfProofs.Projects.PS4LR.Q_one_neg",
+      "CarfProofs.Projects.PS4LR.Q_continuous"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem root_exists_in_unit_interval (n x N₁ N₂ : ℝ)\n    (hx : 0 < x) (hN₁ : 0 < N₁) (hN₂ : 0 < N₂) :\n    ∃ p ∈ Set.Ioo 0 1, Q n x N₁ N₂ p = 0",
+    "signature_sha256": "b661449b413c28a7ee690b99a13fe0658cef643272c6e5a05b2fdbc24e1f412a"
+  },
+  {
+    "assumptions": [
+      "x > 1; n > 0; N1 > 0; N2 > 0; both supplied roots are in (0,1)."
+    ],
+    "claim_id": "PS4LR-ROOT-UNIQUE-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.leading_coeff_pos",
+    "paper_correspondence": "S8 item 7 / Table S7 row 7",
+    "project_dependencies": [],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem leading_coeff_pos (n x : ℝ)\n    (hx : 1 < x) (hn : 0 < n) :\n    0 < n * (x - 1)",
+    "signature_sha256": "1fb9587a585709aeb1a0cff0325387e65a9a110b353966bdaa09d146861c13b5"
+  },
+  {
+    "assumptions": [
+      "x > 1; n > 0; N1 > 0; N2 > 0; both supplied roots are in (0,1)."
+    ],
+    "claim_id": "PS4LR-ROOT-UNIQUE-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-EXISTS-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval",
+    "paper_correspondence": "S8 item 7 / Table S7 row 7",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q",
+      "CarfProofs.Projects.PS4LR.Q_one_neg",
+      "CarfProofs.Projects.PS4LR.leading_coeff_pos"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem root_unique_in_unit_interval (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (_hN₁ : 0 < N₁) (hN₂ : 0 < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1) (hp₂_mem : p₂ ∈ Set.Ioo 0 1)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0) (hp₂_root : Q n x N₁ N₂ p₂ = 0) :\n    p₁ = p₂",
+    "signature_sha256": "bc0331ef823dcc36b8c731c20cb29c9a32d56cc704180a0a8c45dadafc10239f"
+  },
+  {
+    "assumptions": [
+      "x > 1; n > 0; N1 > 0; N2 > 0; an in-interval root and a distinct real root are supplied."
+    ],
+    "claim_id": "PS4LR-ROOT-ORDER-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-UNIQUE-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.distinct_roots_product",
+    "paper_correspondence": "S8 item 8 / Table S7 row 7",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "supporting_lemma",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem distinct_roots_product (n x N₁ N₂ p₁ p₂ : ℝ)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    n * (x - 1) * p₁ * p₂ = x * N₁",
+    "signature_sha256": "c68a22797faf76e89ac5c32247b58d12943f5fa24225c0f68a4ed68d5c89ef42"
+  },
+  {
+    "assumptions": [
+      "x > 1; n > 0; N1 > 0; N2 > 0; an in-interval root and a distinct real root are supplied."
+    ],
+    "claim_id": "PS4LR-ROOT-ORDER-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-UNIQUE-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.root_other_gt_one",
+    "paper_correspondence": "S8 item 8 / Table S7 row 7",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q",
+      "CarfProofs.Projects.PS4LR.Q_one_neg",
+      "CarfProofs.Projects.PS4LR.leading_coeff_pos",
+      "CarfProofs.Projects.PS4LR.root_unique_in_unit_interval",
+      "CarfProofs.Projects.PS4LR.distinct_roots_product"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "principal",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem root_other_gt_one (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (hN₁ : 0 < N₁) (hN₂ : 0 < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    1 < p₂",
+    "signature_sha256": "13a6a706c9674175d14eda9ca2d6940ca0a81aa4124876f95c459f90c1d04ac6"
+  },
+  {
+    "assumptions": [
+      "x > 1; n > 0; N1 > 0; N2 > 0; an in-interval root and a distinct real root are supplied."
+    ],
+    "claim_id": "PS4LR-ROOT-ORDER-001",
+    "depends_on_claims": [
+      "PS4LR-ROOT-UNIQUE-001"
+    ],
+    "evidence": {
+      "axioms": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#axioms",
+      "comparator": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#comparator",
+      "nanoda": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#nanoda",
+      "native": "runs/formal-assurance-f4-20261018/small-retained-reports/assurance-receipt.json#native"
+    },
+    "kind": "theorem",
+    "lean4lean": {
+      "authority": "formal/spec/checker_optional_amendment_a2_20261018.md",
+      "status": "OPTIONAL_COMPATIBILITY_NOT_MET"
+    },
+    "module": "formal/lean/CarfProofs/Projects/PS4LR/RootProperties.lean",
+    "name": "CarfProofs.Projects.PS4LR.root_in_unit_is_smaller",
+    "paper_correspondence": "S8 item 8 / Table S7 row 7",
+    "project_dependencies": [
+      "CarfProofs.Projects.PS4LR.Q",
+      "CarfProofs.Projects.PS4LR.root_other_gt_one"
+    ],
+    "proof_mapping": "manuscript/appendices/ps4lr_formal_mathematics.md",
+    "role": "scientific_corollary",
+    "scope_exclusions": [
+      "Not whole-paper verification, binary64 correctness, calibration or coverage.",
+      "No independent human review or publication approval inferred."
+    ],
+    "signature": "theorem root_in_unit_is_smaller (n x N₁ N₂ : ℝ)\n    (hx : 1 < x) (hn : 0 < n) (hN₁ : 0 < N₁) (hN₂ : 0 < N₂)\n    (p₁ p₂ : ℝ)\n    (hp₁_mem : p₁ ∈ Set.Ioo 0 1)\n    (hp₁_root : Q n x N₁ N₂ p₁ = 0)\n    (hp₂_root : Q n x N₁ N₂ p₂ = 0)\n    (hne : p₁ ≠ p₂) :\n    p₁ < p₂",
+    "signature_sha256": "62985a70f2912f6cc7fa499a58b617582e5780c4ae8d38e6dcef497044d8a29d"
+  }
+]
+
+# Additive 30 October 2026 extension; frozen F4 entries/evidence are unchanged.
+# The combined selection is explicit; it is not covered by historical receipts.
+assurance_extensions:
+- id: ps4lr-coverage-20261030
+  inventory: formal/coverage-extension-inventory.json
+  proof_mapping: formal/coverage_extension_20261030.md
+  aggregate: formal/lean/CoverageExtension.lean
+  evidence: runs/formal-coverage-extension-20261030/audit/receipt.json
+  six_checker_stage: NOT_RUN
+  frozen_v1_unchanged: true
+
+# Current4.35 source and evidence; previous sections are historical4.29 records.
+lean435_registry:
+  inventory: formal/migration435/declarations.json
+  source_fingerprint: formal/migration435/source-fingerprint.json
+  frozen_reference: formal/migration435/frozen-targets.json
+  evidence: runs/lean435-migration-20261031/audit/receipt.json
+  historical_source_commit: 1653a295064d25450d15e056fd96f4aa7b886ef5

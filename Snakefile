@@ -38,7 +38,7 @@ PROOFS_REBUILD = os.environ.get("PROOFS", "0") == "1"
 
 LEAN_FINGERPRINT_PATH = config.get("artifacts", {}).get(
     "lean_fingerprint",
-    "formal/lean_fingerprint.json",
+    "formal/migration435/source-fingerprint.json",
 )
 LEAN_OLEAN_FINGERPRINT_PATH = config.get("artifacts", {}).get(
     "lean_olean_fingerprint",

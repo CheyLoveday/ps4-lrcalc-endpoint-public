@@ -28,7 +28,7 @@ from scripts.pipeline_common import sha256_file, write_json
 ARTIFACTS = (
     "uv.lock",
     "pyproject.toml",
-    "formal/lean_fingerprint.json",
+    "formal/migration435/source-fingerprint.json",
     "formal/lean_olean_fingerprint.json",
     "runs/contract-check/audit/signoff.json",
     "runs/contract-check/quantities/quantities.json",
